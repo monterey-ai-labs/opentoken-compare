@@ -1,0 +1,5 @@
+name: OpenToken code review
+description: Add a blind review link for two public GitHub code permalinks to a pull request workflow summary.
+runs:
+  using: node24
+  main: run.mjs
