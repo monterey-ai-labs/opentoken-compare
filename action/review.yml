@@ -1,0 +1,11 @@
+name: Compare screenshots
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+permissions: {}
+jobs:
+  review:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    steps:
+      - uses: monterey-ai-labs/opentoken-compare@e25af14bca4362a372f98c1d7b17ecb684c5140b
