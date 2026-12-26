@@ -7,7 +7,7 @@ Each setup passed 20 checks across three projects in Chrome on December 26, 2026
 From the root of a clean checkout with Node 20.10 or newer and desktop Chrome installed, run
 
 ```sh
-npm install --no-save --package-lock=false --ignore-scripts playwright-core@1.66.1
+npm install --prefix "$PWD" --no-save --package-lock=false --ignore-scripts playwright-core@1.66.1
 node bench/run.mjs --verify
 ```
 

@@ -1,0 +1,9 @@
+{
+  "name": "opentoken-compare",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test.mjs review.test.mjs pair/files.test.mjs",
+    "verify": "node bench/run.mjs --verify"
+  }
+}
