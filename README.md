@@ -1,6 +1,8 @@
 # OpenToken Compare
 
-Put two screenshots or two HTML prototypes in one file. Each reviewer sees the versions in random order and can send back a pick and a short note. It works offline. No packages, accounts or model calls.
+[Share a voting link for two public GitHub screenshots](https://opentoken2.vercel.app/review) or [try both world clocks](https://opentoken2.vercel.app/review#clock). GitHub hosts the images. OpenToken counts the votes.
+
+For private files, put two screenshots or two HTML prototypes in one file. Each reviewer sees the versions in random order and can send back a pick and a short note. It works offline. No packages, accounts or model calls.
 
 [Make a comparison in your browser](https://opentoken2.vercel.app/pair) · [Play the public comparisons](https://opentoken2.vercel.app/compare) · [Download the offline demo](https://github.com/monterey-ai-labs/opentoken-compare/archive/refs/heads/main.zip) · [Inspect the six runs](runs)
 
@@ -18,7 +20,30 @@ Unzip the download and open **demo.html**. Take a shot, convert 17:00 UTC to Tok
 
 [Build a Tiny Golf change from your terminal](https://github.com/monterey-ai-labs/opentoken-run). You approve one public run on your own Codex or Claude plan and get a link to compare the result against its starter.
 
-## Make a test without installing anything
+## Share a blind screenshot review
+
+Use Node 20 or later. With two public GitHub image URLs, the command works offline. This example prints one Markdown link for the two clock designs in this repository.
+
+```sh
+screens=https://raw.githubusercontent.com/monterey-ai-labs/opentoken-compare/86a3e7c36e6fa14115ec59037602c58dbc963963/screens
+node review.mjs "$screens/time-one.png" "$screens/time-edit.png" --question read --tokens 18554 105743
+```
+
+To use a public pull request, replace the example URL below. The command reads its description directly from GitHub without signing in. It needs exactly two distinct public screenshot URLs in the description. To choose from more, [select a pair in your browser](https://opentoken2.vercel.app/review).
+
+```sh
+node review.mjs https://github.com/OWNER/REPO/pull/123 --url
+```
+
+- `--url` prints just the address. The command never posts or votes.
+- `--question` accepts `ship` (default), `clear` or `read` for what to ship, which is clearer or which is easier to read.
+- `--tokens` takes two counts in image order. Only include them if you know both totals. Reviewers see them as unverified.
+
+Anyone with the link can read the image URLs, pull request URL and any counts. The review loads the images from GitHub. Each command makes a new poll, so share the same link with all reviewers. Vote totals reset Mondays at 00:00 UTC.
+
+Use the browser to [select two GitHub screenshots](https://opentoken2.vercel.app/review) without installing anything. [Try a live review](https://opentoken2.vercel.app/review#clock) of the two clocks first. To run the offline command tests, use `node --test review.test.mjs`.
+
+## Make a private test without installing anything
 
 Open **pair.html** from the download. You can disconnect before choosing any files. To try it with a real project, select **Use Tiny Golf example** and then **Preview**.
 
