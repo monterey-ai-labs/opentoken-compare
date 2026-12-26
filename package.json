@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test test.mjs review.test.mjs pair/files.test.mjs clock/score.test.mjs",
+    "test": "node --test test.mjs review.test.mjs pair/files.test.mjs clock/score.test.mjs shots/grid.test.mjs",
+    "shots": "node shots/run.mjs",
     "verify": "node bench/run.mjs --verify && node clock/run.mjs"
   }
 }

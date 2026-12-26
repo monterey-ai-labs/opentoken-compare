@@ -12,6 +12,8 @@ Across these six runs, cached input accounted for **95.8% of the extra tokens** 
 
 [See each check and the token receipts](https://opentoken2.vercel.app/compare/checks) · [Run the checks locally](bench)
 
+[Explore all 8,954 Tiny Golf shots](https://opentoken2.vercel.app/compare/shots) · [Repeat the sweep in Chrome or download the data](shots/)
+
 ## Can you spot which clock had tools?
 
 [Play four blind rounds](https://opentoken2.vercel.app/compare/spot). We repeated the clock request eight times with the same model and effort setting. Each pair has one single answer and one run with access to an editable file. Guess which is which, challenge a friend with your score or [inspect all eight runs](clock/) and repeat the browser checks.

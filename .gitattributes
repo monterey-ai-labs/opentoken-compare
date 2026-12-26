@@ -4,3 +4,5 @@ demo.html linguist-generated=true
 runs/*.html linguist-generated=true
 clock/builds/*.html linguist-generated=true
 clock/observations.json linguist-generated=true
+shots/grid.json text eol=lf linguist-generated=true
+shots/grid.csv text eol=lf linguist-generated=true
