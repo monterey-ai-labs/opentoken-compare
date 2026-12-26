@@ -19,7 +19,7 @@ The totals include cached input. Excluding those reads, the difference between t
 
 For private files, put two screenshots or two HTML prototypes in one file. Each reviewer sees the versions in random order and can send back a pick and a short note. It works offline. No packages, accounts or model calls.
 
-[Make a comparison in your browser](https://opentoken2.vercel.app/pair) · [Play the public comparisons](https://opentoken2.vercel.app/compare) · [Download the offline demo](https://github.com/monterey-ai-labs/opentoken-compare/archive/refs/heads/main.zip) · [Inspect the six runs](runs)
+[Make a comparison in your browser](https://opentoken2.vercel.app/pair) · [Play the public comparisons](https://opentoken2.vercel.app/compare) · [Download five offline tools](https://raw.githubusercontent.com/monterey-ai-labs/opentoken-compare/main/offline/opentoken-offline.zip) · [Check the files](offline) · [Inspect the six runs](runs)
 
 ## What changed across six runs?
 
@@ -35,7 +35,7 @@ Across Tiny Golf, the world clock and the sorting race, cached input accounted f
 
 ## Try a pair
 
-Unzip the download and open **demo.html**. Take a shot, convert 17:00 UTC to Tokyo time, or compare two sorting algorithms. You can reveal the answers without choosing. A reload starts over. The offline viewer keeps choices in the tab. The public version lets you vote and [change a game](https://opentoken2.vercel.app/room/tiny-golf/build/starter-bank-gull?edit=1).
+Unzip the download and open **OpenToken Compare.html**. In a source checkout, open **demo.html**. Take a shot, convert 17:00 UTC to Tokyo time, or compare two sorting algorithms. You can reveal the answers without choosing. A reload starts over. The offline viewer keeps choices in the tab. The public version lets you vote and [change a game](https://opentoken2.vercel.app/room/tiny-golf/build/starter-bank-gull?edit=1).
 
 [Start a group test](https://opentoken2.vercel.app/compare#group) to compare picks with friends. Each person chooses whether to include their votes. [See this week’s results](https://opentoken2.vercel.app/compare#results) for public totals, first-shot outcomes and CSV downloads.
 
