@@ -1,5 +1,18 @@
 # OpenToken Compare
 
+Which game would you keep? We gave Codex the same request twice. One build used **21,650 tokens** and the other used **98,155**. [Take a shot in each game](https://opentoken2.vercel.app/compare) and pick one to see which used more. No sign-in.
+
+<a href="https://opentoken2.vercel.app/compare">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="screens/tiny-golf.jpg">
+    <img src="screens/tiny-golf.gif" alt="Play the two versions of Tiny Golf. A recorded shot bounces off the wall and goes in on each course." width="920">
+  </picture>
+</a>
+
+The totals include cached input. Excluding those reads, the difference between the games falls from 4.5× to 1.08×. [Inspect the runs](https://opentoken2.vercel.app/compare/checks) or [try to beat one with fewer tokens](https://opentoken2.vercel.app/compare/enter).
+
+## Review your work
+
 [Pick the code you’d rather maintain](https://opentoken2.vercel.app/code) or [ask your team about two versions of a function](https://opentoken2.vercel.app/code#new).
 
 [Share a voting link for two public GitHub screenshots](https://opentoken2.vercel.app/review) or [try both world clocks](https://opentoken2.vercel.app/review#clock). GitHub hosts the images. OpenToken counts the votes.
@@ -8,9 +21,9 @@ For private files, put two screenshots or two HTML prototypes in one file. Each 
 
 [Make a comparison in your browser](https://opentoken2.vercel.app/pair) · [Play the public comparisons](https://opentoken2.vercel.app/compare) · [Download the offline demo](https://github.com/monterey-ai-labs/opentoken-compare/archive/refs/heads/main.zip) · [Inspect the six runs](runs)
 
-[![Two playable bank shots in the offline viewer, one on a rocky island and one at a breakwater](golf.png)](https://opentoken2.vercel.app/compare)
+## What changed across six runs?
 
-Across these six runs, cached input accounted for **95.8% of the extra tokens** in the runs with edits. The ratio fell from 5.66× to 1.31× when we excluded cache reads. Both sets of builds passed the same 20 checks, written after the runs. This small sample used different tools and settings and tells us little about prices or other projects.
+Across Tiny Golf, the world clock and the sorting race, cached input accounted for **95.8% of the extra tokens** in the runs with edits. The ratio fell from 5.66× to 1.31× when we excluded cache reads. Both sets of builds passed the same 20 checks, written after the runs. This small sample used different tools and settings and tells us little about prices or other projects.
 
 [See each check and the token receipts](https://opentoken2.vercel.app/compare/checks) · [Run the checks locally](bench)
 
