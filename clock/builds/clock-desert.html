@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>One World Clock</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f1e9;color:#202822;font:15px Arial,sans-serif;min-height:100svh;display:grid;place-items:center}main{width:min(94%,1040px);padding:20px 0}header,.row,.name,.controls{display:flex;align-items:center;justify-content:space-between;gap:10px}header{margin-bottom:20px}h1,h2{margin:0;letter-spacing:-.05em}h1{display:flex;align-items:center;gap:11px;font-size:clamp(22px,3vw,34px)}h2{font-size:21px}button,input{color:inherit;font:inherit;cursor:pointer}button,input[type=date]{background:transparent;border:1px solid #c9c9bf;border-radius:30px;padding:9px 15px;font-size:14px;font-weight:bold}button:hover{background:#eae6da}button:active{transform:translateY(1px)}button:focus-visible,input:focus-visible{outline:3px solid #29847c;outline-offset:3px}section{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}article,footer{background:#fffef9;border-radius:22px;overflow:hidden;box-shadow:0 2px 4px #35240c0a,0 0 0 1px #33251110}.art svg{display:block;width:100%;height:clamp(132px,29vh,212px)}.info{padding:16px 20px 18px}.name span,small{font: bold 11px monospace;letter-spacing:.04em;color:#656962}time,output{font-weight:600;letter-spacing:-.06em;font-variant-numeric:tabular-nums}time{display:block;font-size:clamp(42px,5.5vw,62px);margin:5px 0}.date{color:#565c56;font-size:14px}em{font-style:normal;color:#a33b17;font-weight:bold;font-size:12px}footer{margin-top:18px;padding:19px 25px}output{font-size:32px}small{font-size:13px}.controls{justify-content:flex-start}.quick{color:#a5380e;border-color:#edbd9e;background:#fff5ec}.quick:hover{background:#ffe4ce}.track{position:relative;margin:13px 0 0}input[type=range]{margin:0;width:100%;height:32px;appearance:none;background:transparent;display:block;position:relative;z-index:1}input::-webkit-slider-thumb{appearance:none;width:22px;height:22px;background:#ec5929;border:3px solid white;border-radius:50%;box-shadow:0 1px 5px #49231162}input::-moz-range-thumb{width:16px;height:16px;background:#ec5929;border:3px solid white;border-radius:50%;box-shadow:0 1px 5px #49231162}.line{position:absolute;inset:13px 11px auto;height:6px;border-radius:8px;background:linear-gradient(to right,#ec5929 var(--p),#dddcd3 var(--p))}.ticks{margin:0 11px;position:relative;height:24px}.ticks button{position:absolute;transform:translateX(-50%);padding:0;border:0;font:12px monospace;color:#64675f;background:none}.ticks button:before{content:'';display:block;margin:0 auto 5px;height:5px;width:1px;background:#aaa}.ticks button:hover{color:#d6410c}
+@media(max-width:740px){main{max-width:510px;padding:14px 0}header{margin-bottom:14px}h1 svg{width:29px}h1{gap:6px}section{grid-template-columns:1fr;gap:10px}article{display:grid;grid-template-columns:38% 1fr;border-radius:15px}.art svg{height:100%;position:absolute;inset:0}.art{position:relative}.info{padding:10px 12px}h2{font-size:16px}time{font-size:35px;margin:2px 0}.date{font-size:12px}.name span{font-size:10px}.name{gap:3px}button,input[type=date]{font-size:12px;padding:8px 10px}footer{margin-top:11px;padding:13px;border-radius:15px}.row{flex-wrap:wrap}.controls{display:contents}output{font-size:26px}.quick{order:3;width:100%}.track{margin-top:6px}.ticks button{font-size:10px}.ticks button:nth-last-child(2){display:none}}
+</style></head>
+<body><main><header><h1><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><g transform="rotate(-25 20 20)"><circle cx="20" cy="20" r="17"/><ellipse cx="20" cy="20" rx="8" ry="17"/><path d="M3 20H37M6 11Q20 15 34 11M6 29Q20 25 34 29"/></g><circle cx="33" cy="8" r="6" fill="#ed592b" stroke="#f4f1e9"/></svg>One World Clock</h1><button id="reset">↺ Reset</button></header>
+<section aria-live="polite"></section>
+<footer><div class="row"><div class="controls"><input aria-label="UTC date" type="date" id="day" min="1000-01-01" max="9999-12-31" value="2026-12-28"><button class="quick">Try 17:00 UTC</button></div><output for="hour"></output></div>
+<div class="track"><div class="line"></div><input id="hour" type="range" min="0" max="23" value="12" aria-label="UTC hour"><div class="ticks"></div></div></footer></main>
+<script>
+const $=q=>document.querySelector(q),day=$('#day'),hour=$('#hour'),pad=n=>String(n).padStart(2,'0');
+const cities=['San Francisco','London','Tokyo'].map((name,i)=>({name,fmt:new Intl.DateTimeFormat('en-US',{timeZone:['America/Los_Angeles','Europe/London','Asia/Tokyo'][i],hourCycle:'h23',hour:'2-digit',weekday:'short',month:'short',day:'numeric',year:'numeric',timeZoneName:'shortOffset'})}));
+function picture(i,h){
+const light=h>=6&&h<18;
+const [sky,haze,far,mid,ink,water,lit]=light?['#80cdd1','#ffdfaa','#b7b19a','#658883','#21484d','#539fa2','#fff0be']:['#111b42','#735889','#51517a','#323965','#182447','#273561','#ffcb75'];
+const many=(n,f)=>Array.from({length:n},(_,k)=>f(k)).join('');
+const rect=(x,y,w,d,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+d+'" fill="'+c+'"/>';
+const path=(d,c)=>'<path d="'+d+'" fill="'+c+'"/>';
+const skyline=(base,c,n)=>many(28,k=>{
+let y=base-(k*37+i*9+n*11)%n;
+return rect(k*13,y,14,180-y,c)+many(3,j=>rect(k*13+3+(j%2)*6,y+4+j*7,3,3,(k+j)%4?mid:lit))
+});
+let art='<defs><linearGradient id="sky'+i+'" x2="0" y2="1"><stop stop-color="'+sky+'"/><stop offset="1" stop-color="'+haze+'"/></linearGradient></defs>'+rect(0,0,340,180,'url(#sky'+i+')');
+art+=light?'<circle cx="119" cy="48" r="26" fill="#fff3ba"/>'+many(6,k=>path('M'+(k*71-30)+' '+(23+k*41%60)+'q10-5 16-4q9-14 23 0q11-1 18 4Z','#fff6db99')):many(42,k=>'<circle cx="'+(k*83%340)+'" cy="'+(k*k*7%93)+'" r="'+(k%3?.8:1.6)+'" fill="#fff5d3"/>')+path('M126 22A20 20 0 1 0 143 53A24 24 0 0 1 126 22','#fff5ce');
+if(i===2)art+=path('M-10 128L85 94 111 73 132 72 168 102 226 135Z',far)+path('M91 89L111 73 132 72 153 90 132 83 126 89 119 82 108 87 107 83Z','#f7e4da');
+art+=skyline(126,far,31);
+if(i!==2){
+art+=rect(0,129,340,51,water)+many(36,k=>rect(k*73%340,132+k*17%48,6+k%19,1,k%4?far:lit));
+}
+if(i===0){
+art+=path('M0 74Q54 92 105 131H0Z M340 84L249 129H340Z',mid);
+const red='#ef6746';
+art+='<g stroke="'+red+'" fill="none" stroke-width="2.8"><path d="M-5 98Q45 91 96 58Q165 157 232 24Q288 87 350 82"/>'+many(41,k=>{
+let x=k*8,t=(x-96)/136,y=x<96?98-40*(x/96)**2:x<232?58+198*t-232*t*t:24+58*(1-((340-x)/108)**2);
+return '<path stroke-width="1" d="M'+x+' '+y+'V'+(127-x*.066)+'"/>'
+})+'</g>'+path('M0 127L340 104V114L0 132Z','#b94135');
+for(let [x,y,w] of [[96,55,16],[232,21,25]]){
+art+=rect(x-w/2,y,w*.24,153-y,red)+rect(x+w*.26,y,w*.24,153-y,red);
+for(let v=y+7;v<148;v+=21)art+=rect(x-w/2,v,w,5,red);
+art+=rect(x-w*.7,148,w*1.4,8,ink)
+}
+art+=path('M0 133L51 143 110 180H0Z M340 130L287 158 251 180H340Z',ink)
+}else if(i===1){
+art+='<g fill="none" stroke="'+mid+'"><circle cx="97" cy="97" r="41" stroke-width="3"/>'+many(20,k=>'<g transform="rotate('+k*18+' 97 97)"><path d="M97 97V56"/><circle cx="97" cy="56" r="3" fill="'+mid+'"/></g>')+'<path stroke-width="4" d="M82 137L97 97 112 137"/></g>';
+art+=path('M0 136V117H156V94L163 77 170 94V109H302V83L311 70 320 84V108H340V136Z',ink)+many(30,k=>rect(150+k*6,115,3,12,lit));
+art+=rect(193,62,34,77,'#ae6441')+path('M189 62L202 41 204 32 210 8 216 32 218 41 231 62Z',ink)+rect(190,62,40,35,'#d49148')+many(5,k=>rect(196+6*k,100,3,32,ink))+'<circle cx="210" cy="79" r="14" fill="#fff1bb" stroke="'+ink+'" stroke-width="2"/><path d="M210 68V79L'+(210+8*Math.sin(h*Math.PI/6))+' '+(79-8*Math.cos(h*Math.PI/6))+'" stroke="'+ink+'" stroke-width="2.5"/>';
+art+=rect(0,138,340,6,ink)+many(6,k=>path('M'+k*60+' 143v17h5q25-28 50 0h5v-17Z',ink))
+}else{
+art+=skyline(155,mid,44);
+art+=path('M166 165Q201 121 208 51H216Q222 119 258 165H239Q212 95 185 165Z','#ff6747')+rect(210,13,4,47,'#ff6747')+rect(205,51,14,9,lit)+rect(196,88,32,9,lit)+rect(193,97,38,5,ink)+rect(188,122,48,5,'#ff6747')+many(4,k=>rect(210,17+8*k,4,4,lit))+skyline(179,ink,39);
+}
+return '<svg viewBox="0 0 340 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="'+(light?'Day':'Night')+'">'+art+'</svg>'
+}
+function render(){
+if(!day.value||!day.validity.valid)return;
+const utc=new Date(day.value+'T'+pad(hour.value)+':00:00Z');
+$('output').innerHTML=pad(hour.value)+':00 <small>UTC</small>';
+hour.setAttribute('aria-valuetext',pad(hour.value)+':00 UTC');
+$('.line').style.setProperty('--p',hour.value/23*100+'%');
+$('section').innerHTML=cities.map(({name,fmt},i)=>{
+const p=Object.fromEntries(fmt.formatToParts(utc).map(x=>[x.type,x.value]));
+const diff=Math.round((Date.UTC(+p.year,"JanFebMarAprMayJunJulAugSepOctNovDec".indexOf(p.month)/3,+p.day)-day.valueAsNumber)/86400000);
+return '<article><div class="art">'+picture(i,+p.hour)+'</div><div class="info"><div class="name"><h2>'+name+'</h2><span>'+p.timeZoneName.replace('GMT','UTC')+'</span></div><time>'+p.hour+':00</time><div class="date">'+p.weekday+', '+p.month+' '+p.day+' <em>'+(diff>0?' · Next day':diff<0?' · Prev day':'')+'</em></div></div></article>'
+}).join('')
+}
+function setHour(h){hour.value=h;render()}
+for(const h of [0,3,6,9,12,15,18,21,23]){
+const b=document.createElement('button');b.textContent=pad(h);b.style.left=h/23*100+'%';b.onclick=()=>setHour(h);$('.ticks').append(b)
+}
+day.oninput=hour.oninput=render;
+day.onblur=()=>{if(!day.value||!day.validity.valid)day.value='2026-12-28';render()};
+$('.quick').onclick=()=>setHour(17);
+$('#reset').onclick=()=>{day.value='2026-12-28';setHour(12)};
+render();
+</script></body></html>

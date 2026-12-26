@@ -2,3 +2,5 @@
 runs/* -text
 demo.html linguist-generated=true
 runs/*.html linguist-generated=true
+clock/builds/*.html linguist-generated=true
+clock/observations.json linguist-generated=true

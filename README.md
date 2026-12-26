@@ -12,6 +12,10 @@ Across these six runs, cached input accounted for **95.8% of the extra tokens** 
 
 [See each check and the token receipts](https://opentoken2.vercel.app/compare/checks) · [Run the checks locally](bench)
 
+## Can you spot which clock had tools?
+
+[Play four blind rounds](https://opentoken2.vercel.app/compare/spot). We repeated the clock request eight times with the same model and effort setting. Each pair has one single answer and one run with access to an editable file. Guess which is which, challenge a friend with your score or [inspect all eight runs](clock/) and repeat the browser checks.
+
 ## Try a pair
 
 Unzip the download and open **demo.html**. Take a shot, convert 17:00 UTC to Tokyo time, or compare two sorting algorithms. You can reveal the answers without choosing. A reload starts over. The offline viewer keeps choices in the tab. The public version lets you vote and [change a game](https://opentoken2.vercel.app/room/tiny-golf/build/starter-bank-gull?edit=1).

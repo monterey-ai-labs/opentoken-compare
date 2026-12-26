@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f3ed">
+<title>One World Clock</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#202e2b;--muted:#65716c;--paper:#f5f3ed;--line:#d9ddd4;--green:#245e4b}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;touch-action:manipulation}
+button,input{outline-offset:4px}
+:focus-visible{outline:3px solid #d98c45}
+button:active{transform:translateY(1px)}
+main{width:min(100% - 56px,1050px);margin:auto;padding:clamp(20px,5vh,54px) 0 22px}
+header,.brand,.tools,.date,.reset,.control-head,.readout,.presets,.city-head,.meta,footer,.legend,.key{display:flex;align-items:center}
+header,.control-head,.city-head,.meta,footer{justify-content:space-between}
+header{gap:16px;margin-bottom:24px}
+.brand{gap:12px}
+.logo{width:42px;height:42px;flex:none}
+h1{font-size:clamp(22px,3vw,30px);line-height:1.1;letter-spacing:-1.15px;margin:0;font-weight:720}
+.tools{gap:10px}
+.date,.reset,.preset,.step{border:1px solid #d2d8cf;border-radius:11px;background:#fffdf9;min-height:40px;justify-content:center}
+.date{position:relative;gap:9px;padding:0 13px;font-weight:600;font-size:13px;white-space:nowrap}
+.date input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;min-width:0}
+.date input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.date:focus-within{outline:3px solid #d98c45;outline-offset:3px}
+.reset{gap:7px;padding:0 13px;font-size:13px;font-weight:600}
+.icon{width:17px;height:17px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+button:hover,.date:hover{background:#e8ede6;border-color:#bac9bd}
+.cities{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.city{background:#fffefa;border-radius:20px;overflow:hidden;box-shadow:0 2px 3px #24382a06,0 8px 24px #263e3005;border:1px solid #dfe1d8}
+.scene{position:relative;aspect-ratio:2.05;overflow:hidden;background:var(--sky)}
+.scene>svg{display:block;width:100%;height:100%}
+.scene .sky-top{stop-color:var(--sky)}
+.scene .sky-low{stop-color:var(--horizon)}
+.scene .sun,.scene .moon,.scene .stars,.scene .lights{transition:opacity .3s}
+.day{--sky:#80c8cf;--horizon:#ffe3a7;--far:#8ab1a7;--mid:#538d88;--near:#275e5e;--front:#193f47;--water:#6fafad;--shine:#fff0ba;--cloud:#fff6d8;--accent:#c85139;--lit:#ffe7a5}
+.night{--sky:#171e43;--horizon:#66658b;--far:#4b5078;--mid:#353d63;--near:#242e50;--front:#141e39;--water:#303f65;--shine:#b2bde2;--cloud:#898eaf;--accent:#d96550;--lit:#ffd78b}
+.twilight{--sky:#716d9e;--horizon:#ffbd86;--far:#af8087;--mid:#785e7b;--near:#48415f;--front:#292c49;--water:#806d88;--shine:#ffdbac;--cloud:#ffe2b5;--accent:#dc6043;--lit:#ffdd93}
+.day .moon,.day .stars,.day .lights,.night .sun,.twilight .moon,.twilight .stars{opacity:0}
+.period{display:flex;align-items:center;gap:5px;position:absolute;top:12px;left:12px;padding:5px 9px;border-radius:20px;background:#fffdf1dd;color:#253c3d;font-size:11px;font-weight:650;line-height:16px;backdrop-filter:blur(6px)}
+.night .period,.twilight .period{background:#16203eaa;color:#fff5dc}
+.period .icon{width:14px;height:14px}
+.details{padding:16px 18px 17px}
+h2{font-size:clamp(16px,2vw,20px);letter-spacing:-.55px;line-height:1.25;margin:0;font-weight:680}
+.zone{font-size:11px;letter-spacing:.4px;color:var(--muted);font-weight:650}
+.time,.utc-time{font-variant-numeric:tabular-nums;letter-spacing:-2.7px;line-height:1.1;font-weight:580}
+.time{font-size:clamp(38px,5.1vw,56px);margin:5px 0 8px}
+.meta{font-size:13px;gap:4px;color:var(--muted);font-weight:500}
+.day-shift{font-size:11px;font-weight:700;color:#91501e;background:#fae8cf;border-radius:6px;padding:3px 6px;white-space:nowrap}
+.day-shift:empty{display:none}
+.planner{margin-top:18px;border:1px solid #d9ded3;border-radius:20px;padding:17px 23px 14px;background:#e9ede4}
+.readout{gap:10px}
+.utc-time{font-size:34px;letter-spacing:-1.4px;min-width:93px;text-align:center}
+.utc-label{color:var(--green);font-weight:750;font-size:13px;letter-spacing:1px}
+.step{display:grid;place-items:center;width:32px;min-height:32px;border-radius:50%;padding:0;background:#f9faf5}
+.step .icon{width:15px}
+.presets{gap:6px}
+.preset{font-size:13px;padding:0 13px;min-height:34px;font-variant-numeric:tabular-nums;font-weight:600;background:transparent;border-color:#c9d2c6}
+.preset[aria-pressed=true]{color:#fff;background:var(--green);border-color:var(--green)}
+.track{position:relative;margin:12px 10px 0}
+.track-bg{position:absolute;height:8px;top:13px;left:0;right:0;border-radius:8px;background:#cbd5c8;overflow:hidden;pointer-events:none}
+.progress{height:100%;width:var(--progress);background:var(--green);border-radius:8px}
+.ticks{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;padding:0 2px}
+.ticks i{width:2px;height:2px;border-radius:50%;background:#fff9}
+input[type=range]{position:relative;display:block;-webkit-appearance:none;appearance:none;width:calc(100% + 24px);margin:0 -12px;height:34px;background:transparent;cursor:ew-resize;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{background:transparent;height:8px}
+input[type=range]::-moz-range-track{background:transparent;height:8px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-8px;border:4px solid #fffefa;border-radius:50%;background:var(--green);box-shadow:0 0 0 1px #245e4b55,0 2px 5px #173e3233}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border:4px solid #fffefa;border-radius:50%;background:var(--green);box-shadow:0 0 0 1px #245e4b55,0 2px 5px #173e3233}
+.scale{height:20px;position:relative;margin-top:0}
+.scale button{position:absolute;transform:translateX(-50%);font-size:11px;color:#65756b;font-weight:600;padding:2px 5px;font-variant-numeric:tabular-nums}
+.scale button:hover{background:transparent;color:var(--green);text-decoration:underline}
+footer{font-size:11px;color:#69766e;padding:13px 3px 0;gap:8px}
+.key,.legend{gap:6px}
+.key .icon{width:14px;height:14px}
+.dot{width:6px;height:6px;border-radius:50%;background:#52816b}
+@media(min-width:1100px) and (min-height:720px){main{padding-top:9vh}.scene{aspect-ratio:1.85}.details{padding:21px 23px}.planner{padding:23px 28px 19px;margin-top:24px}header{margin-bottom:30px}}
+@media(max-height:610px) and (min-width:761px){main{padding-top:16px;padding-bottom:10px}header{margin-bottom:15px}.scene{aspect-ratio:2.25}.details{padding:12px 16px 14px}.time{margin:3px 0 6px}.planner{margin-top:14px;padding-top:13px;padding-bottom:10px}.track{margin-top:7px}footer{padding-top:10px}}
+@media(max-width:760px){
+main{width:min(100% - 28px,560px);padding:18px 0}
+header{flex-wrap:wrap;gap:15px;margin-bottom:14px}
+.brand{gap:9px}.logo{width:34px;height:34px}h1{font-size:24px}
+.tools{width:100%;justify-content:space-between}
+.date{flex:1}.date,.reset{min-height:38px}
+.cities{grid-template-columns:1fr;gap:10px}
+.city{display:grid;grid-template-columns:40% 1fr;border-radius:15px;min-height:125px}
+.scene{aspect-ratio:auto;height:100%}
+.scene>svg{position:absolute;inset:0}
+.details{padding:13px 15px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.time{font-size:39px;margin:3px 0 5px;letter-spacing:-1.7px}
+h2{font-size:17px}.zone{font-size:10px}.meta{font-size:12px}
+.period{left:8px;top:8px;font-size:10px;padding:3px 7px}
+.planner{margin-top:12px;border-radius:15px;padding:14px 15px 11px}
+.control-head{gap:9px;flex-wrap:wrap}
+.readout{gap:7px}.utc-time{font-size:29px;min-width:79px}
+.utc-label{font-size:12px}.preset{padding:0 10px;font-size:12px}
+.track{margin-top:10px}.scale button{font-size:10px}
+footer{font-size:10px}
+}
+@media(max-width:460px){
+main{width:calc(100% - 24px);padding-top:13px}
+header{gap:12px}.city{grid-template-columns:37% 1fr;min-height:114px}
+.details{padding:11px 12px}
+h2{font-size:16px}.time{font-size:36px}
+.meta{font-size:11px}.day-shift{font-size:10px;padding:3px 5px}
+.control-head{justify-content:space-between}
+.presets .preset:first-child,.presets .preset:last-child{display:none}
+.preset{padding:0 12px;background:#f9faf5}
+.scale button:nth-child(even):not(:last-child){display:none}
+footer{flex-wrap:wrap}
+}
+@media(max-width:350px){
+main{width:calc(100% - 18px)}
+.city{grid-template-columns:34% 1fr;min-height:106px}
+.details{padding:9px 10px}.time{font-size:34px}
+.period{top:6px;left:6px;padding:2px 6px;gap:3px}
+.date{padding:0 8px;font-size:12px}.reset{padding:0 10px}
+.planner{padding:12px 10px 8px}.readout{gap:5px}.utc-time{min-width:73px;font-size:27px}
+.step{width:29px;min-height:29px}
+.preset{padding:0 9px}.zone{font-size:9px}
+footer{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand">
+<svg class="logo" viewBox="0 0 44 44" aria-hidden="true">
+<circle cx="22" cy="22" r="21" fill="#245e4b"/>
+<g fill="none" stroke="#f5f3ed" stroke-width="1.35">
+<circle cx="22" cy="22" r="14.5"/>
+<ellipse cx="22" cy="22" rx="7" ry="14.5"/>
+<path d="M7.5 22h29M10.5 13.4q11.5 5.4 23 0M10.5 30.6q11.5-5.4 23 0"/>
+</g>
+<circle cx="32.5" cy="11.5" r="5.5" fill="#f6bd69" stroke="#245e4b" stroke-width="2"/>
+</svg>
+<h1>One World Clock</h1>
+</div>
+<div class="tools">
+<label class="date" title="Choose UTC date">
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg>
+<span id="dateText">Mon, 28 Dec 2026</span>
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+<input id="date" type="date" aria-label="UTC date" value="2026-12-28" min="1900-01-01" max="2100-12-31">
+</label>
+<button class="reset" id="reset" type="button" title="Reset to 28 December 2026, 12:00 UTC">
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.4 7M3 4v7h7"/></svg>
+Reset</button>
+</div>
+</header>
+<section class="cities" id="cities" aria-label="Local meeting times"></section>
+<section class="planner" aria-label="Choose a meeting time in UTC">
+<div class="control-head">
+<div class="readout">
+<button type="button" class="step" id="prev" aria-label="Previous hour">
+<svg class="icon" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>
+</button>
+<output class="utc-time" id="utc" for="hour">12:00</output>
+<span class="utc-label">UTC</span>
+<button type="button" class="step" id="next" aria-label="Next hour">
+<svg class="icon" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+</button>
+</div>
+<div class="presets" aria-label="Quick times">
+<button class="preset" type="button" data-hour="8">08:00</button>
+<button class="preset" type="button" data-hour="17" title="Set 17:00 UTC">17:00</button>
+<button class="preset" type="button" data-hour="21">21:00</button>
+</div>
+</div>
+<div class="track" id="track">
+<div class="track-bg"><div class="progress"></div><div class="ticks" id="ticks"></div></div>
+<input type="range" min="0" max="23" value="12" step="1" id="hour" aria-label="Hour in UTC">
+<div class="scale" id="scale"></div>
+</div>
+</section>
+<footer>
+<span class="key"><span class="dot"></span>Offline · DST adjusted</span>
+<span>Scenes illustrate local hours</span>
+</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const cities=[
+ {name:'San Francisco',zone:'America/Los_Angeles',id:'sf'},
+ {name:'London',zone:'Europe/London',id:'ldn'},
+ {name:'Tokyo',zone:'Asia/Tokyo',id:'tyo'}
+];
+const initial='2026-12-28';
+let date=initial,hour=12;
+const pad=n=>String(n).padStart(2,'0');
+const dayFormat=new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+const shortDay=new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});
+const icons={
+ day:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
+ night:'<path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/>',
+ twilight:'<path d="M2 17h20M5 21h14M6 17a6 6 0 0 1 12 0M12 3v4M3 8l3 3m15-3-3 3"/>'
+};
+function buildings(list,color,base,seed){
+ return list.map(([x,w,h],i)=>{
+  let y=base-h;
+  let s=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="var(--${color})"/>`;
+  if(i%3===0)s+=`<rect x="${x+w*.23}" y="${y-4}" width="${w*.5}" height="5" fill="var(--${color})"/>`;
+  for(let a=x+4;a<x+w-3;a+=6){
+   for(let b=y+5;b<base-3;b+=8){
+    if((a*7+b*3+seed+i)%11<4)s+=`<rect class="lights" x="${a}" y="${b}" width="2.7" height="3" rx=".4" fill="var(--lit)" opacity=".82"/>`;
+   }
+  }
+  return s;
+ }).join('');
+}
+function water(y){
+ let lines='';
+ for(let i=0;i<35;i++){
+  const x=(i*73+13)%368,yy=y+4+(i*17)%(182-y);
+  lines+=`<path d="M${x} ${yy}h${5+i%7*3}"/>`;
+ }
+ return `<path fill="var(--water)" d="M0 ${y}H360V190H0Z"/><g stroke="var(--shine)" opacity=".43" stroke-linecap="round" stroke-width="1.4">${lines}</g>`;
+}
+function sf(){
+ let cables='';
+ for(let x=-10;x<=370;x+=10){
+  let y=x<105?48+58*(1-Math.pow((105-x)/115-1,2)):x<252?48+46*(1-Math.pow((x-178.5)/73.5,2)):48+58*(1-Math.pow((x-252)/118-1,2));
+  cables+=`<path d="M${x} ${y}V115"/>`;
+ }
+ const tower=x=>`<g transform="translate(${x} 0)" fill="var(--accent)">
+ <path d="M-12 140-9 43h5l-1 97Zm17 0L4 43h5l3 97Z"/>
+ <path d="M-9 49H9v5H-9Zm0 14H9v5H-9Zm0 17H9v5H-9Zm0 20H9v5H-9Zm0 22H9v5H-9Z"/>
+ <path d="M-13 139h26v6h-26Z" fill="var(--near)"/>
+ <g fill="#ffdf98" class="lights"><circle cx="-6.5" cy="42" r="1.5"/><circle cx="6.5" cy="42" r="1.5"/></g></g>`;
+ return `<path fill="var(--far)" d="M0 82Q23 75 48 91T102 98Q145 86 177 102T245 92Q275 89 309 72T360 71V150H0Z"/>
+ <path fill="var(--mid)" d="M0 108Q25 92 48 105T97 113Q124 108 164 127L208 136H0ZM360 91Q320 88 296 104T249 121L223 135H360Z"/>
+ ${water(132)}
+ <g stroke="var(--accent)" fill="none" stroke-width="1" opacity=".96">${cables}</g>
+ <path d="M-10 106Q47 106 105 48Q178.5 140 252 48Q310 106 370 106" stroke="var(--accent)" fill="none" stroke-width="2.7"/>
+ <path d="M0 113H360V120H0Z" fill="var(--accent)"/>
+ <path d="M0 119H360" stroke="var(--near)" stroke-width="2"/>
+ ${tower(105)}${tower(252)}
+ <path d="M0 119Q34 113 69 143L99 148 116 159H0ZM360 113Q332 115 307 133L274 144H360Z" fill="var(--near)"/>
+ <g transform="translate(190 144)"><path d="M-12 9H14L9 13H-7Z" fill="var(--front)"/><path d="M0 6V-13L-10 6ZM2-8V6H10Z" fill="var(--cloud)"/></g>
+ <path fill="var(--front)" d="M0 143Q35 136 59 153T119 170L156 190H0ZM360 144Q339 137 313 156T260 175L236 190H360Z"/>`;
+}
+function london(){
+ let spokes='';
+ for(let i=0;i<16;i++){
+  let a=i*Math.PI/8,x=103+39*Math.cos(a),y=92+39*Math.sin(a);
+  spokes+=`<path d="M103 92L${x} ${y}"/><circle cx="${x}" cy="${y}" r="2.4" fill="var(--mid)"/>`;
+ }
+ let turrets='';
+ for(let x=151;x<354;x+=14)turrets+=`<path d="M${x} 133v-25l3-8 3 8v25Z" fill="var(--near)"/><path class="lights" d="M${x+3} 116v9" stroke="var(--lit)" stroke-width="1.8"/>`;
+ return `<g fill="none" stroke="var(--mid)" stroke-width="1.1"><circle cx="103" cy="92" r="39" stroke-width="2.5"/>${spokes}<path d="m86 142 17-50 17 50" stroke-width="3"/></g>
+ ${buildings([[0,24,33],[23,17,50],[39,26,39],[65,22,25],[90,33,21],[120,24,32],[143,20,45],[162,40,29],[201,30,47],[229,25,35],[278,42,40],[319,24,51],[340,25,32]],'far',142,2)}
+ <path fill="var(--mid)" d="M0 129H360V151H0Z"/>
+ <path fill="var(--near)" d="M146 112H360V143H146Z"/>
+ ${turrets}
+ <g transform="translate(214)">
+ <path fill="var(--near)" d="M-15 140V77H15V140ZM-18 77V69H18V77ZM-14 68L-7 47H7L14 68Z"/>
+ <path fill="var(--front)" d="M-6 48V39L0 21 6 39V48M-17 70V58L-13 70M17 70V58L13 70"/>
+ <path d="M0 21V15" stroke="var(--front)" stroke-width="1.7"/>
+ <path d="M-16 76H16M-16 103H16M-14 108H14" stroke="var(--accent)" stroke-width="2"/>
+ <circle cx="0" cy="89" r="10.5" fill="#ffe6ac" stroke="var(--front)" stroke-width="2"/>
+ <g stroke="var(--front)" stroke-width="1.5" stroke-linecap="round"><path id="clockHands" d="M0 89V82M0 89H5"/></g>
+ <path d="M-8 113v17m8-17v17m8-17v17" stroke="var(--mid)" stroke-width="3"/>
+ </g>
+ <path fill="var(--near)" d="M298 140V87L304 78 310 87H323L329 78 335 87V140Z"/>
+ ${water(139)}
+ <path fill="var(--front)" fill-rule="evenodd" d="M0 133H360V158H0ZM9 158Q35 130 61 158ZM71 158Q97 130 123 158ZM133 158Q159 130 185 158ZM195 158Q221 130 247 158ZM257 158Q283 130 309 158ZM319 158Q345 130 371 158Z"/>
+ <path stroke="var(--near)" stroke-width="3" d="M0 132H360"/>
+ <g fill="var(--accent)"><rect x="62" y="117" width="34" height="15" rx="2"/><path d="M64 120h29v4H64Zm0 6h29v4H64Z" fill="var(--lit)"/></g>
+ <path fill="var(--front)" d="M0 163 52 170 87 190H0ZM360 155 332 164 295 190H360Z"/>`;
+}
+function tokyo(){
+ let bars='';
+ for(let y=74;y<155;y+=10){
+  let w=4+Math.pow((y-67)/85,1.6)*34;
+  let w2=4+Math.pow((y-57)/85,1.6)*34;
+  bars+=`<path d="M${-w} ${y}H${w}L${-w2} ${y+10}H${w2}L${-w} ${y}"/>`;
+ }
+ return `<path d="M0 112 46 97 72 87 107 52 134 81 156 91 199 111 265 137H0Z" fill="var(--far)"/>
+ <path d="m78 81 29-29 27 29-12-4-4 6-9-10-9 7-5-5Z" fill="#fff5dd" opacity=".82"/>
+ <path d="M0 104 43 98 74 109 109 93 143 108 192 102 227 115 286 91 315 104 360 91V166H0Z" fill="var(--mid)"/>
+ ${buildings([[0,30,34],[31,19,48],[49,30,33],[77,19,21],[95,28,43],[120,16,57],[135,21,32],[154,21,50],[174,26,31],[197,30,46],[226,26,32],[255,26,58],[280,19,75],[298,22,49],[320,18,56],[337,25,42]],'near',155,5)}
+ <g transform="translate(213 0)">
+ <path d="M0 22V59" stroke="var(--accent)" stroke-width="3"/>
+ <path d="M0 28V35M0 42V49" stroke="#fff1d8" stroke-width="3"/>
+ <circle cy="21" r="2" fill="#ff9365"/>
+ <g fill="none" stroke="var(--accent)" stroke-linejoin="round">
+ <path d="M-42 157Q-10 117-5 72L0 51 5 72Q10 117 42 157" stroke-width="5"/>
+ <g stroke-width="1.8">${bars}</g>
+ <path d="M-25 149Q0 112 25 149" stroke-width="4"/>
+ </g>
+ <path fill="var(--accent)" d="M-9 67H9V75H-9ZM-21 104H21L18 116H-18Z"/>
+ <path fill="#fff1d8" d="M-9 68H9V71H-9ZM-20 107H20V112H-20Z"/>
+ <path d="M-15 109H15" stroke="var(--front)" stroke-dasharray="3 2" stroke-width="3"/>
+ </g>
+ ${buildings([[0,33,58],[29,26,46],[53,35,70],[85,25,38],[109,36,51],[143,20,32],[162,23,45],[183,35,28],[216,33,37],[248,29,55],[274,39,48],[312,25,64],[335,31,79]],'front',186,9)}
+ <path fill="var(--accent)" d="M62 123h13v31H62Z"/><path d="M65 129h7m-7 5h7m-7 5h7m-7 5h7" stroke="#ffe9bf" stroke-width="2"/>
+ <path fill="var(--front)" d="M0 175H360V190H0Z"/>`;
+}
+function scene(id){
+ let stars='';
+ for(let i=0;i<26;i++){
+  let x=(i*137+26)%358,y=(i*37+8)%88;
+  stars+=`<circle cx="${x}" cy="${y}" r="${i%5===0?1.45:.8}" opacity="${.45+(i%5)*.12}"/>`;
+ }
+ const celestialX=id==='tyo'?152:id==='ldn'?165:189;
+ return `<svg viewBox="0 0 360 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+ <defs><linearGradient id="sky-${id}" x1="0" y1="0" x2="0" y2="1"><stop class="sky-top"/><stop class="sky-low" offset="1"/></linearGradient></defs>
+ <path fill="url(#sky-${id})" d="M0 0H360V180H0Z"/>
+ <g class="stars" fill="#fff9df">${stars}</g>
+ <g class="sun" transform="translate(${celestialX} 43)"><circle r="30" fill="#fff3bb" opacity=".2"/><circle r="20" fill="#fff2b4"/></g>
+ <g class="moon" transform="translate(${celestialX} 40)"><circle r="27" fill="#fff4cb" opacity=".065"/><path d="M8-17A18 18 0 1 0 18 8 18 18 0 0 1 8-17" fill="#fff2c8"/></g>
+ <g fill="var(--cloud)" opacity=".52"><path d="M-10 60Q-3 52 10 54Q17 43 30 47Q40 39 50 53Q64 51 73 60Z"/><path d="M260 38Q267 31 281 32Q288 20 301 28Q310 24 318 33Q333 30 340 38Z"/><path d="M245 47h53q-4 4-30 3Z"/></g>
+ ${id==='sf'?sf():id==='ldn'?london():tokyo()}
+ </svg>`;
+}
+for(const city of cities){
+ city.format=new Intl.DateTimeFormat('en-GB',{timeZone:city.zone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+ const card=document.createElement('article');
+ card.className='city';
+ card.setAttribute('aria-label',city.name);
+ card.innerHTML=`<div class="scene night">${scene(city.id)}<span class="period"></span></div>
+ <div class="details">
+ <div class="city-head"><h2>${city.name}</h2><span class="zone"></span></div>
+ <div class="time"></div>
+ <div class="meta"><span class="local-date"></span><span class="day-shift"></span></div>
+ </div>`;
+ $('cities').append(card);
+ city.card=card;
+}
+for(let i=0;i<24;i++)$('ticks').append(document.createElement('i'));
+for(const n of [0,3,6,9,12,15,18,21,23]){
+ const button=document.createElement('button');
+ button.type='button';
+ button.style.left=(n/23*100)+'%';
+ button.textContent=pad(n);
+ button.dataset.hour=n;
+ button.setAttribute('aria-label',`Set ${pad(n)}:00 UTC`);
+ $('scale').append(button);
+}
+function render(){
+ const base=Date.parse(date+'T00:00:00Z');
+ const instant=new Date(base+hour*3600000);
+ $('date').value=date;
+ $('dateText').textContent=dayFormat.format(instant);
+ $('hour').value=hour;
+ $('utc').textContent=pad(hour)+':00';
+ $('hour').setAttribute('aria-valuetext',pad(hour)+':00 UTC');
+ $('track').style.setProperty('--progress',hour/23*100+'%');
+ document.querySelectorAll('.preset').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.hour)===hour?'true':'false'));
+ for(const city of cities){
+  const parts={};
+  for(const p of city.format.formatToParts(instant))parts[p.type]=p.value;
+  const h=Number(parts.hour)%24,m=Number(parts.minute);
+  const localMidnight=Date.UTC(+parts.year,+parts.month-1,+parts.day);
+  const diff=Math.round((localMidnight-base)/86400000);
+  const offset=Math.round((localMidnight+h*3600000+m*60000-instant.getTime())/60000);
+  const abs=Math.abs(offset);
+  const zone=offset===0?'UTC':'UTC'+(offset>0?'+':'−')+Math.floor(abs/60)+(abs%60?':'+pad(abs%60):'');
+  const period=h<6||h>=20?'night':h<8||h>=18?'twilight':'day';
+  const label=period==='night'?'Night':period==='day'?'Day':h<8?'Dawn':'Dusk';
+  const find=s=>city.card.querySelector(s);
+  find('.time').textContent=pad(h)+':'+pad(m);
+  find('.zone').textContent=zone;
+  find('.local-date').textContent=shortDay.format(new Date(localMidnight));
+  find('.day-shift').textContent=diff===1?'Next day':diff===-1?'Prev day':'';
+  find('.scene').className='scene '+period;
+  find('.period').innerHTML=`<svg viewBox="0 0 24 24" class="icon" aria-hidden="true">${icons[period]}</svg>${label}`;
+  if(city.id==='ldn'){
+   const angle=(h%12+m/60)*Math.PI/6;
+   const minute=m*Math.PI/30;
+   $('clockHands').setAttribute('d',`M0 89L${Math.sin(angle)*5.5} ${89-Math.cos(angle)*5.5}M0 89L${Math.sin(minute)*7.5} ${89-Math.cos(minute)*7.5}`);
+  }
+ }
+ $('prev').disabled=date===$('date').min&&hour===0;
+ $('next').disabled=date===$('date').max&&hour===23;
+}
+function setHour(n){
+ hour=n;
+ render();
+}
+function step(delta){
+ const d=new Date(date+'T00:00:00Z');
+ d.setUTCHours(hour+delta);
+ const nextDate=d.toISOString().slice(0,10);
+ if(nextDate<$('date').min||nextDate>$('date').max)return;
+ date=nextDate;
+ hour=d.getUTCHours();
+ render();
+}
+$('hour').addEventListener('input',e=>setHour(+e.target.value));
+$('date').addEventListener('change',e=>{
+ const value=e.target.value;
+ if(value&&e.target.validity.valid)date=value;
+ render();
+});
+$('date').addEventListener('blur',()=>{$('date').value=date});
+$('prev').addEventListener('click',()=>step(-1));
+$('next').addEventListener('click',()=>step(1));
+document.querySelectorAll('[data-hour]').forEach(button=>button.addEventListener('click',()=>setHour(+button.dataset.hour)));
+$('reset').addEventListener('click',()=>{
+ date=initial;
+ hour=12;
+ render();
+});
+render();
+</script>
+</body>
+</html>

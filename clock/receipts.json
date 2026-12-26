@@ -1,0 +1,162 @@
+[
+  {
+    "id": "1-one",
+    "pair": 1,
+    "mode": "one",
+    "order": 1,
+    "model": "gpt-6.3-astra",
+    "effort": "low",
+    "target": 20000,
+    "began": "2026-12-26T16:09:21.598Z",
+    "ms": 187640,
+    "receipt": {
+      "input": 2748,
+      "read": 6784,
+      "output": 9058,
+      "write": 0,
+      "total": 18590,
+      "final": true
+    },
+    "error": null
+  },
+  {
+    "id": "1-edit",
+    "pair": 1,
+    "mode": "edit",
+    "order": 2,
+    "model": "gpt-6.3-astra",
+    "effort": "low",
+    "target": 20000,
+    "began": "2026-12-26T16:12:29.294Z",
+    "ms": 135690,
+    "receipt": {
+      "input": 8313,
+      "read": 55839,
+      "output": 5047,
+      "write": 0,
+      "total": 69199,
+      "final": true
+    },
+    "error": null
+  },
+  {
+    "id": "2-edit",
+    "pair": 2,
+    "mode": "edit",
+    "order": 3,
+    "model": "gpt-6.3-astra",
+    "effort": "low",
+    "target": 20000,
+    "began": "2026-12-26T16:14:45.031Z",
+    "ms": 118837,
+    "receipt": {
+      "input": 8029,
+      "read": 64712,
+      "output": 4575,
+      "write": 0,
+      "total": 77316,
+      "final": true
+    },
+    "error": null
+  },
+  {
+    "id": "2-one",
+    "pair": 2,
+    "mode": "one",
+    "order": 4,
+    "model": "gpt-6.3-astra",
+    "effort": "low",
+    "target": 20000,
+    "began": "2026-12-26T16:16:43.929Z",
+    "ms": 183975,
+    "receipt": {
+      "input": 2744,
+      "read": 6784,
+      "output": 8797,
+      "write": 0,
+      "total": 18325,
+      "final": true
+    },
+    "error": null
+  },
+  {
+    "id": "3-edit",
+    "pair": 3,
+    "mode": "edit",
+    "order": 5,
+    "model": "gpt-6.3-astra",
+    "effort": "low",
+    "target": 20000,
+    "began": "2026-12-26T16:19:47.960Z",
+    "ms": 111801,
+    "receipt": {
+      "input": 7630,
+      "read": 76577,
+      "output": 4227,
+      "write": 0,
+      "total": 88434,
+      "final": true
+    },
+    "error": null
+  },
+  {
+    "id": "3-one",
+    "pair": 3,
+    "mode": "one",
+    "order": 6,
+    "model": "gpt-6.3-astra",
+    "effort": "low",
+    "target": 20000,
+    "began": "2026-12-26T16:21:39.822Z",
+    "ms": 212756,
+    "receipt": {
+      "input": 2750,
+      "read": 6784,
+      "output": 10382,
+      "write": 0,
+      "total": 19916,
+      "final": true
+    },
+    "error": null
+  },
+  {
+    "id": "4-one",
+    "pair": 4,
+    "mode": "one",
+    "order": 7,
+    "model": "gpt-6.3-astra",
+    "effort": "low",
+    "target": 20000,
+    "began": "2026-12-26T16:25:12.646Z",
+    "ms": 166948,
+    "receipt": {
+      "input": 2746,
+      "read": 6784,
+      "output": 8122,
+      "write": 0,
+      "total": 17652,
+      "final": true
+    },
+    "error": null
+  },
+  {
+    "id": "4-edit",
+    "pair": 4,
+    "mode": "edit",
+    "order": 8,
+    "model": "gpt-6.3-astra",
+    "effort": "low",
+    "target": 20000,
+    "began": "2026-12-26T16:27:59.653Z",
+    "ms": 118009,
+    "receipt": {
+      "input": 7572,
+      "read": 54338,
+      "output": 4340,
+      "write": 0,
+      "total": 66250,
+      "final": true
+    },
+    "error": null
+  }
+]

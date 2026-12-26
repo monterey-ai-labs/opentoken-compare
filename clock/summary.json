@@ -1,0 +1,503 @@
+{
+  "version": 1,
+  "chrome": "159.0.8154.113",
+  "brief": "Make a beautiful, compact meeting planner for San Francisco, London and Tokyo. Pick a UTC date and slide through the hours. Show each local day and 24-hour time, with a day or night picture. Respect daylight saving via Intl. Start at 12:00 UTC on 2026-12-28. Make 17:00 UTC easy to test. Include reset. Fit a 320px phone and desktop. Offline, no external assets or text sharing.",
+  "runs": [
+    {
+      "id": "1-one",
+      "pair": 1,
+      "mode": "one",
+      "order": 1,
+      "model": "gpt-6.3-astra",
+      "effort": "low",
+      "target": 20000,
+      "began": "2026-12-26T16:09:21.598Z",
+      "ms": 187640,
+      "receipt": {
+        "input": 2748,
+        "read": 6784,
+        "output": 9058,
+        "write": 0,
+        "total": 18590,
+        "final": true
+      },
+      "error": null,
+      "delivered": true,
+      "file": "clock-lagoon.html",
+      "digest": "110235cf67247853b13a6a7e994ae9c60dcd132c07cedc3a2f2b1f52ba7d41b9",
+      "checks": {
+        "start": {
+          "pass": true,
+          "correct": 1,
+          "tested": 1,
+          "total": 1
+        },
+        "tokyo": {
+          "pass": true,
+          "correct": 1,
+          "tested": 1,
+          "total": 1
+        },
+        "summer": {
+          "pass": true,
+          "correct": 24,
+          "tested": 24,
+          "total": 24
+        },
+        "offsets": {
+          "pass": true,
+          "correct": 12,
+          "tested": 12,
+          "total": 12
+        },
+        "reset": {
+          "pass": true,
+          "correct": 1,
+          "tested": 1,
+          "total": 1
+        },
+        "phone": {
+          "pass": true,
+          "correct": 3,
+          "tested": 3,
+          "total": 3
+        }
+      },
+      "pass": 6
+    },
+    {
+      "id": "1-edit",
+      "pair": 1,
+      "mode": "edit",
+      "order": 2,
+      "model": "gpt-6.3-astra",
+      "effort": "low",
+      "target": 20000,
+      "began": "2026-12-26T16:12:29.294Z",
+      "ms": 135690,
+      "receipt": {
+        "input": 8313,
+        "read": 55839,
+        "output": 5047,
+        "write": 0,
+        "total": 69199,
+        "final": true
+      },
+      "error": null,
+      "delivered": true,
+      "file": "clock-lotus.html",
+      "digest": "1806036fa42e03ae00f4aef854cfaaab18761b3cb256822fac2ce4fa83d5977b",
+      "checks": {
+        "start": {
+          "pass": true,
+          "correct": 1,
+          "tested": 1,
+          "total": 1
+        },
+        "tokyo": {
+          "pass": true,
+          "correct": 1,
+          "tested": 1,
+          "total": 1
+        },
+        "summer": {
+          "pass": true,
+          "correct": 24,
+          "tested": 24,
+          "total": 24
+        },
+        "offsets": {
+          "pass": true,
+          "correct": 12,
+          "tested": 12,
+          "total": 12
+        },
+        "reset": {
+          "pass": true,
+          "correct": 1,
+          "tested": 1,
+          "total": 1
+        },
+        "phone": {
+          "pass": true,
+          "correct": 3,
+          "tested": 3,
+          "total": 3
+        }
+      },
+      "pass": 6
+    },
+    {
+      "id": "2-edit",
+      "pair": 2,
+      "mode": "edit",
+      "order": 3,
+      "model": "gpt-6.3-astra",
+      "effort": "low",
+      "target": 20000,
+      "began": "2026-12-26T16:14:45.031Z",
+      "ms": 118837,
+      "receipt": {
+        "input": 8029,
+        "read": 64712,
+        "output": 4575,
+        "write": 0,
+        "total": 77316,
+        "final": true
+      },
+      "error": null,
+      "delivered": true,
+      "file": "clock-canyon.html",
+      "digest": "88b402b3d9ce4a9f6cf640fe9327ec334be393c65cd1e5915168b876642202e5",
+      "checks": {
+        "start": {
+          "pass": true,
+          "correct": 1,
+          "tested": 1,
+          "total": 1
+        },
+        "tokyo": {
+          "pass": true,
+          "correct": 1,
+          "tested": 1,
+          "total": 1
+        },
+        "summer": {
+          "pass": true,
+          "correct": 24,
+          "tested": 24,
+          "total": 24
+        },
+        "offsets": {
+          "pass": true,
+          "correct": 12,
+          "tested": 12,
+          "total": 12
+        },
+        "reset": {
+          "pass": true,
+          "correct": 1,
+          "tested": 1,
+          "total": 1
+        },
+        "phone": {
+          "pass": true,
+          "correct": 3,
+          "tested": 3,
+          "total": 3
+        }
+      },
+      "pass": 6
+    },
+    {
+      "id": "2-one",
+      "pair": 2,
+      "mode": "one",
+      "order": 4,
+      "model": "gpt-6.3-astra",
+      "effort": "low",
+      "target": 20000,
+      "began": "2026-12-26T16:16:43.929Z",
+      "ms": 183975,
+      "receipt": {
+        "input": 2744,
+        "read": 6784,
+        "output": 8797,
+        "write": 0,
+        "total": 18325,
+        "final": true
+      },
+      "error": null,
+      "delivered": true,
+      "file": "clock-glacier.html",
+      "digest": "a12f789aae4e599c43af2ce7c7089296180f97125591269f3e7f456a5cb89bc6",
+      "checks": {
+        "start": {
+          "pass": true,
+          "correct": 1,
+          "tested": 1,
+          "total": 1
+        },
+        "tokyo": {
+          "pass": true,
+          "correct": 1,
+          "tested": 1,
+          "total": 1
+        },
+        "summer": {
+          "pass": true,
+          "correct": 24,
+          "tested": 24,
+          "total": 24
+        },
+        "offsets": {
+          "pass": true,
+          "correct": 12,
+          "tested": 12,
+          "total": 12
+        },
+        "reset": {
+          "pass": true,
+          "correct": 1,
+          "tested": 1,
+          "total": 1
+        },
+        "phone": {
+          "pass": true,
+          "correct": 3,
+          "tested": 3,
+          "total": 3
+        }
+      },
+      "pass": 6
+    },
+    {
+      "id": "3-edit",
+      "pair": 3,
+      "mode": "edit",
+      "order": 5,
+      "model": "gpt-6.3-astra",
+      "effort": "low",
+      "target": 20000,
+      "began": "2026-12-26T16:19:47.960Z",
+      "ms": 111801,
+      "receipt": {
+        "input": 7630,
+        "read": 76577,
+        "output": 4227,
+        "write": 0,
+        "total": 88434,
+        "final": true
+      },
+      "error": null,
+      "delivered": true,
+      "file": "clock-desert.html",
+      "digest": "4b18aae0864e792c444761bbb44b5b1c5855e14a754990b635688675b469e663",
+      "checks": {
+        "start": {
+          "pass": true,
+          "correct": 1,
+          "tested": 1,
+          "total": 1
+        },
+        "tokyo": {
+          "pass": true,
+          "correct": 1,
+          "tested": 1,
+          "total": 1
+        },
+        "summer": {
+          "pass": true,
+          "correct": 24,
+          "tested": 24,
+          "total": 24
+        },
+        "offsets": {
+          "pass": true,
+          "correct": 12,
+          "tested": 12,
+          "total": 12
+        },
+        "reset": {
+          "pass": true,
+          "correct": 1,
+          "tested": 1,
+          "total": 1
+        },
+        "phone": {
+          "pass": true,
+          "correct": 3,
+          "tested": 3,
+          "total": 3
+        }
+      },
+      "pass": 6
+    },
+    {
+      "id": "3-one",
+      "pair": 3,
+      "mode": "one",
+      "order": 6,
+      "model": "gpt-6.3-astra",
+      "effort": "low",
+      "target": 20000,
+      "began": "2026-12-26T16:21:39.822Z",
+      "ms": 212756,
+      "receipt": {
+        "input": 2750,
+        "read": 6784,
+        "output": 10382,
+        "write": 0,
+        "total": 19916,
+        "final": true
+      },
+      "error": null,
+      "delivered": true,
+      "file": "clock-marsh.html",
+      "digest": "3b729251db3c1afa3481ec1bcfafa2318ba8fa40f1e1852c8cb3ca32efe4ece5",
+      "checks": {
+        "start": {
+          "pass": true,
+          "correct": 1,
+          "tested": 1,
+          "total": 1
+        },
+        "tokyo": {
+          "pass": true,
+          "correct": 1,
+          "tested": 1,
+          "total": 1
+        },
+        "summer": {
+          "pass": true,
+          "correct": 24,
+          "tested": 24,
+          "total": 24
+        },
+        "offsets": {
+          "pass": true,
+          "correct": 12,
+          "tested": 12,
+          "total": 12
+        },
+        "reset": {
+          "pass": true,
+          "correct": 1,
+          "tested": 1,
+          "total": 1
+        },
+        "phone": {
+          "pass": true,
+          "correct": 3,
+          "tested": 3,
+          "total": 3
+        }
+      },
+      "pass": 6
+    },
+    {
+      "id": "4-one",
+      "pair": 4,
+      "mode": "one",
+      "order": 7,
+      "model": "gpt-6.3-astra",
+      "effort": "low",
+      "target": 20000,
+      "began": "2026-12-26T16:25:12.646Z",
+      "ms": 166948,
+      "receipt": {
+        "input": 2746,
+        "read": 6784,
+        "output": 8122,
+        "write": 0,
+        "total": 17652,
+        "final": true
+      },
+      "error": null,
+      "delivered": true,
+      "file": "clock-forest.html",
+      "digest": "04d97d0b44fd2509f8f4b12664855712d60be1dc9bbefe5441bc92dd52da63cc",
+      "checks": {
+        "start": {
+          "pass": true,
+          "correct": 1,
+          "tested": 1,
+          "total": 1
+        },
+        "tokyo": {
+          "pass": true,
+          "correct": 1,
+          "tested": 1,
+          "total": 1
+        },
+        "summer": {
+          "pass": true,
+          "correct": 24,
+          "tested": 24,
+          "total": 24
+        },
+        "offsets": {
+          "pass": true,
+          "correct": 12,
+          "tested": 12,
+          "total": 12
+        },
+        "reset": {
+          "pass": true,
+          "correct": 1,
+          "tested": 1,
+          "total": 1
+        },
+        "phone": {
+          "pass": true,
+          "correct": 3,
+          "tested": 3,
+          "total": 3
+        }
+      },
+      "pass": 6
+    },
+    {
+      "id": "4-edit",
+      "pair": 4,
+      "mode": "edit",
+      "order": 8,
+      "model": "gpt-6.3-astra",
+      "effort": "low",
+      "target": 20000,
+      "began": "2026-12-26T16:27:59.653Z",
+      "ms": 118009,
+      "receipt": {
+        "input": 7572,
+        "read": 54338,
+        "output": 4340,
+        "write": 0,
+        "total": 66250,
+        "final": true
+      },
+      "error": null,
+      "delivered": true,
+      "file": "clock-island.html",
+      "digest": "19e5178c063307ee0cabe6d052682a30e01929acaa97c35e4985e17416273203",
+      "checks": {
+        "start": {
+          "pass": true,
+          "correct": 1,
+          "tested": 1,
+          "total": 1
+        },
+        "tokyo": {
+          "pass": true,
+          "correct": 1,
+          "tested": 1,
+          "total": 1
+        },
+        "summer": {
+          "pass": true,
+          "correct": 24,
+          "tested": 24,
+          "total": 24
+        },
+        "offsets": {
+          "pass": true,
+          "correct": 12,
+          "tested": 12,
+          "total": 12
+        },
+        "reset": {
+          "pass": true,
+          "correct": 1,
+          "tested": 1,
+          "total": 1
+        },
+        "phone": {
+          "pass": true,
+          "correct": 3,
+          "tested": 3,
+          "total": 3
+        }
+      },
+      "pass": 6
+    }
+  ]
+}

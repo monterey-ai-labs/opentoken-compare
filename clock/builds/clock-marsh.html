@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f3ed">
+<title>One World Clock</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#182d36;--muted:#64747a;--paper:#f5f3ed;--line:#d8dedb;--green:#126c60}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button,input{-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible{outline:3px solid #43a99a;outline-offset:4px}
+main{width:min(1060px,100%);margin:auto;padding:clamp(20px,4vh,48px) clamp(16px,4vw,48px) 24px}
+header,.brand,.datebox,.cityhead,.meta,.controlshead,.actions,.utc,.legend,.status{display:flex;align-items:center}
+header{justify-content:space-between;gap:16px;margin-bottom:24px}
+.brand{gap:12px}
+.logo{width:42px;height:42px;flex-shrink:0}
+h1,h2,p{margin:0}
+h1{font-size:clamp(21px,3vw,30px);letter-spacing:-1.2px;line-height:1.15;font-weight:750}
+.subtitle{font-size:12px;color:var(--muted);margin-top:4px;letter-spacing:.15px}
+.datebox{gap:10px;background:#fffefa;border:1px solid var(--line);border-radius:12px;padding:9px 13px;position:relative;cursor:pointer;box-shadow:0 2px 2px #182d3604}
+.datebox svg{width:19px;height:19px;color:var(--green);flex-shrink:0}
+.datebox small,.eyebrow{display:block;font-size:10px;line-height:1.3;font-weight:750;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted)}
+#dateLabel{display:block;font-size:14px;font-weight:650;margin-top:2px;white-space:nowrap}
+.datebox input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.datebox input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.datebox:focus-within{outline:3px solid #43a99a;outline-offset:3px}
+.datebox .down{width:15px;color:var(--muted)}
+.cities{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.card{border:1px solid #d9dedb;border-radius:20px;background:#fffefa;overflow:hidden;box-shadow:0 4px 9px #243c4105,0 1px 2px #243c4105}
+.art{position:relative;aspect-ratio:320/157;overflow:hidden;background:#193351}
+.art svg{display:block;width:100%;height:100%}
+.phase{position:absolute;top:12px;left:12px;border-radius:30px;padding:5px 9px;display:flex;align-items:center;gap:5px;font-size:10px;font-weight:650;letter-spacing:.15px;background:#fff9eddb;color:#25424b;backdrop-filter:blur(5px)}
+.phase svg{width:13px;height:13px}
+.night .phase{background:#10233e91;color:#fff5d8;border:1px solid #ffffff30}
+.info{padding:16px 18px 17px}
+.cityhead{justify-content:space-between;gap:4px}
+h2{font-size:clamp(16px,2vw,20px);letter-spacing:-.55px;font-weight:700;white-space:nowrap}
+.zone{font-size:11px;color:var(--muted);font-weight:550;white-space:nowrap}
+.localtime{font-size:clamp(40px,5.5vw,58px);line-height:1.1;letter-spacing:-2.6px;font-weight:600;font-variant-numeric:tabular-nums;margin:8px 0 7px}
+.meta{gap:7px;min-height:19px;flex-wrap:wrap;color:var(--muted);font-weight:500;font-size:13px}
+.shift{background:#e6f1ea;color:#246958;border-radius:5px;padding:3px 6px;font-size:10px;font-weight:700;white-space:nowrap}
+.shift:empty{display:none}
+.planner{background:#fffefa;border:1px solid var(--line);border-radius:20px;margin-top:17px;padding:19px 24px 18px;box-shadow:0 3px 8px #182d3604}
+.controlshead{justify-content:space-between;gap:12px}
+.utc{gap:10px}
+#utcTime{font-size:32px;font-weight:650;letter-spacing:-1.4px;font-variant-numeric:tabular-nums;line-height:1.1}
+.utcTag{background:#e6f1ed;color:var(--green);font-size:11px;letter-spacing:1px;border-radius:6px;padding:5px 7px;font-weight:750}
+.actions{gap:8px}
+.action{min-height:35px;display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:9px;background:transparent;border:1px solid #d6ded9;padding:7px 12px;font-weight:600;font-size:13px;white-space:nowrap;transition:background .15s,transform .15s}
+.action svg{width:15px;height:15px}
+.action:hover{background:#eef3ef}
+.action:active{transform:scale(.96)}
+#quick{background:#e9f3ed;color:#126c60;border-color:#c8e3d8}
+#quick:hover,#quick[aria-pressed="true"]{background:#126c60;color:white;border-color:#126c60}
+.ruler{margin:18px 8px 0;position:relative;height:53px;--pos:52.173913%}
+.rail{height:9px;position:absolute;top:10px;left:0;right:0;background:linear-gradient(90deg,#25436c 0%,#536997 16%,#ebb184 26%,#f2ce83 37%,#f4c473 60%,#ee986e 74%,#5b648e 85%,#263d60 100%);border-radius:6px}
+.ticks{position:absolute;top:10px;height:9px;left:0;right:0;pointer-events:none}
+.tick{position:absolute;height:100%;width:1px;background:#fffefa8c;transform:translateX(-50%)}
+.tick.major{background:#fffefa;height:100%;width:2px}
+.hourlabel{position:absolute;top:30px;transform:translateX(-50%);font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;font-weight:550}
+.hourlabel.current{color:var(--green);font-weight:800}
+.knob{position:absolute;left:var(--pos);top:14.5px;transform:translate(-50%,-50%);width:24px;height:24px;border:3px solid #fffefa;border-radius:50%;background:var(--green);box-shadow:0 0 0 1px #126c6040,0 2px 5px #182d3650;pointer-events:none;display:grid;place-items:center}
+.knob:after{content:"";width:5px;height:5px;border-radius:50%;background:#fff}
+#hour{appearance:none;-webkit-appearance:none;position:absolute;left:-12px;top:-8px;width:calc(100% + 24px);height:45px;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+#hour::-webkit-slider-thumb{appearance:none;width:24px;height:30px}
+#hour::-moz-range-thumb{width:24px;height:30px;border:0}
+.ruler:focus-within .knob{box-shadow:0 0 0 4px #52ad9d70}
+.ruler:has(input:active) .knob{transform:translate(-50%,-50%) scale(1.12)}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:13px;font-size:11px;color:var(--muted);padding:0 3px}
+.status,.legend{gap:6px}
+.status svg,.legend svg{width:14px;height:14px;flex-shrink:0}
+@media(min-width:1100px) and (min-height:720px){main{padding-top:8vh}header{margin-bottom:32px}.info{padding:20px 22px}.planner{margin-top:22px;padding:24px 28px}}
+@media(max-height:620px) and (min-width:701px){main{padding-top:18px;padding-bottom:12px}header{margin-bottom:16px}.art{aspect-ratio:320/145}.info{padding:12px 16px 13px}.localtime{margin:5px 0;font-size:46px}.planner{margin-top:14px;padding:15px 22px 10px}.ruler{margin-top:13px}.foot{margin-top:10px}}
+@media(max-width:760px){main{padding-left:18px;padding-right:18px}.cities{gap:10px}.info{padding:13px 12px}.zone{font-size:10px}.meta{font-size:12px;gap:5px}.localtime{font-size:42px}.phase{top:8px;left:8px}.cityhead{flex-wrap:wrap}}
+@media(max-width:650px){
+main{max-width:490px;padding:20px 15px}
+header{gap:8px;margin-bottom:17px}
+.brand{gap:8px}.logo{width:33px;height:33px}h1{font-size:21px;letter-spacing:-.9px}.subtitle{font-size:11px}
+.datebox{padding:8px 10px;gap:7px;border-radius:10px}
+.datebox .down{display:none}.datebox svg{width:16px}
+#dateLabel{font-size:12px}.datebox small{font-size:9px}
+.cities{grid-template-columns:1fr;gap:11px}
+.card{display:grid;grid-template-columns:41% 59%;border-radius:16px}
+.art{aspect-ratio:auto;min-height:128px;height:100%}
+.art>svg{position:absolute;inset:0}
+.info{padding:14px 15px;display:flex;flex-direction:column;justify-content:center}
+.cityhead{flex-wrap:nowrap}h2{font-size:17px}
+.localtime{font-size:42px;letter-spacing:-1.8px;margin:5px 0}
+.meta{font-size:12px}
+.phase{font-size:9px;padding:4px 7px;top:8px;left:8px}
+.planner{padding:17px 15px 12px;border-radius:16px;margin-top:13px}
+#utcTime{font-size:27px}.utc{gap:6px}.utcTag{font-size:10px;padding:4px 5px}
+.actions{gap:5px}.action{padding:7px 9px;font-size:12px}.action svg{width:14px}
+.ruler{margin:15px 7px 0}.hourlabel{font-size:10px}
+.foot{font-size:10px;flex-wrap:wrap;gap:6px;margin-top:11px}
+}
+@media(max-width:370px){
+main{padding:14px 11px}.logo{width:29px;height:29px}.brand{gap:6px}h1{font-size:18px}.subtitle{font-size:10px}
+.datebox{padding:7px 8px}.datebox svg{display:none}#dateLabel{font-size:11px}
+header{margin-bottom:13px}.card{grid-template-columns:39% 61%}.art{min-height:115px}
+.info{padding:11px 10px}h2{font-size:15px}.zone{font-size:9px}.localtime{font-size:36px}.meta{font-size:11px}.shift{font-size:9px}
+.planner{padding:14px 12px 9px}#utcTime{font-size:24px}.action{padding:7px 8px;font-size:11px}.actions{gap:4px}#reset svg{display:none}
+.foot{justify-content:center}.legend{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand">
+<svg class="logo" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+<circle cx="24" cy="24" r="23" fill="#126c60"/>
+<g stroke="#f9f5e8" stroke-width="1.5" stroke-linecap="round">
+<circle cx="24" cy="24" r="15.5"/>
+<ellipse cx="24" cy="24" rx="7.5" ry="15.5"/>
+<path d="M8.5 24h31M11.2 15.5Q24 21 36.8 15.5M11.2 32.5Q24 27 36.8 32.5"/>
+</g>
+<circle cx="35" cy="13" r="6" fill="#f7c16e" stroke="#126c60" stroke-width="2"/>
+</svg>
+<div><h1>One World Clock</h1><p class="subtitle">Three cities, one moment.</p></div>
+</div>
+<label class="datebox">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 14h2m4 0h2m-8 3h2"/></svg>
+<span><small>UTC date</small><span id="dateLabel">Dec 28, 2026</span></span>
+<svg class="down" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+<input type="date" id="date" aria-label="Choose UTC date" value="2026-12-28" min="1900-01-01" max="2100-12-31">
+</label>
+</header>
+<section class="cities" aria-label="Local times">
+<article class="card" id="sf">
+<div class="art"><svg viewBox="0 0 320 157" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><span class="phase"></span></div>
+<div class="info"><div class="cityhead"><h2>San Francisco</h2><span class="zone"></span></div><div class="localtime">04:00</div><div class="meta"><span class="localdate"></span><span class="shift"></span></div></div>
+</article>
+<article class="card" id="london">
+<div class="art"><svg viewBox="0 0 320 157" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><span class="phase"></span></div>
+<div class="info"><div class="cityhead"><h2>London</h2><span class="zone"></span></div><div class="localtime">12:00</div><div class="meta"><span class="localdate"></span><span class="shift"></span></div></div>
+</article>
+<article class="card" id="tokyo">
+<div class="art"><svg viewBox="0 0 320 157" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><span class="phase"></span></div>
+<div class="info"><div class="cityhead"><h2>Tokyo</h2><span class="zone"></span></div><div class="localtime">21:00</div><div class="meta"><span class="localdate"></span><span class="shift"></span></div></div>
+</article>
+</section>
+<section class="planner" aria-label="Meeting time planner">
+<div class="controlshead">
+<div class="utc"><output id="utcTime" for="hour">12:00</output><span class="utcTag">UTC</span></div>
+<div class="actions">
+<button type="button" class="action" id="quick" aria-pressed="false" aria-label="Set time to 17:00 UTC"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 5.5V10l3 2"/></svg>17:00</button>
+<button type="button" class="action" id="reset"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a7 7 0 1 1 1.6 6.5M3 3.5V8h4.5"/></svg>Reset</button>
+</div>
+</div>
+<div class="ruler" id="ruler">
+<div class="rail"></div><div class="ticks" id="ticks"></div>
+<div id="labels" aria-hidden="true"></div>
+<div class="knob"></div>
+<input id="hour" type="range" min="0" max="23" step="1" value="12" aria-label="Meeting hour in UTC" aria-valuetext="12:00 UTC">
+</div>
+</section>
+<div class="foot">
+<div class="status"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6.5 6.5 0 1 0 .1 4M16 4v4h-4M7 10l2 2 4-4"/></svg>Daylight saving included</div>
+<div class="legend"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 5v5l3 2"/></svg>24-hour time</div>
+</div>
+</main>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const date=$("date"),hour=$("hour"),ruler=$("ruler");
+const pad=n=>String(n).padStart(2,"0");
+const cities=[
+{id:"sf",zone:"America/Los_Angeles",lat:37.77,lon:-122.42},
+{id:"london",zone:"Europe/London",lat:51.51,lon:-.13},
+{id:"tokyo",zone:"Asia/Tokyo",lat:35.68,lon:139.69}
+];
+const dateFormat=new Intl.DateTimeFormat("en-US",{timeZone:"UTC",month:"short",day:"numeric",year:"numeric"});
+cities.forEach(c=>{
+c.el=$(c.id);
+c.format=new Intl.DateTimeFormat("en-GB",{timeZone:c.zone,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+c.dayFormat=new Intl.DateTimeFormat("en-US",{timeZone:c.zone,weekday:"short",month:"short",day:"numeric"});
+});
+for(let i=0;i<24;i++){
+const x=i/23*100;
+if(i>0&&i<23)$("ticks").insertAdjacentHTML("beforeend",`<i class="tick ${i%3===0?"major":""}" style="left:${x}%"></i>`);
+if(i%3===0||i===23)$("labels").insertAdjacentHTML("beforeend",`<span class="hourlabel" data-hour="${i}" style="left:${x}%">${pad(i)}</span>`);
+}
+const sunIcon='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="4"/><path d="M10 1v2m0 14v2M1 10h2m14 0h2M3.5 3.5 5 5m10 10 1.5 1.5m-13 0L5 15M15 5l1.5-1.5"/></svg>';
+const moonIcon='<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M15.9 13.6A7.4 7.4 0 0 1 6.4 4a7.5 7.5 0 1 0 9.5 9.6Z"/></svg>';
+const palettes={
+day:{top:"#71c5dc",bottom:"#fce5b6",cloud:"#fff9e8",far:"#8eb2b2",mid:"#528a91",front:"#245968",deep:"#194652",water:"#559cae",shine:"#d8f0e3",light:"#ffe9a0",bridge:"#cc523a",roof:"#37636b"},
+dawn:{top:"#788db6",bottom:"#ffc98d",cloud:"#ffe1c2",far:"#ab8f9f",mid:"#756e8b",front:"#494c70",deep:"#303c59",water:"#766f95",shine:"#ffd09a",light:"#ffe3a2",bridge:"#bd594b",roof:"#535372"},
+dusk:{top:"#797eb0",bottom:"#ffa771",cloud:"#ffd6b4",far:"#ac7b8b",mid:"#805f80",front:"#4a486b",deep:"#292f50",water:"#68668b",shine:"#f9bf92",light:"#ffdb8d",bridge:"#c75c48",roof:"#4d486b"},
+night:{top:"#122849",bottom:"#485d89",cloud:"#8ca0bd",far:"#495e81",mid:"#30496e",front:"#203a5b",deep:"#122a45",water:"#294c6d",shine:"#86a8bf",light:"#ffda86",bridge:"#d66a53",roof:"#2a4161"}
+};
+function solar(c,t){
+const rad=Math.PI/180,year=t.getUTCFullYear();
+const n=(Date.UTC(year,t.getUTCMonth(),t.getUTCDate())-Date.UTC(year,0,0))/86400000;
+const g=2*Math.PI/365*(n-1+(t.getUTCHours()-12)/24);
+const eq=229.18*(.000075+.001868*Math.cos(g)-.032077*Math.sin(g)-.014615*Math.cos(2*g)-.040849*Math.sin(2*g));
+const dec=.006918-.399912*Math.cos(g)+.070257*Math.sin(g)-.006758*Math.cos(2*g)+.000907*Math.sin(2*g)-.002697*Math.cos(3*g)+.00148*Math.sin(3*g);
+const solarHour=((t.getUTCHours()*60+eq+4*c.lon)%1440+1440)%1440/60;
+const angle=(solarHour-12)*15*rad;
+const alt=Math.asin(Math.sin(c.lat*rad)*Math.sin(dec)+Math.cos(c.lat*rad)*Math.cos(dec)*Math.cos(angle))/rad;
+return {alt,solarHour,phase:alt<-.833?"night":alt<10?(solarHour<12?"dawn":"dusk"):"day"};
+}
+function rect(x,y,w,h,fill,extra=""){return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" ${extra}/>`}
+function path(d,fill,extra=""){return `<path d="${d}" fill="${fill}" ${extra}/>`}
+function line(x,y,X,Y,color,width=1,extra=""){return `<path d="M${x} ${y}L${X} ${Y}" fill="none" stroke="${color}" stroke-width="${width}" ${extra}/>`}
+function circle(x,y,r,fill,extra=""){return `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" ${extra}/>`}
+function random(i){const v=Math.sin(i*127.1+311.7)*43758.5453;return v-Math.floor(v)}
+function windows(x,y,w,h,p,night,seed,step=6){
+let s="";
+for(let a=x+3;a<x+w-2;a+=step)for(let b=y+4;b<y+h-3;b+=6){
+const v=random(seed+a*5+b*7);
+if(v>.36)s+=rect(a,b,2,2.5,night&&v>.64?p.light:p.shine,`opacity="${night&&v>.64?.94:.27}"`);
+}
+return s;
+}
+function skyline(p,night,base,seed,fill,minH,maxH){
+let s="",x=-5,i=0;
+while(x<320){
+const w=8+Math.floor(random(seed+i)*15),h=minH+Math.floor(random(seed+i+80)*(maxH-minH));
+s+=rect(x,base-h,w,h,fill);
+if(random(i+seed+56)>.6)s+=rect(x+3,base-h-3,Math.max(3,w-8),4,fill);
+s+=windows(x,base-h,w,h,p,night,seed+i);
+x+=w+1;i++;
+}
+return s;
+}
+function water(p,night,y){
+let s=rect(0,y,320,160-y,p.water);
+for(let i=0;i<53;i++){
+const x=Math.floor(random(23+i)*320),Y=y+2+Math.floor(random(150+i)*(155-y));
+s+=rect(x,Y,3+Math.floor(random(i+66)*21),i%6===0?1.5:.8,i%7===0&&night?p.light:p.shine,`opacity="${.15+random(i+78)*.45}" rx=".5"`);
+}
+return s;
+}
+function sky(c,sol,p){
+const id=c.id,night=sol.phase==="night";
+let s=`<defs><linearGradient id="sky${id}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${p.top}"/><stop offset="1" stop-color="${p.bottom}"/></linearGradient><radialGradient id="glow${id}"><stop stop-color="#ffefba" stop-opacity=".5"/><stop offset="1" stop-color="#ffefba" stop-opacity="0"/></radialGradient></defs>`;
+s+=rect(0,0,320,157,`url(#sky${id})`);
+const cx=id==="sf"?192:id==="london"?198:128;
+if(night){
+for(let i=0;i<46;i++){
+const x=8+random(i+11)*308,y=5+random(i+117)*76;
+s+=circle(x,y,i%9===0?1.2:.65,"#fff5cc",`opacity="${.35+random(i+12)*.65}"`);
+if(i%12===0)s+=path(`M${x} ${y-3}l.7 2.3 2.3.7-2.3.7-.7 2.3-.7-2.3-2.3-.7 2.3-.7Z`,"#fff6d8");
+}
+s+=circle(cx,32,31,`url(#glow${id})`,'opacity=".28"');
+s+=path(`M${cx+7} 20a14 14 0 1 0 7 21 13 13 0 0 1-7-21Z`,"#fff3cc");
+}else{
+const cy=Math.max(25,69-sol.alt*.9);
+s+=circle(cx,cy,48,`url(#glow${id})`);
+s+=circle(cx,cy,16,"#fff0b9");
+}
+const cloud=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})" opacity="${night?.17:.72}">${path("M0 10Q2 4 12 5Q16-4 27 0Q34-10 46-4Q53-2 54 5Q66 3 70 10Z",p.cloud)}</g>`;
+s+=cloud(12,52,.85)+cloud(220,47,1.1)+cloud(74,33,.55);
+if(!night){
+s+=`<g fill="none" stroke="${p.front}" stroke-linecap="round" stroke-width="1.5" opacity=".8"><path d="M101 42q4-3 8 1 3-4 8-3M120 34q3-2 6 1 2-3 6-2"/></g>`;
+}
+return s;
+}
+function sanFrancisco(p,night){
+let s=path("M0 92Q20 75 40 84T82 78Q105 66 129 87L153 93Q184 70 208 82T255 74Q285 55 320 82V125H0Z",p.far);
+s+=path("M0 103Q30 85 52 96T106 94Q151 105 188 96T240 94Q280 77 320 90V121H0Z",p.mid);
+s+=skyline(p,night,118,67,p.mid,8,26);
+s+=path("M234 110 241 69 248 110Z",p.front);
+s+=line(241,69,241,62,p.front,1);
+s+=water(p,night,117);
+s+=path("M0 105Q27 103 53 119L70 127H0Z",p.front);
+s+=path("M320 96Q298 94 276 112L250 123H320Z",p.front);
+const bridge=p.bridge;
+s+=path("M-5 105Q49 101 111 96Q185 93 224 97L325 106V111L224 102Q185 98 111 101L-5 111Z",bridge);
+s+=line(0,111,111,101,p.deep,1.7)+line(111,101,224,102,p.deep,1.7)+line(224,102,320,111,p.deep,1.7);
+const cable=(x1,y1,x2,y2,depth)=>{
+let a="";
+for(let x=x1+7;x<x2;x+=7){
+const t=(x-x1)/(x2-x1),y=y1+(y2-y1)*t+4*depth*t*(1-t);
+const end=95+Math.pow((x-159)/160,2)*10;
+a+=line(x,y,x,end,bridge,.85);
+}
+return a+path(`M${x1} ${y1}Q${(x1+x2)/2} ${(y1+y2)/2+2*depth} ${x2} ${y2}`,"none",`stroke="${bridge}" stroke-width="2.2"`);
+};
+s+=cable(-20,89,110,38,19)+cable(110,38,218,54,35)+cable(218,54,341,92,13);
+function tower(x,y,bottom,w){
+let a="";
+a+=path(`M${x-w/2} ${y}h4l-1 ${bottom-y}h-6ZM${x+w/2-4} ${y}h4l3 ${bottom-y}h-6Z`,bridge);
+for(let j=0;j<4;j++)a+=rect(x-w/2,y+5+j*15,w,4,bridge);
+a+=rect(x-w/2-4,bottom-4,w+8,5,p.deep);
+a+=rect(x-w/2-2,bottom-8,w+4,5,bridge);
+a+=rect(x-w/2,y-2,4,3,night?p.light:bridge)+rect(x+w/2-4,y-2,4,3,night?p.light:bridge);
+return a;
+}
+s+=tower(110,35,133,18)+tower(218,50,119,14);
+for(let x=0;x<320;x+=13)s+=circle(x,96+Math.pow((x-159)/160,2)*10,.9,night?p.light:"#f7d1a1");
+s+=path("M0 125Q38 116 76 140L109 157H0Z",p.deep);
+s+=path("M320 125Q280 126 260 145L229 157H320Z",p.deep);
+s+=path("M150 137h24l-5 4h-15Z",p.deep)+path("M161 124v12h-8Z","#f7e6c4")+line(162,122,162,137,p.deep);
+return s;
+}
+function london(p,night,h,m){
+let s=skyline(p,night,118,32,p.far,12,37);
+s+=`<g stroke="${p.mid}" fill="none" opacity=".85"><circle cx="236" cy="91" r="33" stroke-width="2"/><circle cx="236" cy="91" r="30"/>`;
+for(let i=0;i<16;i++){
+const a=i*Math.PI/8,x=236+33*Math.cos(a),y=91+33*Math.sin(a);
+s+=line(236,91,x,y,p.mid,.65)+circle(x,y,2.4,p.mid);
+}
+s+=`</g>`;
+s+=path("M222 124 236 88 250 124H245L236 98 227 124Z",p.mid);
+s+=skyline(p,night,123,13,p.mid,9,23);
+s+=water(p,night,122);
+const stone=night?"#655876":"#b68655",trim=night?"#a38975":"#e4bc7f",roof=night?"#26364d":"#385763";
+s+=rect(0,96,137,28,stone);
+for(let x=0;x<133;x+=11){
+s+=path(`M${x} 100v-8h2v-4h2v4h5v8Z`,stone);
+s+=rect(x+3,102,4,15,night?p.light:p.front,'opacity=".75"');
+s+=line(x+1,97,x+1,123,trim,1.3);
+}
+s+=rect(0,118,140,5,trim)+rect(0,97,139,2,trim);
+for(const x of [32,75,105]){
+s+=rect(x,82,13,42,stone)+path(`M${x-2} 83l8.5-14 8.5 14Z`,roof);
+s+=rect(x+3,88,3,12,night?p.light:p.front)+rect(x+8,88,3,12,night?p.light:p.front);
+s+=line(x+6.5,69,x+6.5,62,roof);
+}
+s+=rect(133,59,30,65,stone)+rect(135,61,3,60,trim)+rect(158,61,3,60,trim);
+s+=rect(130,55,36,6,trim)+rect(131,78,34,5,trim)+rect(134,84,28,3,trim);
+for(let x=141;x<=155;x+=6)s+=rect(x,90,3,28,night?p.light:p.front,'opacity=".75"');
+s+=path("M129 55 139 36H157L167 55Z",roof)+rect(138,32,20,7,stone);
+s+=path("M136 33 148 10 160 33Z",roof)+line(148,12,148,5,trim,1.5)+circle(148,6,1.4,trim);
+s+=line(132,55,132,43,roof,2)+line(164,55,164,43,roof,2);
+s+=circle(148,68,12.3,roof)+circle(148,68,10.5,night?"#ffe8a4":"#fff0cc");
+for(let i=0;i<12;i++){
+const a=i*Math.PI/6;
+s+=line(148+8*Math.sin(a),68-8*Math.cos(a),148+9.5*Math.sin(a),68-9.5*Math.cos(a),p.deep,.8);
+}
+const a=(h%12+m/60)*Math.PI/6,b=m*Math.PI/30;
+s+=line(148,68,148+5.6*Math.sin(a),68-5.6*Math.cos(a),p.deep,1.65)+line(148,68,148+7.6*Math.sin(b),68-7.6*Math.cos(b),p.deep,1.2)+circle(148,68,1.3,p.deep);
+s+=path("M0 124H320V130H310Q291 112 272 130H261Q242 112 223 130H211Q192 112 173 130H161Q142 112 123 130H111Q92 112 73 130H61Q42 112 23 130H0Z",p.front);
+s+=rect(0,119,320,4,p.front)+rect(0,118,320,1.3,trim);
+for(let x=12;x<320;x+=36)s+=line(x,110,x,119,p.deep,1.3)+circle(x,109,1.8,night?p.light:p.deep);
+s+=path("M198 139h39l-7 5h-26Z",p.deep)+rect(207,134,19,5,"#f8d3a1")+rect(213,130,7,4,p.deep);
+s+=path("M0 144Q22 136 51 150L81 157H0Z",p.deep);
+return s;
+}
+function tokyo(p,night){
+let s=path("M0 107 57 86 81 76 108 67 137 45 149 45 168 60 193 74 217 85 264 101 320 92V124H0Z",p.far);
+s+=path("M105 69 137 45 149 45 170 61 188 72 165 65 156 61 155 67 143 59 136 64 131 59 120 67 123 61Z",night?"#a9b8d4":"#fff5e6");
+s+=path("M0 93Q40 78 86 92T181 88Q223 77 263 88T320 80V123H0Z",p.mid);
+s+=skyline(p,night,132,75,p.mid,16,39);
+s+=rect(69,77,20,54,p.front)+rect(71,73,16,5,p.front)+line(78,73,78,59,p.front,1.3);
+s+=windows(69,77,20,54,p,night,88,5);
+s+=rect(247,60,21,73,p.front)+rect(251,56,13,4,p.front)+line(258,56,258,43,p.front);
+s+=windows(247,60,21,73,p,night,133,5);
+const red=night?"#f48a5b":"#d6583f",white=night?"#ffe8c3":"#f9e5c9";
+s+=line(187,18,187,58,red,2)+line(187,22,187,26,white,2.4)+line(187,30,187,34,white,2.4);
+s+=path("M184 39H190L193 72Q197 103 219 133H208Q192 106 187 84Q182 106 166 133H155Q177 103 181 72Z",red);
+for(let i=0;i<8;i++){
+const y=48+i*9,w=3+i*i*.29,nw=3+(i+1)*(i+1)*.29;
+s+=line(187-w,y,187+nw,y+9,red,1.3)+line(187+w,y,187-nw,y+9,red,1.3);
+s+=line(187-w,y,187+w,y,i%3===0?white:red,1.5);
+}
+s+=path("M181 53h12l-1 6h-10Z",white)+path("M175 73h24l-3 8h-18Z",red)+rect(175,74,24,3,white);
+s+=line(173,104,201,104,white,2)+line(167,115,207,115,red,2);
+s+=circle(187,17,1.7,night?"#ffaf75":red);
+s+=skyline(p,night,158,112,p.front,23,48);
+s+=skyline(p,night,158,138,p.deep,9,28);
+s+=path("M0 126 34 114 68 125Z",p.deep)+rect(14,125,39,30,p.deep);
+s+=path("M0 114 34 103 68 114 58 117H10Z",p.deep)+rect(20,114,28,10,p.deep);
+s+=path("M5 103 34 92 63 103 52 106H16Z",p.deep)+line(34,93,34,79,p.deep,2);
+for(let i=0;i<4;i++)s+=rect(23+i*6,117,3,5,night?p.light:p.mid);
+return s;
+}
+function render(){
+if(!date.value||!date.validity.valid)return;
+const h=Number(hour.value),t=new Date(date.value+"T"+pad(h)+":00:00Z");
+if(!Number.isFinite(t.getTime()))return;
+$("dateLabel").textContent=dateFormat.format(t);
+$("utcTime").textContent=pad(h)+":00";
+hour.setAttribute("aria-valuetext",pad(h)+":00 UTC");
+ruler.style.setProperty("--pos",h/23*100+"%");
+$("quick").setAttribute("aria-pressed",String(h===17));
+document.querySelectorAll(".hourlabel").forEach(el=>el.classList.toggle("current",Number(el.dataset.hour)===h));
+const utcDay=Date.UTC(t.getUTCFullYear(),t.getUTCMonth(),t.getUTCDate());
+for(const c of cities){
+const parts={};
+for(const item of c.format.formatToParts(t))if(item.type!=="literal")parts[item.type]=Number(item.value);
+const localDay=Date.UTC(parts.year,parts.month-1,parts.day);
+const offset=(localDay+parts.hour*3600000+parts.minute*60000-t.getTime())/60000;
+const diff=(localDay-utcDay)/86400000;
+const offsetString=offset===0?"UTC":`UTC${offset>0?"+":"−"}${Math.floor(Math.abs(offset)/60)}${Math.abs(offset)%60?":"+pad(Math.abs(offset)%60):""}`;
+const el=c.el;
+el.querySelector(".zone").textContent=offsetString;
+el.querySelector(".localtime").textContent=pad(parts.hour)+":"+pad(parts.minute);
+el.querySelector(".localdate").textContent=c.dayFormat.format(t);
+el.querySelector(".shift").textContent=diff>0?"+1 day":diff<0?"−1 day":"";
+const sol=solar(c,t),p=palettes[sol.phase],night=sol.phase==="night";
+el.classList.toggle("night",night);
+const phaseName={day:"Day",night:"Night",dawn:"Morning",dusk:"Evening"}[sol.phase];
+el.querySelector(".phase").innerHTML=(night?moonIcon:sunIcon)+phaseName;
+const art=el.querySelector(".art>svg");
+art.innerHTML=sky(c,sol,p)+(c.id==="sf"?sanFrancisco(p,night):c.id==="london"?london(p,night,parts.hour,parts.minute):tokyo(p,night));
+}
+}
+let lastDate=date.value;
+date.addEventListener("input",()=>{
+if(date.value&&date.validity.valid){lastDate=date.value;render()}
+});
+function commitDate(){
+if(!date.value||!date.validity.valid)date.value=lastDate;
+else lastDate=date.value;
+render();
+}
+date.addEventListener("change",commitDate);
+date.addEventListener("blur",commitDate);
+date.addEventListener("click",()=>{
+if(typeof date.showPicker==="function"){try{date.showPicker()}catch(e){}}
+});
+hour.addEventListener("input",render);
+$("quick").addEventListener("click",()=>{hour.value="17";commitDate()});
+$("reset").addEventListener("click",()=>{
+date.value="2026-12-28";lastDate=date.value;hour.value="12";render();
+});
+render();
+})();
+</script>
+</body>
+</html>
