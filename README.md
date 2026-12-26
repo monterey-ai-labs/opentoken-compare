@@ -8,7 +8,7 @@ Put two screenshots or two HTML prototypes in one file. Each reviewer sees the v
 
 Across these six runs, cached input accounted for **95.8% of the extra tokens** in the runs with edits. The ratio fell from 5.66× to 1.31× when we excluded cache reads. Both sets of builds passed the same 20 checks, written after the runs. This small sample used different tools and settings and tells us little about prices or other projects.
 
-[See each check and the token receipts](https://opentoken2.vercel.app/compare#checks) · [Run the checks locally](bench)
+[See each check and the token receipts](https://opentoken2.vercel.app/compare/checks) · [Run the checks locally](bench)
 
 ## Try a pair
 
@@ -50,8 +50,8 @@ Each task used the same request, Codex model and 20,000-token target twice. One 
 | Task | One answer | With edits | Extra tokens | Extra cached input | Share of gap |
 |---|---:|---:|---:|---:|---:|
 | [Tiny Golf](https://opentoken2.vercel.app/compare#golf) | 21,650 | 98,155 | 76,505 | 75,340 | 98.5% |
-| [World clock](https://opentoken2.vercel.app/compare#time) | 18,554 | 105,743 | 87,189 | 83,879 | 96.2% |
-| [Sorting race](https://opentoken2.vercel.app/compare#sort) | 15,212 | 109,636 | 94,424 | 88,036 | 93.2% |
+| [World clock](https://opentoken2.vercel.app/compare/clock) | 18,554 | 105,743 | 87,189 | 83,879 | 96.2% |
+| [Sorting race](https://opentoken2.vercel.app/compare/sort) | 15,212 | 109,636 | 94,424 | 88,036 | 93.2% |
 
 For golf, excluding cached input brings the two totals to **14,866 and 16,031**. The gap in total tokens alone tells you little about price. This small sample also cannot tell you which approach usually wins.
 
@@ -70,7 +70,7 @@ node compare.mjs --demo --out my-demo.html
 
 ## Contribute
 
-[See Tiny Golf requests from players](https://opentoken2.vercel.app/compare#requests) or try the latest changes before building.
+[Judge a new game blind](https://opentoken2.vercel.app/compare/open), [see what players asked for](https://opentoken2.vercel.app/compare#requests) or [try the original request yourself](https://opentoken2.vercel.app/compare/enter). You can submit an offline HTML file or [build one in a terminal](https://github.com/monterey-ai-labs/opentoken-run) using your own coding plan.
 
 Pick a concrete behavior you can check in both versions, like a missed shot that survives a retry or a clock that handles a daylight-saving change. Include the steps and what you saw in a bug report. For viewer fixes, run the tests and try both a narrow and wide screen. Keep the original files in `runs/` unchanged. Regenerate `demo.html` from reviewed source when editing the viewer.
 
