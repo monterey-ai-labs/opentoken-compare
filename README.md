@@ -10,6 +10,10 @@ Put two HTML prototypes in a single file, swap their order at random, and let so
 
 Unzip the download and open **demo.html**. Take a shot, convert 17:00 UTC to Tokyo time, or compare two sorting algorithms. You can reveal the answers without choosing. A reload starts over. The offline viewer keeps choices in the tab. The public version lets you vote and [change a game](https://opentoken2.vercel.app/room/tiny-golf/build/starter-bank-gull?edit=1).
 
+[Start a group test](https://opentoken2.vercel.app/compare#group) to compare picks with friends. Each person chooses whether to include their votes. [See this week’s results](https://opentoken2.vercel.app/compare#results) for public totals, first-shot outcomes and CSV downloads.
+
+[Build a Tiny Golf change from your terminal](https://github.com/monterey-ai-labs/opentoken-run). You approve one public run on your own Codex or Claude plan and get a link to compare the result against its starter.
+
 ## Make your own
 
 Use Node 20 or later with two trusted, self-contained HTML files, each up to 512 KiB.
