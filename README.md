@@ -1,5 +1,7 @@
 # OpenToken Compare
 
+[Pick the code you’d rather maintain](https://opentoken2.vercel.app/code) or [ask your team about two versions of a function](https://opentoken2.vercel.app/code#new).
+
 [Share a voting link for two public GitHub screenshots](https://opentoken2.vercel.app/review) or [try both world clocks](https://opentoken2.vercel.app/review#clock). GitHub hosts the images. OpenToken counts the votes.
 
 For private files, put two screenshots or two HTML prototypes in one file. Each reviewer sees the versions in random order and can send back a pick and a short note. It works offline. No packages, accounts or model calls.
@@ -25,6 +27,23 @@ Unzip the download and open **demo.html**. Take a shot, convert 17:00 UTC to Tok
 [Start a group test](https://opentoken2.vercel.app/compare#group) to compare picks with friends. Each person chooses whether to include their votes. [See this week’s results](https://opentoken2.vercel.app/compare#results) for public totals, first-shot outcomes and CSV downloads.
 
 [Build a Tiny Golf change from your terminal](https://github.com/monterey-ai-labs/opentoken-run). You approve one public run on your own Codex or Claude plan and get a link to compare the result against its starter.
+
+## Compare two code snippets
+
+[Try the sorting race](https://opentoken2.vercel.app/compare/sort) and [review the selection sort code](https://opentoken2.vercel.app/code#sort). The pages shuffle the choices independently. If you pick a winner in both, this browser tells you whether your choices match. [Golf](https://opentoken2.vercel.app/code#golf) and [world clock](https://opentoken2.vercel.app/code#time) use the same six public files and receipts as the playable demos. Counts cover each complete run, including cache reads.
+
+**Make a review** in [your browser](https://opentoken2.vercel.app/code#new). Select up to 80 lines from each of two public GitHub files. The page pins main and master to their current commits. For other branches, [press Y on the GitHub file page](https://docs.github.com/en/repositories/working-with-files/using-files/getting-permanent-links-to-files) before copying the URL. Your browser reads each file directly from GitHub and displays it as text. Files must be valid UTF-8 and at most 512 KiB.
+
+**From the terminal**, use Node 20 or newer. The following command prints a new Markdown voting link for the two original sorting excerpts. It works offline and never reads either file.
+
+```sh
+runs=https://github.com/monterey-ai-labs/opentoken-compare/blob/6d4b7df66819dcade4677854b4633b7283105a4b/runs
+node code.mjs "$runs/sort-one.html#L223-L246" "$runs/sort-edit.html#L105-L123" --question clear --tokens 15212 109636
+```
+
+Use `--question ship`, `clear` or `test` and add `--url` for a plain link. Token counts are optional. Include them in file order only if both totals can be shared. Anyone with the link can inspect the URLs and counts. Give everyone the same link to collect votes together. Rerunning the command starts a separate review. Votes reset each Monday at 00:00 UTC.
+
+**In a public pull request**, copy [the optional workflow](action/code.yml) to `.github/workflows/code.yml` and put exactly two public, commit-pinned GitHub file links in the description. The [Action](action/code/run.mjs) writes one link to the workflow summary. Reordering the same links keeps the poll. The Action reads the event locally, requests no repository permissions and never checks out, runs or posts the pull request code.
 
 ## Share a blind screenshot review
 
