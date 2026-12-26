@@ -1,0 +1,5 @@
+name: OpenToken screenshot review
+description: Add one blind comparison of two public GitHub screenshots to the pull request workflow summary.
+runs:
+  using: node24
+  main: action/review.mjs
