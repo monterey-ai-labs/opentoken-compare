@@ -1,11 +1,10 @@
 :root {
   color-scheme: light;
   font:
-    16px/1.45 -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    Arial,
+    16px/1.45 system-ui,
     sans-serif;
+  letter-spacing: -0.02em;
+  -webkit-text-size-adjust: 100%;
   color: #131e33;
   --blue: #184de5;
   --slate: #51627b;
@@ -52,6 +51,8 @@ summary {
   font-family: inherit;
   font-size: 14px;
   font-weight: 600;
+  letter-spacing: inherit;
+  -webkit-tap-highlight-color: transparent;
   cursor: pointer;
 }
 button {
@@ -63,6 +64,10 @@ button {
 }
 button:hover {
   background: #e2ebff;
+}
+:focus-visible {
+  outline: 3px solid #387cff;
+  outline-offset: 3px;
 }
 a,
 .text,
@@ -86,6 +91,7 @@ footer,
 #verdict,
 #wordmark,
 #choice,
+#actions,
 nav,
 #vote {
   display: flex;
@@ -141,11 +147,58 @@ footer {
 #lead {
   padding: 19px 0 15px;
 }
+#duo {
+  display: none;
+}
+.ready main {
+  text-align: center;
+  max-width: 680px;
+  margin: clamp(32px, 9vh, 120px) auto 30px;
+}
+.ready #lead {
+  justify-content: center;
+  padding: 0;
+}
+.ready #duo {
+  display: flex;
+  justify-content: center;
+  padding-bottom: 28px;
+}
+#duo span {
+  display: grid;
+  place-items: center;
+  width: 66px;
+  height: 76px;
+  font-weight: 720;
+  font-size: 36px;
+  border-radius: 14px;
+  transform: rotate(-11deg);
+  background: var(--blue);
+  box-shadow: 0 6px 13px #1645d728;
+  color: white;
+}
+#duo span + span {
+  margin-left: 9px;
+  transform: rotate(11deg);
+}
+.ready h1 {
+  font-size: clamp(28px, 4.9vw, 42px);
+  letter-spacing: -0.027em;
+  text-wrap: balance;
+}
+.ready #task {
+  color: #27364c;
+  font-size: clamp(17px, 3vw, 21px);
+  margin: 16px auto 0;
+  max-width: 580px;
+  text-wrap: pretty;
+}
 #task {
   overflow-wrap: anywhere;
 }
 nav [aria-current="true"],
-#play {
+#play,
+#copy {
   background: #141d30;
   color: white;
 }
@@ -154,22 +207,54 @@ nav [aria-current="true"],
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
-#tabs {
+#toolbar {
+  position: relative;
   margin-bottom: 7px;
+  padding: 6px 0;
 }
 #tabs button {
   background: none;
   text-align: left;
   pointer-events: none;
   padding: 3px 0;
+  opacity: 1;
 }
-iframe {
+#zoom {
+  position: absolute;
+  right: 0;
+  top: 0;
+  color: var(--blue);
+  padding: 9px 12px;
+}
+iframe,
+.screen {
   border: 1px solid var(--edge);
   border-radius: 15px;
   display: block;
   width: 100%;
   height: clamp(454px, 59vh, 650px);
   background: white;
+}
+.screen {
+  display: flex;
+  overflow: auto;
+  background: #f3f5fa;
+  overscroll-behavior-x: contain;
+}
+.screen img {
+  flex: none;
+  margin: auto;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.actual img {
+  width: auto;
+  height: auto;
+}
+.screen p {
+  margin: auto;
+  padding: 20px;
 }
 .time iframe {
   height: 735px;
@@ -179,7 +264,7 @@ iframe {
 }
 #choice,
 #result {
-  padding: 14px 0 19px;
+  padding: 14px 0 0;
 }
 #choice {
   gap: 8px 20px;
@@ -200,15 +285,15 @@ iframe {
   border-color: transparent;
 }
 #vote button:hover,
-#play:hover {
+#play:hover,
+#copy:hover {
   background: #102c81;
   color: white;
 }
 #numbers {
   margin-top: 8px;
 }
-article,
-#consent {
+article {
   padding: 18px;
   border-radius: 14px;
   border: 1px solid var(--edge);
@@ -231,13 +316,74 @@ article small {
   color: var(--slate);
 }
 details,
-#detail,
-#play {
+#detail:not(:empty) {
   margin-top: 13px;
 }
 #consent {
-  background: var(--mist);
-  margin-bottom: 32px;
+  margin: 10px auto;
+  max-width: 490px;
+}
+#warning {
+  margin: 20px 0 0;
+  padding: 12px 16px;
+  background: #fff6e6;
+  border-radius: 12px;
+  font-size: 14px;
+  color: #764313;
+  text-align: left;
+}
+#play,
+#copy {
+  background: var(--blue);
+  padding: 13px 20px;
+  border-radius: 11px;
+  font-size: 15px;
+}
+#play {
+  min-width: 218px;
+  margin: 24px 0 8px;
+}
+.private,
+#status {
+  font-size: 13px;
+}
+#feedback {
+  margin: 18px 0;
+  max-width: 720px;
+}
+#feedback label {
+  font-size: 15px;
+  font-weight: 620;
+}
+#feedback span {
+  color: var(--slate);
+  font-size: 13px;
+  font-weight: 500;
+  margin-left: 5px;
+}
+textarea {
+  display: block;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  padding: 10px 12px;
+  resize: vertical;
+  margin: 6px 0 12px;
+  width: 100%;
+  border: 1px solid #bbc8de;
+  border-radius: 10px;
+}
+#actions {
+  gap: 8px 16px;
+}
+#status {
+  margin: 0;
+}
+#fallback {
+  margin-top: 12px;
+}
+#verdict h2:focus {
+  outline: none;
 }
 @media (min-width: 741px) {
   #tabs button {
@@ -277,17 +423,30 @@ details,
     padding: 11px 1px;
     font-size: clamp(12px, 3.4vw, 14px);
   }
-  #tabs {
+  #toolbar {
     position: sticky;
     top: 0;
     background: white;
     z-index: 1;
     padding: 4px 0;
+    display: flex;
+    gap: 7px;
+  }
+  #tabs {
+    flex: 1;
     gap: 6px;
+  }
+  #zoom {
+    position: static;
+    width: 90px;
+    border-radius: 10px;
+    padding-inline: 2px;
+    font-size: 13px;
   }
   #tabs button {
     text-align: center;
-    padding: 9px 0;
+    padding: 11px 0;
+    font-size: 13px;
     background: var(--mist);
     border-radius: 10px;
     pointer-events: auto;
@@ -301,7 +460,10 @@ details,
   #examples {
     display: block;
   }
-  iframe:not(.show) {
+  .personal > * {
+    height: clamp(275px, calc(100svh - 280px), 590px);
+  }
+  #examples > :not(.show) {
     display: none;
   }
   #choice {
@@ -310,6 +472,7 @@ details,
   }
   #choice p {
     margin-left: 0;
+    font-size: 12px;
   }
   #numbers {
     grid-template-columns: 1fr;
@@ -319,18 +482,42 @@ details,
     padding: 14px;
   }
   footer {
-    gap: 14px;
+    gap: 10px;
+  }
+  footer a {
+    font-size: 13px;
+  }
+  #feedback,
+  #play {
+    width: 100%;
+  }
+  #copy {
+    width: 100%;
   }
 }
 @media (max-width: 355px) {
   #examples {
     margin: 0 -14px;
   }
-  iframe {
+  iframe,
+  .screen {
     border: 0;
     border-radius: 0;
   }
   #wordmark span {
     display: none;
+  }
+}
+@media (max-height: 650px) and (max-width: 740px) {
+  .ready main {
+    margin-top: 26px;
+  }
+  .ready #duo {
+    padding-bottom: 16px;
+  }
+  #duo span {
+    width: 52px;
+    height: 60px;
+    font-size: 28px;
   }
 }

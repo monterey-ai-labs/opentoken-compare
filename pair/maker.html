@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; frame-src 'self'; img-src data: blob:; font-src data:; media-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Make a blind comparison · OpenToken</title>
+  <meta name="description" content="Compare two screenshots or two HTML prototypes. Create one offline file to pass to a reviewer, with no uploads or sign-in.">
+  <meta property="og:title" content="Which version would you pick?">
+  <meta property="og:description" content="Send two versions as one blind test. Keep your screenshots and prototypes on your device.">
+  <meta property="og:url" content="https://opentoken2.vercel.app/pair">
+  <meta property="og:image" content="https://opentoken2.vercel.app/compare.png">
+  <meta property="og:site_name" content="OpenToken">
+  <link rel="canonical" href="https://opentoken2.vercel.app/pair">
+  <link rel="icon" href="data:,">
+  <style>@@STYLE@@</style>
+</head>
+<body>
+  <header><div class="bar">
+    <a class="brand" href="https://opentoken2.vercel.app/">
+      <svg viewBox="7 7 50 50" width="27" height="27" aria-hidden="true" stroke="#1648df" fill="none" stroke-width="3">
+        <path d="M10 10H54V54H10ZM21 10C21 25 27 39 21 54M32 10C32 25 40 39 32 54M43 10C43 25 49 39 43 54M10 21C25 21 39 24 54 21M10 32C25 32 39 36 54 32M10 43C25 43 39 48 54 43"/>
+      </svg>opentoken
+    </a>
+    <nav><a href="https://opentoken2.vercel.app/compare">Try a test</a><a href="https://github.com/monterey-ai-labs/opentoken-compare" target="_blank" rel="noreferrer">GitHub ↗</a></nav>
+  </div></header>
+  <main>
+    <noscript>Turn on JavaScript to make the file on this device.</noscript>
+    <section class="intro">
+      <h1>Make a blind comparison</h1>
+      <p>Send two versions in one HTML file. Reviewers try A and B in random order, then see the labels. Nothing gets uploaded.</p>
+    </section>
+    <section class="files" aria-label="Choose versions">
+      <div class="row">
+        <h2>Your versions</h2>
+        <button id="demo" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 22V2l14 5-14 5M2 22h6"/></svg>Use Tiny Golf example</button>
+        <button type="button" id="clear" hidden>Clear files</button>
+      </div>
+      <div id="files">
+        <template id="picker">
+          <section class="item">
+            <label class="drop">
+              <input type="file" accept=".html,.htm,.png,.jpg,.jpeg,.webp">
+              <span class="empty">
+                <svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h11l6 6v18a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM18 3v8h7M11 19h10M16 14v10"/></svg>
+                <b></b><span>Drop here or <u>choose file</u></span>
+              </span>
+              <span class="loaded" hidden>
+                <span class="visual"></span>
+                <span class="fileText"><bdi class="filename"></bdi><span class="size"></span><u>Replace</u></span>
+              </span>
+            </label>
+            <label class="field">Label after reveal<input type="text" maxlength="40" autocomplete="off" required></label>
+          </section>
+        </template>
+      </div>
+      <p class="note">Use two screenshots (PNG, JPG or WebP, 6 MiB and 9 MP each) or two offline HTML files (512 KiB each).</p>
+    </section>
+    <label class="field task" for="task">What should reviewers try?</label>
+    <input id="task" type="text" autocomplete="off" required maxlength="140" value="Which version would you keep?">
+    <details id="usage">
+      <summary>Include token counts <span>Optional</span></summary>
+      <div class="tokens">
+        <label class="field">First version<input id="tokens0" type="text" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="Total tokens"></label>
+        <label class="field">Second version<input id="tokens1" type="text" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="Total tokens"></label>
+      </div>
+      <p class="note">Use reported totals for both runs, including cached input. They appear after the choice.</p>
+    </details>
+    <p id="safety" hidden></p>
+    <p id="problem" role="alert"></p>
+    <div class="actions">
+      <button type="button" class="primary" id="download" disabled>Download test <span aria-hidden="true">↓</span></button>
+      <button type="button" class="secondary" id="preview" disabled>Preview</button>
+      <button type="button" class="secondary" id="share" hidden>Share</button>
+    </div>
+    <p id="message" role="status"></p>
+    <footer>
+      <h2>How to get feedback</h2>
+      <p>Give the downloaded file to someone you trust. Ask them to open it in a browser and send back their pick. Their answer stays on their device until they share it.</p>
+      <p><a href="https://opentoken2.vercel.app/pair.html" download="OpenToken Pair.html" id="offline">Save this tool for offline use ↓</a></p>
+    </footer>
+  </main>
+  <dialog id="previewer">
+    <div class="row"><h2>Reviewer preview</h2><button type="button" id="close" autofocus>Close</button></div>
+    <iframe id="viewer" sandbox="allow-scripts" referrerpolicy="no-referrer" title="Reviewer preview"></iframe>
+  </dialog>
+  <script type="application/json" id="resources">@@DATA@@</script>
+  <script type="module">@@SCRIPT@@</script>
+</body>
+</html>

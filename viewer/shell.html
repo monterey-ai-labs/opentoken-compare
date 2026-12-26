@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; frame-src 'self'; img-src data: blob:; font-src data:; media-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; frame-src 'self'; img-src data: blob:; font-src data:; media-src blob: data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="data:,">
   <title>OpenToken Compare</title>
   <style>@@STYLE@@</style>
 </head>
@@ -13,42 +14,64 @@
     <div id="wordmark">
       <svg viewBox="7 7 50 50" width="28" height="28" aria-hidden="true" stroke="#184ee9" fill="none" stroke-width="3">
         <path d="M10 10H54V54H10ZM21 10C21 25 27 39 21 54M32 10C32 25 40 39 32 54M43 10C43 25 49 39 43 54M10 21C25 21 39 15 54 21M10 32C25 32 39 24 54 32M10 43C25 43 39 37 54 43"/>
-      </svg> opentoken <span>Compare</span>
+      </svg> OpenToken <span>Compare</span>
     </div>
     <span id="local">Offline</span>
   </header>
   <main>
     <div id="lead">
-      <div><h1>Which version would you keep?</h1><p id="task"></p></div>
-      <nav aria-label="Choose a pair"></nav>
+      <div>
+        <div id="duo" aria-hidden="true"><span>A</span><span>B</span></div>
+        <h1>Which version would you keep?</h1>
+        <p id="task" dir="auto"></p>
+      </div>
+      <nav aria-label="Choose a pair" hidden></nav>
     </div>
     <section id="consent" hidden>
-      <strong>This file includes two runnable HTML pages.</strong>
-      <p>Only play files from people you trust. Leave out passwords and personal information.</p>
+      <p>The order is random. Choose or skip to reveal the labels.</p>
+      <p id="warning"><strong>These HTML pages can run code.</strong> Open them only if you trust the sender. Never enter passwords or personal information.</p>
       <button id="play">Open both versions</button>
+      <p class="private">Your feedback stays in this tab. You decide what to share.</p>
     </section>
     <section id="experiment" hidden>
-      <div class="split" id="tabs"></div>
-      <div class="split" id="examples"></div>
+      <div id="preview">
+        <div id="toolbar">
+          <div class="split" id="tabs"></div>
+          <button id="zoom" hidden aria-controls="examples">Actual size</button>
+        </div>
+        <div class="split" id="examples"></div>
+      </div>
       <section id="choice">
-        <div id="vote" aria-label="Pick your favorite">
+        <div id="vote" role="group" aria-label="Pick your favorite">
           <button>Keep A</button><button>Keep B</button><button>Tie</button><button>Neither</button>
         </div>
         <button id="skip" class="text">Reveal without choosing</button>
         <p>Choices stay in this tab.</p>
       </section>
-      <section id="result" hidden aria-live="polite">
+      <section id="result" hidden>
         <div id="verdict"><h2 tabindex="-1"></h2><button class="text" id="reset">Choose again</button></div>
         <div id="numbers" class="split"></div>
         <p id="detail"></p>
         <details><summary>Request and settings</summary><p></p><p></p></details>
+        <div id="feedback">
+          <label for="note">Add a note <span>Optional</span></label>
+          <textarea id="note" maxlength="280" rows="2" placeholder="What made the difference?" autocomplete="off" spellcheck="false" autocorrect="off"></textarea>
+          <div id="actions">
+            <button id="copy">Copy feedback</button>
+            <p id="status" role="status">Copies the task, your decision and any note. Nothing is sent.</p>
+          </div>
+          <div id="fallback" hidden>
+            <label for="manual">Copy the selected text and paste it into a message.</label>
+            <textarea id="manual" spellcheck="false" readonly rows="5"></textarea>
+          </div>
+        </div>
+        <footer>
+          <a href="https://opentoken2.vercel.app/pair" target="_blank" rel="noopener noreferrer">Make your own <span aria-hidden="true">↗</span></a>
+          <a href="https://opentoken2.vercel.app/compare" target="_blank" rel="noopener noreferrer">Try public examples <span aria-hidden="true">↗</span></a>
+        </footer>
       </section>
     </section>
   </main>
-  <footer>
-    <a href="https://opentoken2.vercel.app/compare" target="_blank" rel="noopener noreferrer">Try the public comparisons on OpenToken ↗</a>
-    <a href="https://github.com/monterey-ai-labs/opentoken-compare" target="_blank" rel="noopener noreferrer">Make your own pair on GitHub ↗</a>
-  </footer>
   <script type="application/json" id="payload">@@DATA@@</script>
   <script>@@SCRIPT@@</script>
 </body>

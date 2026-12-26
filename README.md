@@ -1,8 +1,8 @@
 # OpenToken Compare
 
-Put two HTML prototypes in a single file, swap their order at random, and let someone try both before seeing the labels. It works offline. No packages, accounts or model calls.
+Put two screenshots or two HTML prototypes in one file. Each reviewer sees the versions in random order and can send back a pick and a short note. It works offline. No packages, accounts or model calls.
 
-[Play the public comparisons](https://opentoken2.vercel.app/compare) · [Download the offline demo](https://github.com/monterey-ai-labs/opentoken-compare/archive/refs/heads/main.zip) · [Inspect the six runs](runs)
+[Make a comparison in your browser](https://opentoken2.vercel.app/pair) · [Play the public comparisons](https://opentoken2.vercel.app/compare) · [Download the offline demo](https://github.com/monterey-ai-labs/opentoken-compare/archive/refs/heads/main.zip) · [Inspect the six runs](runs)
 
 [![Two playable bank shots in the offline viewer, one on a rocky island and one at a breakwater](golf.png)](https://opentoken2.vercel.app/compare)
 
@@ -14,7 +14,20 @@ Unzip the download and open **demo.html**. Take a shot, convert 17:00 UTC to Tok
 
 [Build a Tiny Golf change from your terminal](https://github.com/monterey-ai-labs/opentoken-run). You approve one public run on your own Codex or Claude plan and get a link to compare the result against its starter.
 
-## Make your own
+## Make a test without installing anything
+
+Open **pair.html** from the download. You can disconnect before choosing any files. To try it with a real project, select **Use Tiny Golf example** and then **Preview**.
+
+1. Choose two PNG, JPG or WebP screenshots, up to 6 MiB and 9 million pixels each, or two self-contained HTML prototypes up to 512 KiB each.
+2. Give each version a label. Add a task such as “Find the return policy.” Token counts are optional.
+3. Download the test and open it yourself before sending it to a reviewer. It contains both versions, labels and any supplied counts. The labels are hidden in the interface until reveal, but anyone with the file can inspect them.
+4. Ask reviewers to pick a version, call a tie, choose neither, or skip. They can copy their answer and a short note to send back. No server collects their responses.
+
+The tool re-encodes screenshots as PNGs without the originals’ file metadata. The result can be larger. Remove personal details visible in either image. Only run HTML from people you trust. A test made from HTML includes all of the code.
+
+To rebuild the browser tool from this checkout, run `node pair/build.mjs`. Test the file reader with `node --test pair/files.test.mjs`.
+
+## Make an HTML test from a terminal
 
 Use Node 20 or later with two trusted, self-contained HTML files, each up to 512 KiB.
 
@@ -52,6 +65,8 @@ node compare.mjs --demo --out my-demo.html
 ```
 
 ## Contribute
+
+[See Tiny Golf requests from players](https://opentoken2.vercel.app/compare#requests) or try the latest changes before building.
 
 Pick a concrete behavior you can check in both versions, like a missed shot that survives a retry or a clock that handles a daylight-saving change. Include the steps and what you saw in a bug report. For viewer fixes, run the tests and try both a narrow and wide screen. Keep the original files in `runs/` unchanged. Regenerate `demo.html` from reviewed source when editing the viewer.
 

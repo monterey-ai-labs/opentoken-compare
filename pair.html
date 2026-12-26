@@ -1,0 +1,1048 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; frame-src 'self'; img-src data: blob:; font-src data:; media-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Make a blind comparison · OpenToken</title>
+  <meta name="description" content="Compare two screenshots or two HTML prototypes. Create one offline file to pass to a reviewer, with no uploads or sign-in.">
+  <meta property="og:title" content="Which version would you pick?">
+  <meta property="og:description" content="Send two versions as one blind test. Keep your screenshots and prototypes on your device.">
+  <meta property="og:url" content="https://opentoken2.vercel.app/pair">
+  <meta property="og:image" content="https://opentoken2.vercel.app/compare.png">
+  <meta property="og:site_name" content="OpenToken">
+  <link rel="canonical" href="https://opentoken2.vercel.app/pair">
+  <link rel="icon" href="data:,">
+  <style>* {
+  box-sizing: border-box;
+}
+:root {
+  color-scheme: light;
+  --ink: #101928;
+  --gray: #53637b;
+  --link: #1648df;
+  --edge: #d6dfeb;
+  --bg: #f4f7fb;
+  color: var(--ink);
+  background: white;
+  font:
+    16px/1.45 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+  letter-spacing: -0.013em;
+}
+body,
+h1,
+h2,
+p {
+  margin: 0;
+}
+[hidden],
+p:empty {
+  display: none !important;
+}
+a,
+button {
+  color: var(--link);
+  font-weight: 600;
+  letter-spacing: -0.018em;
+}
+a {
+  text-decoration: none;
+}
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  padding: 0;
+  min-height: 40px;
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+}
+a:hover,
+button:hover:not(:disabled) {
+  text-decoration: underline;
+}
+:focus-visible,
+.drop:focus-within {
+  outline: 3px solid #1d51eb;
+  outline-offset: 3px;
+}
+button:disabled {
+  cursor: default;
+}
+header {
+  border-bottom: 1px solid var(--edge);
+}
+.bar,
+.row,
+nav,
+.brand,
+.actions {
+  display: flex;
+  align-items: center;
+}
+.bar,
+.row {
+  justify-content: space-between;
+  gap: 8px;
+}
+.bar {
+  max-width: 1080px;
+  padding: 0 26px;
+  margin: 0 auto;
+  height: 60px;
+}
+.brand {
+  color: var(--ink);
+  font-size: 22px;
+  font-weight: 760;
+  letter-spacing: -0.06em;
+  gap: 6px;
+}
+.brand:hover {
+  text-decoration: none;
+}
+nav {
+  gap: 24px;
+  font-size: 14px;
+}
+nav a {
+  color: #35455d;
+}
+main {
+  max-width: 806px;
+  margin: 0 auto;
+  padding: 36px 26px 28px;
+}
+h1 {
+  font-size: clamp(32px, 4.2vw, 46px);
+  line-height: 1.08;
+  letter-spacing: -0.05em;
+  font-weight: 740;
+}
+.intro p {
+  font-size: 17px;
+  line-height: 1.4;
+  color: var(--gray);
+  margin-top: 12px;
+  max-width: 620px;
+}
+h2 {
+  font-size: 19px;
+  letter-spacing: -0.03em;
+}
+.row {
+  margin-bottom: 6px;
+}
+.row button {
+  font-size: 14px;
+}
+.files {
+  margin: 18px 0;
+}
+#files,
+.tokens {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.item,
+.field {
+  min-width: 0;
+}
+.drop {
+  position: relative;
+  border: 1.5px dashed #99afe0;
+  background: #f3f7ff;
+  display: grid;
+  align-content: center;
+  min-height: 139px;
+  padding: 16px;
+  border-radius: 15px;
+  margin-bottom: 12px;
+  cursor: pointer;
+}
+.item:last-child .drop {
+  border-color: #96bfb7;
+  background: #f0faf8;
+}
+.drop:hover,
+.item .drop.over {
+  border-color: var(--link);
+  background: #e6efff;
+}
+.drop:has(.loaded:not([hidden])) {
+  border-style: solid;
+}
+.drop input {
+  opacity: 0;
+  cursor: pointer;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  font-size: 0;
+}
+.empty {
+  display: grid;
+  gap: 3px;
+  text-align: center;
+  justify-items: center;
+}
+.empty svg {
+  color: #285be9;
+  margin-bottom: 4px;
+}
+.item:last-child .empty svg {
+  color: #0c7767;
+}
+.empty span,
+.size {
+  font-size: 14px;
+  color: var(--gray);
+}
+u {
+  color: var(--link);
+  font-weight: 600;
+  text-underline-offset: 2px;
+}
+.loaded {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-width: 0;
+}
+.visual {
+  display: grid;
+  place-items: center;
+  font:
+    600 15px ui-monospace,
+    monospace;
+  color: var(--gray);
+  width: 38%;
+  height: 96px;
+  background: white;
+  border-radius: 9px;
+  box-shadow: 0 1px 7px #13214111;
+  overflow: hidden;
+}
+.visual img {
+  max-height: 96px;
+  max-width: 100%;
+  object-fit: contain;
+}
+.fileText {
+  flex: 1;
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  font-size: 14px;
+}
+.filename {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-weight: 690;
+}
+.field,
+summary {
+  font-size: 14px;
+  display: block;
+  font-weight: 630;
+}
+input[type='text'] {
+  margin-top: 5px;
+  min-width: 0;
+  width: 100%;
+  display: block;
+  min-height: 43px;
+  border: 1px solid #c4d0e2;
+  border-radius: 9px;
+  color: var(--ink);
+  padding: 9px 11px;
+  line-height: 1.4;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  background: #fff;
+}
+.note,
+#message,
+#problem,
+#safety,
+footer p {
+  font-size: 14px;
+  color: var(--gray);
+  margin-top: 10px;
+}
+#problem {
+  color: #a62121;
+}
+#safety {
+  padding: 12px 14px;
+  color: #654615;
+  border-radius: 10px;
+  background: #fff6df;
+}
+#safety.image {
+  color: var(--gray);
+  background: var(--bg);
+}
+#usage {
+  margin: 8px 0 0;
+}
+summary {
+  display: list-item;
+  cursor: pointer;
+  line-height: 40px;
+  width: fit-content;
+}
+summary span {
+  font-weight: 450;
+  color: var(--gray);
+  margin-left: 6px;
+}
+.actions {
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+.actions button {
+  min-height: 44px;
+  border-radius: 10px;
+  font-size: 15px;
+}
+.primary,
+.secondary {
+  padding: 0 18px;
+}
+.primary {
+  color: #fff;
+  background: var(--link);
+}
+.primary:disabled {
+  background: #dce4f7;
+  color: #536683;
+}
+.primary span {
+  font-size: 19px;
+}
+.secondary {
+  color: var(--ink);
+  background: #edf2f9;
+}
+.secondary:disabled {
+  color: #68809c;
+}
+#clear {
+  margin-left: auto;
+  color: var(--gray);
+  padding: 0 4px;
+}
+footer {
+  border-top: 1px solid var(--edge);
+  padding-top: 18px;
+  margin-top: 22px;
+}
+footer h2 {
+  font-size: 16px;
+}
+footer p {
+  margin-top: 5px;
+  max-width: 655px;
+}
+footer a {
+  display: inline-block;
+  padding-top: 8px;
+}
+dialog {
+  width: min(1160px, 96vw);
+  height: 92dvh;
+  padding: 0;
+  border: none;
+  border-radius: 14px;
+  color: var(--ink);
+  overflow: hidden;
+}
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+dialog::backdrop {
+  background: #101928b8;
+}
+dialog .row {
+  padding: 4px 18px;
+  margin: 0;
+  border-bottom: 1px solid var(--edge);
+}
+dialog h2 {
+  font-size: 16px;
+}
+iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+  flex: 1;
+  min-height: 0;
+}
+@media (max-width: 600px) {
+  .bar {
+    padding: 0 16px;
+    height: 52px;
+  }
+  .brand {
+    font-size: 20px;
+  }
+  .brand svg {
+    width: 23px;
+  }
+  nav {
+    gap: 15px;
+    font-size: 13px;
+  }
+  main {
+    padding: 23px 16px 30px;
+  }
+  h1 {
+    font-size: clamp(24px, 7.2vw, 36px);
+  }
+  .intro p {
+    margin-top: 8px;
+    font-size: 15px;
+  }
+  .files {
+    margin: 14px 0;
+  }
+  h2 {
+    font-size: 17px;
+  }
+  .row button {
+    font-size: 13px;
+  }
+  #files,
+  .tokens {
+    gap: 10px;
+  }
+  .drop {
+    min-height: 124px;
+    padding: 10px 7px;
+    margin-bottom: 9px;
+  }
+  .empty b {
+    font-size: 15px;
+  }
+  .empty span {
+    font-size: 13px;
+  }
+  .empty u {
+    display: block;
+  }
+  .loaded {
+    flex-direction: column;
+    gap: 5px;
+  }
+  .visual {
+    height: 56px;
+    width: 72px;
+  }
+  .visual img {
+    max-height: 56px;
+  }
+  .fileText {
+    width: 100%;
+    text-align: center;
+    font-size: 13px;
+    gap: 0;
+  }
+  .size {
+    font-size: 12px;
+  }
+  .field {
+    font-size: 13px;
+  }
+  .note,
+  footer p,
+  #safety {
+    font-size: 13px;
+  }
+  .actions {
+    gap: 7px;
+    margin-top: 9px;
+  }
+  .primary,
+  .secondary {
+    padding: 0 13px;
+  }
+  .actions button {
+    font-size: 14px;
+  }
+  dialog {
+    width: 100vw;
+    max-width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+  }
+}
+@media (max-width: 365px) {
+  .actions button,
+  .row button,
+  nav {
+    font-size: 12px;
+  }
+  .primary,
+  .secondary {
+    padding: 0 11px;
+  }
+  .actions button {
+    min-height: 42px;
+  }
+  h2 {
+    font-size: 16px;
+  }
+  .row button {
+    gap: 3px;
+  }
+  .bar,
+  main {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .field {
+    font-size: 12px;
+  }
+  nav {
+    gap: 11px;
+  }
+}
+</style>
+</head>
+<body>
+  <header><div class="bar">
+    <a class="brand" href="https://opentoken2.vercel.app/">
+      <svg viewBox="7 7 50 50" width="27" height="27" aria-hidden="true" stroke="#1648df" fill="none" stroke-width="3">
+        <path d="M10 10H54V54H10ZM21 10C21 25 27 39 21 54M32 10C32 25 40 39 32 54M43 10C43 25 49 39 43 54M10 21C25 21 39 24 54 21M10 32C25 32 39 36 54 32M10 43C25 43 39 48 54 43"/>
+      </svg>opentoken
+    </a>
+    <nav><a href="https://opentoken2.vercel.app/compare">Try a test</a><a href="https://github.com/monterey-ai-labs/opentoken-compare" target="_blank" rel="noreferrer">GitHub ↗</a></nav>
+  </div></header>
+  <main>
+    <noscript>Turn on JavaScript to make the file on this device.</noscript>
+    <section class="intro">
+      <h1>Make a blind comparison</h1>
+      <p>Send two versions in one HTML file. Reviewers try A and B in random order, then see the labels. Nothing gets uploaded.</p>
+    </section>
+    <section class="files" aria-label="Choose versions">
+      <div class="row">
+        <h2>Your versions</h2>
+        <button id="demo" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 22V2l14 5-14 5M2 22h6"/></svg>Use Tiny Golf example</button>
+        <button type="button" id="clear" hidden>Clear files</button>
+      </div>
+      <div id="files">
+        <template id="picker">
+          <section class="item">
+            <label class="drop">
+              <input type="file" accept=".html,.htm,.png,.jpg,.jpeg,.webp">
+              <span class="empty">
+                <svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h11l6 6v18a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM18 3v8h7M11 19h10M16 14v10"/></svg>
+                <b></b><span>Drop here or <u>choose file</u></span>
+              </span>
+              <span class="loaded" hidden>
+                <span class="visual"></span>
+                <span class="fileText"><bdi class="filename"></bdi><span class="size"></span><u>Replace</u></span>
+              </span>
+            </label>
+            <label class="field">Label after reveal<input type="text" maxlength="40" autocomplete="off" required></label>
+          </section>
+        </template>
+      </div>
+      <p class="note">Use two screenshots (PNG, JPG or WebP, 6 MiB and 9 MP each) or two offline HTML files (512 KiB each).</p>
+    </section>
+    <label class="field task" for="task">What should reviewers try?</label>
+    <input id="task" type="text" autocomplete="off" required maxlength="140" value="Which version would you keep?">
+    <details id="usage">
+      <summary>Include token counts <span>Optional</span></summary>
+      <div class="tokens">
+        <label class="field">First version<input id="tokens0" type="text" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="Total tokens"></label>
+        <label class="field">Second version<input id="tokens1" type="text" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="Total tokens"></label>
+      </div>
+      <p class="note">Use reported totals for both runs, including cached input. They appear after the choice.</p>
+    </details>
+    <p id="safety" hidden></p>
+    <p id="problem" role="alert"></p>
+    <div class="actions">
+      <button type="button" class="primary" id="download" disabled>Download test <span aria-hidden="true">↓</span></button>
+      <button type="button" class="secondary" id="preview" disabled>Preview</button>
+      <button type="button" class="secondary" id="share" hidden>Share</button>
+    </div>
+    <p id="message" role="status"></p>
+    <footer>
+      <h2>How to get feedback</h2>
+      <p>Give the downloaded file to someone you trust. Ask them to open it in a browser and send back their pick. Their answer stays on their device until they share it.</p>
+      <p><a href="https://opentoken2.vercel.app/pair.html" download="OpenToken Pair.html" id="offline">Save this tool for offline use ↓</a></p>
+    </footer>
+  </main>
+  <dialog id="previewer">
+    <div class="row"><h2>Reviewer preview</h2><button type="button" id="close" autofocus>Close</button></div>
+    <iframe id="viewer" sandbox="allow-scripts" referrerpolicy="no-referrer" title="Reviewer preview"></iframe>
+  </dialog>
+  <script type="application/json" id="resources">{"template":{"shell":"\u003c!doctype html>\n\u003chtml lang=\"en\">\n\u003chead>\n  \u003cmeta charset=\"utf-8\">\n  \u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; frame-src 'self'; img-src data: blob:; font-src data:; media-src blob: data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'\">\n  \u003cmeta name=\"referrer\" content=\"no-referrer\">\n  \u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n  \u003clink rel=\"icon\" href=\"data:,\">\n  \u003ctitle>OpenToken Compare\u003c/title>\n  \u003cstyle>@@STYLE@@\u003c/style>\n\u003c/head>\n\u003cbody>\n  \u003cheader>\n    \u003cdiv id=\"wordmark\">\n      \u003csvg viewBox=\"7 7 50 50\" width=\"28\" height=\"28\" aria-hidden=\"true\" stroke=\"#184ee9\" fill=\"none\" stroke-width=\"3\">\n        \u003cpath d=\"M10 10H54V54H10ZM21 10C21 25 27 39 21 54M32 10C32 25 40 39 32 54M43 10C43 25 49 39 43 54M10 21C25 21 39 15 54 21M10 32C25 32 39 24 54 32M10 43C25 43 39 37 54 43\"/>\n      \u003c/svg> OpenToken \u003cspan>Compare\u003c/span>\n    \u003c/div>\n    \u003cspan id=\"local\">Offline\u003c/span>\n  \u003c/header>\n  \u003cmain>\n    \u003cdiv id=\"lead\">\n      \u003cdiv>\n        \u003cdiv id=\"duo\" aria-hidden=\"true\">\u003cspan>A\u003c/span>\u003cspan>B\u003c/span>\u003c/div>\n        \u003ch1>Which version would you keep?\u003c/h1>\n        \u003cp id=\"task\" dir=\"auto\">\u003c/p>\n      \u003c/div>\n      \u003cnav aria-label=\"Choose a pair\" hidden>\u003c/nav>\n    \u003c/div>\n    \u003csection id=\"consent\" hidden>\n      \u003cp>The order is random. Choose or skip to reveal the labels.\u003c/p>\n      \u003cp id=\"warning\">\u003cstrong>These HTML pages can run code.\u003c/strong> Open them only if you trust the sender. Never enter passwords or personal information.\u003c/p>\n      \u003cbutton id=\"play\">Open both versions\u003c/button>\n      \u003cp class=\"private\">Your feedback stays in this tab. You decide what to share.\u003c/p>\n    \u003c/section>\n    \u003csection id=\"experiment\" hidden>\n      \u003cdiv id=\"preview\">\n        \u003cdiv id=\"toolbar\">\n          \u003cdiv class=\"split\" id=\"tabs\">\u003c/div>\n          \u003cbutton id=\"zoom\" hidden aria-controls=\"examples\">Actual size\u003c/button>\n        \u003c/div>\n        \u003cdiv class=\"split\" id=\"examples\">\u003c/div>\n      \u003c/div>\n      \u003csection id=\"choice\">\n        \u003cdiv id=\"vote\" role=\"group\" aria-label=\"Pick your favorite\">\n          \u003cbutton>Keep A\u003c/button>\u003cbutton>Keep B\u003c/button>\u003cbutton>Tie\u003c/button>\u003cbutton>Neither\u003c/button>\n        \u003c/div>\n        \u003cbutton id=\"skip\" class=\"text\">Reveal without choosing\u003c/button>\n        \u003cp>Choices stay in this tab.\u003c/p>\n      \u003c/section>\n      \u003csection id=\"result\" hidden>\n        \u003cdiv id=\"verdict\">\u003ch2 tabindex=\"-1\">\u003c/h2>\u003cbutton class=\"text\" id=\"reset\">Choose again\u003c/button>\u003c/div>\n        \u003cdiv id=\"numbers\" class=\"split\">\u003c/div>\n        \u003cp id=\"detail\">\u003c/p>\n        \u003cdetails>\u003csummary>Request and settings\u003c/summary>\u003cp>\u003c/p>\u003cp>\u003c/p>\u003c/details>\n        \u003cdiv id=\"feedback\">\n          \u003clabel for=\"note\">Add a note \u003cspan>Optional\u003c/span>\u003c/label>\n          \u003ctextarea id=\"note\" maxlength=\"280\" rows=\"2\" placeholder=\"What made the difference?\" autocomplete=\"off\" spellcheck=\"false\" autocorrect=\"off\">\u003c/textarea>\n          \u003cdiv id=\"actions\">\n            \u003cbutton id=\"copy\">Copy feedback\u003c/button>\n            \u003cp id=\"status\" role=\"status\">Copies the task, your decision and any note. Nothing is sent.\u003c/p>\n          \u003c/div>\n          \u003cdiv id=\"fallback\" hidden>\n            \u003clabel for=\"manual\">Copy the selected text and paste it into a message.\u003c/label>\n            \u003ctextarea id=\"manual\" spellcheck=\"false\" readonly rows=\"5\">\u003c/textarea>\n          \u003c/div>\n        \u003c/div>\n        \u003cfooter>\n          \u003ca href=\"https://opentoken2.vercel.app/pair\" target=\"_blank\" rel=\"noopener noreferrer\">Make your own \u003cspan aria-hidden=\"true\">↗\u003c/span>\u003c/a>\n          \u003ca href=\"https://opentoken2.vercel.app/compare\" target=\"_blank\" rel=\"noopener noreferrer\">Try public examples \u003cspan aria-hidden=\"true\">↗\u003c/span>\u003c/a>\n        \u003c/footer>\n      \u003c/section>\n    \u003c/section>\n  \u003c/main>\n  \u003cscript type=\"application/json\" id=\"payload\">@@DATA@@\u003c/script>\n  \u003cscript>@@SCRIPT@@\u003c/script>\n\u003c/body>\n\u003c/html>\n","style":":root {\n  color-scheme: light;\n  font:\n    16px/1.45 system-ui,\n    sans-serif;\n  letter-spacing: -0.02em;\n  -webkit-text-size-adjust: 100%;\n  color: #131e33;\n  --blue: #184de5;\n  --slate: #51627b;\n  --edge: #dce3f1;\n  --mist: #f1f5fc;\n}\n* {\n  box-sizing: border-box;\n}\n[hidden] {\n  display: none !important;\n}\nbody {\n  margin: auto;\n  max-width: 1320px;\n  padding: 0 32px;\n}\nh1,\nh2,\nh3,\np {\n  margin: 0;\n}\nh1,\nh2 {\n  letter-spacing: -0.045em;\n  line-height: 1.12;\n}\nh1 {\n  font-size: clamp(22px, 2.45vw, 34px);\n}\nh2 {\n  font-size: 24px;\n}\np {\n  color: var(--slate);\n  margin-top: 5px;\n  font-size: 15px;\n}\nbutton,\na,\nsummary {\n  line-height: 1.2;\n  font-family: inherit;\n  font-size: 14px;\n  font-weight: 600;\n  letter-spacing: inherit;\n  -webkit-tap-highlight-color: transparent;\n  cursor: pointer;\n}\nbutton {\n  border: none;\n  background: var(--mist);\n  border-radius: 100px;\n  padding: 10px 16px;\n  color: #27364c;\n}\nbutton:hover {\n  background: #e2ebff;\n}\n:focus-visible {\n  outline: 3px solid #387cff;\n  outline-offset: 3px;\n}\na,\n.text,\nsummary {\n  color: var(--blue);\n  text-decoration: none;\n}\n.text {\n  padding-inline: 0;\n  background: none;\n}\n.text:hover,\na:hover,\nsummary:hover {\n  background: none;\n  text-decoration: underline;\n}\nheader,\nfooter,\n#lead,\n#verdict,\n#wordmark,\n#choice,\n#actions,\nnav,\n#vote {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  flex-wrap: wrap;\n}\nheader,\nfooter,\n#lead,\n#verdict {\n  justify-content: space-between;\n}\nheader {\n  padding: 16px 0;\n  border-bottom: 1px solid var(--edge);\n}\nfooter {\n  border-top: 1px solid var(--edge);\n  padding: 15px 0 28px;\n  gap: 16px;\n}\n#wordmark {\n  font-size: 23px;\n  font-weight: 720;\n  letter-spacing: -0.055em;\n  line-height: 1;\n}\n#wordmark span {\n  font-size: 16px;\n  letter-spacing: -0.03em;\n  border-left: 1px solid var(--edge);\n  margin-left: 5px;\n  padding-left: 12px;\n  font-weight: 550;\n}\n#local {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  color: var(--slate);\n  font-size: 13px;\n  font-weight: 600;\n}\n#local:before {\n  display: block;\n  content: \"\";\n  height: 7px;\n  width: 7px;\n  border-radius: 100%;\n  background: #08846d;\n}\n#lead {\n  padding: 19px 0 15px;\n}\n#duo {\n  display: none;\n}\n.ready main {\n  text-align: center;\n  max-width: 680px;\n  margin: clamp(32px, 9vh, 120px) auto 30px;\n}\n.ready #lead {\n  justify-content: center;\n  padding: 0;\n}\n.ready #duo {\n  display: flex;\n  justify-content: center;\n  padding-bottom: 28px;\n}\n#duo span {\n  display: grid;\n  place-items: center;\n  width: 66px;\n  height: 76px;\n  font-weight: 720;\n  font-size: 36px;\n  border-radius: 14px;\n  transform: rotate(-11deg);\n  background: var(--blue);\n  box-shadow: 0 6px 13px #1645d728;\n  color: white;\n}\n#duo span + span {\n  margin-left: 9px;\n  transform: rotate(11deg);\n}\n.ready h1 {\n  font-size: clamp(28px, 4.9vw, 42px);\n  letter-spacing: -0.027em;\n  text-wrap: balance;\n}\n.ready #task {\n  color: #27364c;\n  font-size: clamp(17px, 3vw, 21px);\n  margin: 16px auto 0;\n  max-width: 580px;\n  text-wrap: pretty;\n}\n#task {\n  overflow-wrap: anywhere;\n}\nnav [aria-current=\"true\"],\n#play,\n#copy {\n  background: #141d30;\n  color: white;\n}\n.split {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 16px;\n}\n#toolbar {\n  position: relative;\n  margin-bottom: 7px;\n  padding: 6px 0;\n}\n#tabs button {\n  background: none;\n  text-align: left;\n  pointer-events: none;\n  padding: 3px 0;\n  opacity: 1;\n}\n#zoom {\n  position: absolute;\n  right: 0;\n  top: 0;\n  color: var(--blue);\n  padding: 9px 12px;\n}\niframe,\n.screen {\n  border: 1px solid var(--edge);\n  border-radius: 15px;\n  display: block;\n  width: 100%;\n  height: clamp(454px, 59vh, 650px);\n  background: white;\n}\n.screen {\n  display: flex;\n  overflow: auto;\n  background: #f3f5fa;\n  overscroll-behavior-x: contain;\n}\n.screen img {\n  flex: none;\n  margin: auto;\n  width: 100%;\n  height: 100%;\n  object-fit: contain;\n}\n.actual img {\n  width: auto;\n  height: auto;\n}\n.screen p {\n  margin: auto;\n  padding: 20px;\n}\n.time iframe {\n  height: 735px;\n}\n.sort iframe {\n  height: 773px;\n}\n#choice,\n#result {\n  padding: 14px 0 0;\n}\n#choice {\n  gap: 8px 20px;\n}\n#choice p {\n  margin: 0 0 0 auto;\n  font-size: 14px;\n}\n#vote button {\n  border-radius: 12px;\n  border: 1px solid var(--edge);\n  padding: 12px 22px;\n  background: white;\n}\n#vote button:nth-child(-n + 2) {\n  background: var(--blue);\n  color: white;\n  border-color: transparent;\n}\n#vote button:hover,\n#play:hover,\n#copy:hover {\n  background: #102c81;\n  color: white;\n}\n#numbers {\n  margin-top: 8px;\n}\narticle {\n  padding: 18px;\n  border-radius: 14px;\n  border: 1px solid var(--edge);\n  overflow-wrap: anywhere;\n}\n.picked {\n  background: #f3f7ff;\n  border-color: #87a8f6;\n}\narticle h3 {\n  font-size: 16px;\n}\narticle strong {\n  font-size: 24px;\n  letter-spacing: -0.04em;\n}\narticle small {\n  display: block;\n  margin-top: 6px;\n  color: var(--slate);\n}\ndetails,\n#detail:not(:empty) {\n  margin-top: 13px;\n}\n#consent {\n  margin: 10px auto;\n  max-width: 490px;\n}\n#warning {\n  margin: 20px 0 0;\n  padding: 12px 16px;\n  background: #fff6e6;\n  border-radius: 12px;\n  font-size: 14px;\n  color: #764313;\n  text-align: left;\n}\n#play,\n#copy {\n  background: var(--blue);\n  padding: 13px 20px;\n  border-radius: 11px;\n  font-size: 15px;\n}\n#play {\n  min-width: 218px;\n  margin: 24px 0 8px;\n}\n.private,\n#status {\n  font-size: 13px;\n}\n#feedback {\n  margin: 18px 0;\n  max-width: 720px;\n}\n#feedback label {\n  font-size: 15px;\n  font-weight: 620;\n}\n#feedback span {\n  color: var(--slate);\n  font-size: 13px;\n  font-weight: 500;\n  margin-left: 5px;\n}\ntextarea {\n  display: block;\n  font: inherit;\n  letter-spacing: inherit;\n  color: inherit;\n  padding: 10px 12px;\n  resize: vertical;\n  margin: 6px 0 12px;\n  width: 100%;\n  border: 1px solid #bbc8de;\n  border-radius: 10px;\n}\n#actions {\n  gap: 8px 16px;\n}\n#status {\n  margin: 0;\n}\n#fallback {\n  margin-top: 12px;\n}\n#verdict h2:focus {\n  outline: none;\n}\n@media (min-width: 741px) {\n  #tabs button {\n    cursor: default;\n  }\n}\n@media (max-width: 740px) {\n  body {\n    padding: 0 14px;\n  }\n  header {\n    padding: 13px 0;\n  }\n  #wordmark {\n    font-size: 20px;\n  }\n  #wordmark span {\n    margin: 0;\n    padding-left: 8px;\n    font-size: 14px;\n  }\n  #lead {\n    padding: 14px 0 10px;\n  }\n  nav,\n  #vote {\n    display: grid;\n    width: 100%;\n    gap: 5px;\n    grid-template-columns: repeat(3, 1fr);\n  }\n  #vote {\n    grid-template-columns: 1fr 1fr 0.72fr 0.93fr;\n  }\n  #vote button,\n  nav button {\n    padding: 11px 1px;\n    font-size: clamp(12px, 3.4vw, 14px);\n  }\n  #toolbar {\n    position: sticky;\n    top: 0;\n    background: white;\n    z-index: 1;\n    padding: 4px 0;\n    display: flex;\n    gap: 7px;\n  }\n  #tabs {\n    flex: 1;\n    gap: 6px;\n  }\n  #zoom {\n    position: static;\n    width: 90px;\n    border-radius: 10px;\n    padding-inline: 2px;\n    font-size: 13px;\n  }\n  #tabs button {\n    text-align: center;\n    padding: 11px 0;\n    font-size: 13px;\n    background: var(--mist);\n    border-radius: 10px;\n    pointer-events: auto;\n    color: var(--slate);\n  }\n  #tabs button[aria-pressed=\"true\"] {\n    background: #edf3ff;\n    box-shadow: 0 0 0 1.5px var(--blue) inset;\n    color: var(--blue);\n  }\n  #examples {\n    display: block;\n  }\n  .personal > * {\n    height: clamp(275px, calc(100svh - 280px), 590px);\n  }\n  #examples > :not(.show) {\n    display: none;\n  }\n  #choice {\n    gap: 3px 12px;\n    padding-top: 10px;\n  }\n  #choice p {\n    margin-left: 0;\n    font-size: 12px;\n  }\n  #numbers {\n    grid-template-columns: 1fr;\n    gap: 8px;\n  }\n  #result article {\n    padding: 14px;\n  }\n  footer {\n    gap: 10px;\n  }\n  footer a {\n    font-size: 13px;\n  }\n  #feedback,\n  #play {\n    width: 100%;\n  }\n  #copy {\n    width: 100%;\n  }\n}\n@media (max-width: 355px) {\n  #examples {\n    margin: 0 -14px;\n  }\n  iframe,\n  .screen {\n    border: 0;\n    border-radius: 0;\n  }\n  #wordmark span {\n    display: none;\n  }\n}\n@media (max-height: 650px) and (max-width: 740px) {\n  .ready main {\n    margin-top: 26px;\n  }\n  .ready #duo {\n    padding-bottom: 16px;\n  }\n  #duo span {\n    width: 52px;\n    height: 60px;\n    font-size: 28px;\n  }\n}\n","script":"\"use strict\";\nconst $ = (s) => document.querySelector(s);\nconst el = (tag, content) => {\n  const node = document.createElement(tag);\n  if (content != null) node.textContent = content;\n  return node;\n};\nfunction readTasks() {\n  try {\n    const data = JSON.parse($(\"#payload\").textContent);\n    if (Array.isArray(data)) return data;\n  } catch {\n    // A damaged file should show the same guidance as an incomplete pair.\n  }\n  return [];\n}\nconst tasks = readTasks();\nconst pretty = (n) => n.toLocaleString(\"en-US\");\nconst narrow = matchMedia(\"(max-width: 740px)\");\nconst copyHint = $(\"#status\").textContent;\nlet active,\n  copyRevision = 0;\n\n// The CLI's three archived examples include receipts. Personal files are\n// always one pair, with either two PNGs or two HTML documents, never both.\nconst reviewed = tasks.length === 3;\nconst images = !reviewed && tasks[0]?.versions?.[0]?.image != null;\nfunction validPair(pair) {\n  return (\n    typeof pair?.task === \"string\" &&\n    Array.isArray(pair.versions) &&\n    pair.versions.length === 2 &&\n    pair.versions.every((v) => {\n      if (typeof v?.label !== \"string\") return false;\n      if (images)\n        return (\n          !(\"html\" in v) &&\n          typeof v.image === \"string\" &&\n          /^data:image\\/png;base64,[A-Za-z0-9+/]+={0,2}$/.test(v.image)\n        );\n      return (\n        !(\"image\" in v) &&\n        typeof v.html === \"string\" &&\n        (!reviewed || Number.isSafeInteger(v.r?.total))\n      );\n    })\n  );\n}\nconst states = [];\nfunction switchTo(i) {\n  const examples = $(\"#examples\");\n  const old = examples.querySelector(\".show\");\n  const position = old && [old.scrollLeft, old.scrollTop];\n  states[active].tab = i;\n  for (const [j, frame] of Array.from(examples.children).entries()) {\n    frame.classList.toggle(\"show\", i === j);\n    const button = $(\"#tabs\").children[j];\n    button.disabled = !narrow.matches;\n    if (narrow.matches) button.setAttribute(\"aria-pressed\", i === j);\n    else button.removeAttribute(\"aria-pressed\");\n  }\n  // Let reviewers compare the same detail at actual size on a phone.\n  if (position && narrow.matches && examples.classList.contains(\"actual\"))\n    examples.children[i].scrollTo(...position);\n}\n\nfunction choose(i) {\n  active = i;\n  $(\"#task\").textContent = tasks[i].task;\n  $(\"#task\").hidden = tasks[i].task.trim() === $(\"h1\").textContent;\n  for (const [j, button] of Array.from($(\"nav\").children).entries())\n    button.setAttribute(\"aria-current\", i === j);\n  if (reviewed) return play();\n  document.body.classList.add(\"ready\");\n  $(\"#consent\").hidden = false;\n  if (images) {\n    $(\"#warning\").hidden = true;\n    $(\"#play\").textContent = \"View screenshots\";\n  }\n}\n\nfunction screenshot(data, title) {\n  const screen = el(\"div\");\n  screen.className = \"screen\";\n  const image = el(\"img\");\n  image.alt = title;\n  image.onerror = () =>\n    screen.replaceChildren(\n      el(\"p\", \"Unable to display \" + title + \". Ask for a new file.\"),\n    );\n  image.src = data;\n  screen.append(image);\n  return screen;\n}\nfunction preview(html, title) {\n  const frame = el(\"iframe\");\n  frame.setAttribute(\"sandbox\", \"allow-scripts\");\n  frame.referrerPolicy = \"no-referrer\";\n  frame.title = title;\n  frame.srcdoc = html;\n  return frame;\n}\n\nfunction play() {\n  const { versions } = tasks[active];\n  const { flip, answer, tab } = states[active];\n  const examples = $(\"#examples\");\n  $(\"#tabs\").replaceChildren();\n  examples.replaceChildren();\n  examples.className =\n    \"split \" + (reviewed ? [\"golf\", \"time\", \"sort\"][active] : \"personal\");\n  for (let i = 0; i \u003c 2; i++) {\n    const button = el(\"button\", \"Version \" + \"AB\"[i]);\n    button.onclick = () => switchTo(i);\n    $(\"#tabs\").append(button);\n    const v = versions[flip ^ i];\n    examples.append(\n      images\n        ? screenshot(v.image, button.textContent)\n        : preview(v.html, button.textContent),\n    );\n  }\n  document.body.classList.remove(\"ready\");\n  $(\"#consent\").hidden = true;\n  $(\"#zoom\").hidden = !images;\n  $(\"#experiment\").hidden = false;\n  switchTo(tab);\n  $(\"#result\").hidden = answer == null;\n  $(\"#choice\").hidden = answer != null;\n  if (answer != null) reveal(answer, false);\n}\n\nfunction reveal(pick, focus = true) {\n  states[active].answer = pick;\n  const { versions } = tasks[active];\n  const { flip } = states[active];\n  const [a, b] = versions;\n  $(\"#choice\").hidden = true;\n  $(\"#result\").hidden = false;\n  const heading = $(\"#verdict h2\");\n  heading.textContent = [\n    \"You chose A\",\n    \"You chose B\",\n    \"You called a tie\",\n    \"You chose neither\",\n    \"Both versions\",\n  ][pick];\n  $(\"#numbers\").replaceChildren();\n  for (let i = 0; i \u003c 2; i++) {\n    const { label, total, r, duration } = versions[i ^ flip];\n    const card = el(\"article\");\n    if (pick === i) card.className = \"picked\";\n    card.append(el(\"h3\", \"AB\"[i] + \" · \" + label));\n    if (reviewed || Number.isSafeInteger(total))\n      card.append(el(\"strong\", pretty(reviewed ? r.total : total) + \" tokens\"));\n    if (reviewed) {\n      card.append(\n        el(\n          \"p\",\n          pretty(r.input) +\n            \" new input · \" +\n            pretty(r.read) +\n            \" cached input · \" +\n            pretty(r.output) +\n            \" output\",\n        ),\n        el(\n          \"small\",\n          pretty(r.input + r.output) +\n            \" excluding cached input · \" +\n            Math.round(duration / 1000) +\n            \"s\",\n        ),\n      );\n    }\n    $(\"#numbers\").append(card);\n  }\n  const detail = $(\"#detail\");\n  const more = $(\"#result details\");\n  more.hidden = !reviewed;\n  more.open = false;\n  if (reviewed) {\n    const delta = b.r.total - a.r.total,\n      cached = b.r.read - a.r.read;\n    detail.textContent =\n      \"Cached input accounts for \" +\n      ((100 * cached) / delta).toFixed(1) +\n      \"% of the gap (\" +\n      pretty(cached) +\n      \" of \" +\n      pretty(delta) +\n      \" extra tokens). Your plan can price different types of tokens differently.\";\n    more.querySelector(\"p\").textContent = a.brief;\n    more.lastElementChild.textContent =\n      \"Both used \" +\n      a.model +\n      \" with a \" +\n      pretty(a.budget) +\n      \" token target. One returned a single answer at low effort. The other could edit and check a file. Tools, settings and output instructions differed. Each setup ran once for this task.\";\n  } else\n    detail.textContent = versions.some((v) => Number.isSafeInteger(v.total))\n      ? \"Token totals were supplied by the person who made this comparison.\"\n      : \"\";\n  $(\"#note\").value = states[active].note;\n  clearCopy();\n  if (focus) {\n    heading.focus({ preventScroll: true });\n    $(\"#result\").scrollIntoView({ block: \"nearest\" });\n  }\n}\n\nfunction clearCopy() {\n  copyRevision++;\n  $(\"#status\").textContent = copyHint;\n  $(\"#fallback\").hidden = true;\n  $(\"#manual\").value = \"\";\n}\nasync function copy() {\n  const { answer, flip, note } = states[active];\n  if (answer == null) return;\n  const { task, versions } = tasks[active];\n  // Another copy of this file may show the opposite order. Use the\n  // original label in feedback, never a local letter or a filename.\n  const decision =\n    answer \u003c 2\n      ? \"I’d keep “\" + versions[answer ^ flip].label + \"”.\"\n      : [\"It’s a tie.\", \"I’d keep neither.\", \"I didn’t choose a version.\"][\n          answer - 2\n        ];\n  const text =\n    \"Task — \" +\n    task +\n    \"\\n\" +\n    decision +\n    (note.trim() ? \"\\n\\n\" + note.trim() : \"\");\n  const revision = ++copyRevision;\n  try {\n    await navigator.clipboard.writeText(text);\n    if (revision !== copyRevision) return;\n    $(\"#fallback\").hidden = true;\n    $(\"#status\").textContent = \"Copied. Paste it into a message.\";\n  } catch {\n    if (revision !== copyRevision) return;\n    $(\"#status\").textContent = \"Automatic copying is unavailable.\";\n    $(\"#fallback\").hidden = false;\n    const field = $(\"#manual\");\n    field.value = text;\n    field.focus();\n    field.select();\n    field.setSelectionRange(0, text.length);\n  }\n}\n\nfunction start() {\n  if ((!reviewed && tasks.length !== 1) || !tasks.every(validPair)) {\n    $(\"h1\").textContent = \"This comparison is incomplete\";\n    $(\"#task\").textContent =\n      \"Ask for a new file with two screenshots or two HTML pages.\";\n    return;\n  }\n  tasks.forEach(({ name }, i) => {\n    states.push({\n      flip: crypto.getRandomValues(new Uint8Array(1))[0] % 2,\n      tab: 0,\n      note: \"\",\n    });\n    if (!reviewed) return;\n    const button = el(\"button\", name);\n    button.onclick = () => {\n      if (i !== active) choose(i);\n    };\n    $(\"nav\").append(button);\n  });\n  $(\"nav\").hidden = !reviewed;\n  $(\"#play\").onclick = () => {\n    play();\n    $(\"#lead\").scrollIntoView({ block: \"nearest\" });\n    if (narrow.matches) $(\"#tabs button\").focus({ preventScroll: true });\n  };\n  narrow.addEventListener(\"change\", () => {\n    if (!$(\"#experiment\").hidden) switchTo(states[active].tab);\n  });\n  $(\"#zoom\").onclick = () => {\n    const actual = $(\"#examples\").classList.toggle(\"actual\");\n    $(\"#zoom\").textContent = actual ? \"Fit\" : \"Actual size\";\n    for (const screen of $(\"#examples\").children) {\n      screen.tabIndex = actual ? 0 : -1;\n      if (!actual) screen.scrollTo(0, 0);\n    }\n  };\n  Array.from($(\"#vote\").children).forEach(\n    (b, i) => (b.onclick = () => reveal(i)),\n  );\n  $(\"#skip\").onclick = () => reveal(4);\n  $(\"#reset\").onclick = () => {\n    delete states[active].answer;\n    states[active].note = \"\";\n    clearCopy();\n    $(\"#result\").hidden = true;\n    $(\"#choice\").hidden = false;\n    $(\"#vote button\").focus();\n  };\n  $(\"#note\").oninput = () => {\n    states[active].note = $(\"#note\").value;\n    clearCopy();\n  };\n  $(\"#copy\").onclick = copy;\n  choose(0);\n}\nstart();\n"},"versions":[{"html":"\u003c!doctype html>\n\u003chtml lang=\"en\">\n\u003chead>\n\u003cmeta charset=\"utf-8\">\n\u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no\">\n\u003ctitle>Tiny Golf · Gull Point\u003c/title>\n\u003cstyle>\n*{box-sizing:border-box}\n:root{color-scheme:light;--ink:#123d42;--cream:#fff9e7;--red:#ef503b}\nbody{margin:0;background:#168b98;color:var(--ink);font-family:ui-rounded,\"Trebuchet MS\",system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}\nbutton{font:inherit;color:inherit;cursor:pointer;border:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}\nbutton:focus-visible{outline:3px solid #ffdf75;outline-offset:4px}\nbutton:active{transform:translateY(2px)}\nmain{height:100vh;height:100dvh;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#65c5ba 0,#37acac 40%,#148b9b 78%,#107c90 100%)}\n#ocean{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}\n#scene{position:absolute;inset:0;width:100%;height:100%;overflow:visible;touch-action:none;cursor:crosshair;outline:none}\n#scene:focus-visible{outline:none}\nheader{position:absolute;top:24px;left:30px;right:30px;display:flex;align-items:center;justify-content:space-between;pointer-events:none}\n.brand{display:flex;align-items:center;gap:10px;color:var(--cream);text-shadow:0 2px 0 #0d647c55}\n.brand svg{width:36px;height:40px}\nh1{font-size:27px;letter-spacing:-1.5px;line-height:1;margin:0;font-weight:950}\n.eyebrow{font-size:10px;font-weight:900;letter-spacing:2px;text-transform:uppercase}\n.brand .eyebrow{margin-top:5px;color:#d1f5e9}\n#reset{pointer-events:auto;background:#fff9e7;color:#19464a;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;box-shadow:0 3px 0 #13576655}\n#reset svg{width:23px;height:23px}\n.panel{position:absolute;left:clamp(24px,5vw,90px);top:46%;transform:translateY(-50%);width:192px;color:var(--cream);pointer-events:none}\n.panel .eyebrow{color:#cbf7e6}\nh2{font-family:Georgia,serif;font-size:clamp(36px,4vw,58px);letter-spacing:-2.5px;line-height:.98;margin:10px 0 14px;font-weight:normal}\n.rule{font-size:14px;line-height:1.5;margin:0 0 23px;max-width:170px}\n.stats{display:flex;gap:24px}\n.stat{display:flex;flex-direction:column;gap:4px}\n.stat strong{font-size:26px;font-weight:850;font-variant-numeric:tabular-nums}\n.stat span{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;font-weight:800;color:#d2f6e8}\n.controls{position:absolute;right:clamp(24px,5vw,90px);width:190px;bottom:36px;display:flex;flex-direction:column;align-items:stretch;gap:12px}\n#status{font-weight:750;font-size:14px;color:#fff9e7;text-align:center;line-height:1.4;min-height:40px;display:flex;align-items:center;justify-content:center;text-wrap:balance}\n.aim{display:flex;align-items:center;justify-content:space-between;background:#10586598;border:1px solid #d4fff13d;border-radius:18px;padding:5px;color:var(--cream)}\n.aim button{display:grid;place-items:center;background:#ffffff18;border-radius:13px;width:44px;height:40px;color:var(--cream)}\n.aim button svg{width:20px;height:20px}\n.angle{text-align:center;font-size:18px;font-weight:850;font-variant-numeric:tabular-nums}\n.angle small{display:block;font-size:9px;text-transform:uppercase;letter-spacing:1.2px;color:#b5eddf}\n#shoot{background:#ffde72;border-radius:18px;padding:14px 18px;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:950;font-size:18px;box-shadow:0 4px 0 #d9a745,0 7px 14px #10536133}\n#shoot svg{width:22px;height:22px}\n#shoot:disabled,.aim button:disabled{opacity:.6;cursor:default}\n.hint{text-align:center;color:#d5f5ef;font-size:11px;font-weight:650;line-height:1.5}\n#toast{position:absolute;top:7%;left:50%;transform:translate(-50%,-8px);opacity:0;background:#fff9e7;color:#16484b;white-space:nowrap;border-radius:30px;padding:10px 19px;font-size:14px;font-weight:850;box-shadow:0 5px 12px #17556633;pointer-events:none;transition:.2s}\n#toast.show{opacity:1;transform:translate(-50%,0)}\n#celebrate{position:absolute;inset:0;pointer-events:none;overflow:hidden}\n.confetti{position:absolute;animation:fall 1.4s ease-out forwards;width:7px;height:12px;border-radius:2px}\n@keyframes fall{from{transform:translate(0,0) rotate(0);opacity:1}to{transform:translate(var(--dx),var(--dy)) rotate(540deg);opacity:0}}\n.foam{animation:breakers 4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}\n.foam2{animation-delay:-2.2s}\n@keyframes breakers{0%,100%{opacity:.36;transform:translate(0,2px) scale(.98)}50%{opacity:.95;transform:translate(0,-2px) scale(1.02)}}\n#gull{animation:float 6s ease-in-out infinite}\n@keyframes float{0%,100%{transform:translate(0,0) rotate(-2deg)}50%{transform:translate(8px,-7px) rotate(3deg)}}\n#flagcloth{animation:flag 2s ease-in-out infinite;transform-origin:231px 65px}\n@keyframes flag{50%{transform:skewY(4deg) scaleX(.92)}}\n#dash{animation:running 1.4s linear infinite}\n@keyframes running{to{stroke-dashoffset:-20}}\n#ripple{animation:pulse 2s ease-out infinite;transform-origin:0 0}\n@keyframes pulse{0%{transform:scale(.75);opacity:.85}100%{transform:scale(1.55);opacity:0}}\n@media(max-width:800px){\nheader{top:14px;left:17px;right:17px}\n.brand{gap:7px}.brand svg{width:28px;height:34px}h1{font-size:23px}.brand .eyebrow{font-size:9px;letter-spacing:1.5px;margin-top:3px}\n#reset{width:39px;height:39px}\n.panel{top:18px;left:auto;right:70px;transform:none;width:auto}\n.panel>.eyebrow,h2,.rule{display:none}\n.stats{gap:14px}.stat{gap:1px;text-align:center}.stat strong{font-size:18px}.stat span{font-size:8px;letter-spacing:1px}\n#scene{top:52px;height:calc(100% - 170px)}\n.controls{bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(92%,400px);display:grid;grid-template-columns:1.1fr 1fr;gap:8px 10px}\n#status{grid-column:1/-1;min-height:20px;font-size:13px}\n.aim{padding:4px;border-radius:16px}.aim button{height:39px;width:38px}\n.angle{font-size:16px}.angle small{font-size:8px}\n#shoot{border-radius:16px;padding:10px 8px;font-size:17px}\n.hint{grid-column:1/-1;font-size:10px}\n#toast{top:65px;font-size:12px;padding:8px 15px}\n}\n@media(max-width:350px){.brand .eyebrow{letter-spacing:1px}.stats{gap:9px}.panel{right:64px}.controls{gap:6px}.aim button{width:34px}.hint{font-size:10px}}\n@media(max-height:480px) and (orientation:landscape){\nheader{top:12px;left:15px;right:15px}.brand svg{width:25px}.brand h1{font-size:20px}\n#scene{top:0;height:100%}\n.panel{left:18px;right:auto;top:40%;width:110px}.stats{gap:15px}\n.controls{left:auto;right:15px;bottom:15px;transform:none;width:145px;display:flex;gap:7px}\n#status{font-size:12px;min-height:32px}.hint{display:none}\n#shoot{font-size:16px;padding:9px}.aim button{width:34px;height:32px}\n#toast{top:12px}\n}\n@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}\n\u003c/style>\n\u003c/head>\n\u003cbody>\n\u003cmain>\n\u003csvg id=\"ocean\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\">\n\u003cdefs>\n\u003cpattern id=\"waves\" width=\"194\" height=\"145\" patternUnits=\"userSpaceOnUse\">\n\u003cg fill=\"none\" stroke-linecap=\"round\">\n\u003cpath d=\"M8 26q9 4 18 0m7 0h5m72 64q11 5 22 0m5 0h7M43 126q6 3 12 0M146 10q7 4 15 0\" stroke=\"#c1f4d9\" stroke-width=\"1.8\" opacity=\".32\"/>\n\u003cpath d=\"M74 49q15 5 29 0m-23 5h11M12 83q7 3 15 0m136-24q11 4 21 0M94 125h10\" stroke=\"#086a83\" stroke-width=\"2\" opacity=\".22\"/>\n\u003cpath d=\"M54 12h3m111 98h6M43 64h5m88-27h5\" stroke=\"#fffde5\" stroke-width=\"2.5\" opacity=\".38\"/>\n\u003c/g>\n\u003c/pattern>\n\u003c/defs>\n\u003crect width=\"100%\" height=\"100%\" fill=\"url(#waves)\"/>\n\u003c/svg>\n\u003csvg id=\"scene\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 520\" preserveAspectRatio=\"xMidYMid meet\" tabindex=\"0\" role=\"application\" aria-label=\"Gull Point golf course. Aim toward the right cushion to bank around the pier. Drag to aim, or use arrow keys. Press Space to putt.\">\n\u003cdefs>\n\u003clinearGradient id=\"cliff\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n\u003cstop stop-color=\"#778d80\"/>\u003cstop offset=\"1\" stop-color=\"#385b59\"/>\n\u003c/linearGradient>\n\u003clinearGradient id=\"green\" x1=\"0\" y1=\"0\" x2=\".35\" y2=\"1\">\n\u003cstop stop-color=\"#98d969\"/>\u003cstop offset=\"1\" stop-color=\"#72bd58\"/>\n\u003c/linearGradient>\n\u003clinearGradient id=\"wood\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n\u003cstop stop-color=\"#efb875\"/>\u003cstop offset=\"1\" stop-color=\"#ca8852\"/>\n\u003c/linearGradient>\n\u003cradialGradient id=\"ballPaint\" cx=\".32\" cy=\".23\" r=\".8\">\n\u003cstop stop-color=\"#fff\"/>\u003cstop offset=\".62\" stop-color=\"#fffef0\"/>\u003cstop offset=\"1\" stop-color=\"#b9d3cf\"/>\n\u003c/radialGradient>\n\u003cpattern id=\"mow\" width=\"50\" height=\"50\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(28)\">\n\u003crect width=\"25\" height=\"50\" fill=\"#ecf89a\" opacity=\".12\"/>\n\u003c/pattern>\n\u003cpattern id=\"planks\" width=\"15\" height=\"40\" patternUnits=\"userSpaceOnUse\" x=\"5\">\n\u003crect width=\"15\" height=\"40\" fill=\"url(#wood)\"/>\n\u003cpath d=\"M0 0v40M14 0v40\" stroke=\"#8e5438\" stroke-width=\"1\"/>\n\u003cpath d=\"M2 0v40\" stroke=\"#ffe3a6\" stroke-width=\"1.5\" opacity=\".8\"/>\n\u003cpath d=\"M8 4q-2 8 0 16t0 15\" fill=\"none\" stroke=\"#a9643c\" opacity=\".35\"/>\n\u003ccircle cx=\"7\" cy=\"5\" r=\"1.1\" fill=\"#795341\"/>\u003ccircle cx=\"7\" cy=\"35\" r=\"1.1\" fill=\"#795341\"/>\n\u003c/pattern>\n\u003cpattern id=\"grass\" width=\"35\" height=\"29\" patternUnits=\"userSpaceOnUse\">\n\u003cpath d=\"M5 8l2 3 2-5M28 22l2 2 2-4\" stroke=\"#347f4e\" opacity=\".3\" fill=\"none\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n\u003ccircle cx=\"20\" cy=\"5\" r=\".9\" fill=\"#f0ed9b\" opacity=\".55\"/>\n\u003c/pattern>\n\u003cpath id=\"island\" d=\"M42 162Q25 143 39 123L34 103 54 79 78 76 89 55 119 44 144 54 176 37 205 42 228 32 259 42 279 38 303 53 328 56 344 78 364 91 362 121 378 145 369 173 381 202 371 231 378 258 366 286 376 317 366 339 371 368 354 390 358 419 336 438 327 463 296 470 280 489 245 488 220 501 191 491 167 500 142 486 111 488 94 469 69 459 64 437 43 418 49 392 33 370 43 342 31 315 44 290 30 271 35 248 22 222 39 202 33 180Z\"/>\n\u003cpath id=\"course\" d=\"M143 74H273Q339 74 339 140V388Q339 455 272 455H141Q75 455 75 388V140Q75 74 143 74Z\"/>\n\u003cg id=\"rock\">\n\u003cpath d=\"M-12 3L-8-6 3-9 13-2 12 5 4 9-8 8Z\" fill=\"#365d5d\"/>\n\u003cpath d=\"M-12 0L-8-8 3-11 13-5 8 2-2 5Z\" fill=\"#83978a\"/>\n\u003cpath d=\"M-8-8L3-11 7-7-4-3Z\" fill=\"#b5b59a\"/>\n\u003c/g>\n\u003cg id=\"tuft\" fill=\"none\" stroke-linecap=\"round\" stroke-width=\"2.4\">\n\u003cpath d=\"M0 0l-4-5M0 0l1-8M1 0l5-4\" stroke=\"#397c4d\"/>\n\u003cpath d=\"M-1-1l-1-4M2-1l2-3\" stroke=\"#c5d978\" stroke-width=\"1.3\"/>\n\u003c/g>\n\u003cg id=\"post\">\n\u003cellipse cy=\"4\" rx=\"6.5\" ry=\"5\" fill=\"#75492f\"/>\n\u003cellipse rx=\"6.5\" ry=\"5\" fill=\"#f5ca8b\" stroke=\"#885737\" stroke-width=\"1.2\"/>\n\u003cellipse rx=\"3\" ry=\"2\" fill=\"none\" stroke=\"#ad7446\"/>\n\u003c/g>\n\u003cg id=\"surf\" fill=\"none\" stroke-linecap=\"round\">\n\u003cpath d=\"M0 0q10 6 20 0t20 0q10 6 20 0\" stroke=\"#e2f8e4\" stroke-width=\"3\"/>\n\u003cpath d=\"M9 6q6 3 14 0m21 1q5 2 10 0\" stroke=\"#e2f8e4\" stroke-width=\"1.5\" opacity=\".7\"/>\n\u003c/g>\n\u003c/defs>\n\u003cg aria-hidden=\"true\">\n\u003cuse href=\"#island\" transform=\"translate(-19 -20) scale(1.09)\" fill=\"#86d6c3\" opacity=\".47\"/>\n\u003cuse href=\"#island\" transform=\"translate(-10 -9) scale(1.05)\" fill=\"none\" stroke=\"#d6f6d9\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-dasharray=\"31 8 8 5 44 14\" opacity=\".67\"/>\n\u003cuse href=\"#island\" transform=\"translate(3 12)\" fill=\"#165e69\" opacity=\".5\"/>\n\u003cuse href=\"#island\" transform=\"translate(0 8)\" fill=\"url(#cliff)\" stroke=\"#315c59\" stroke-width=\"2\" stroke-linejoin=\"round\"/>\n\u003cuse href=\"#island\" fill=\"#a5a589\" stroke=\"#687f70\" stroke-width=\"2\" stroke-linejoin=\"round\"/>\n\u003cpath d=\"M43 135L65 97 113 63 147 66 188 48 228 53 272 47 306 65 330 73 350 106 354 159 362 198 354 246 361 288 351 327 355 377 337 415 307 448 264 469 228 476 181 473 139 477 101 455 72 429 57 393 59 347 49 312 57 267 45 222 56 178Z\" fill=\"#e5ca91\"/>\n\u003cpath d=\"M52 145Q52 86 119 69L178 55 250 54Q323 54 348 117L355 179 351 302 351 383Q346 443 284 462L222 471 135 466Q68 454 62 398L54 321 60 240Z\" fill=\"#5d9951\"/>\n\u003cuse href=\"#course\" fill=\"none\" stroke=\"#447f45\" stroke-width=\"27\"/>\n\u003cuse href=\"#course\" fill=\"none\" stroke=\"#a4c763\" stroke-width=\"20\"/>\n\u003cuse href=\"#course\" fill=\"none\" stroke=\"#2f764e\" stroke-width=\"12\"/>\n\u003cuse href=\"#course\" fill=\"none\" stroke=\"#d1e58a\" stroke-width=\"7\"/>\n\u003cuse href=\"#course\" fill=\"url(#green)\" stroke=\"#4d994f\" stroke-width=\"2\"/>\n\u003cuse href=\"#course\" fill=\"url(#mow)\"/>\n\u003cuse href=\"#course\" fill=\"url(#grass)\" opacity=\".25\"/>\n\u003cpath d=\"M335 146V383\" stroke=\"#fcf7a7\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".85\"/>\n\u003cpath d=\"M344 156v20m0 15v20m0 15v20m0 15v20m0 15v20m0 15v20\" stroke=\"#f8f6bc\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n\u003cpath d=\"M352 226l6 6-6 6m0 5 6 6-6 6\" fill=\"none\" stroke=\"#f5ebae\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n\u003cg>\n\u003cuse href=\"#rock\" transform=\"translate(40 182) rotate(30) scale(.9)\"/>\n\u003cuse href=\"#rock\" transform=\"translate(46 197) rotate(-10) scale(.6)\"/>\n\u003cuse href=\"#rock\" transform=\"translate(29 303) rotate(30) scale(.8)\"/>\n\u003cuse href=\"#rock\" transform=\"translate(42 321) scale(1.1)\"/>\n\u003cuse href=\"#rock\" transform=\"translate(46 342) scale(.6)\"/>\n\u003cuse href=\"#rock\" transform=\"translate(59 409) rotate(-25)\"/>\n\u003cuse href=\"#rock\" transform=\"translate(66 422) scale(.7)\"/>\n\u003cuse href=\"#rock\" transform=\"translate(103 466) rotate(15)\"/>\n\u003cuse href=\"#rock\" transform=\"translate(130 478) scale(.8)\"/>\n\u003cuse href=\"#rock\" transform=\"translate(202 489) rotate(15) scale(.7)\"/>\n\u003cuse href=\"#rock\" transform=\"translate(280 478) scale(1.2)\"/>\n\u003cuse href=\"#rock\" transform=\"translate(304 467) scale(.65)\"/>\n\u003cuse href=\"#rock\" transform=\"translate(346 410) rotate(60)\"/>\n\u003cuse href=\"#rock\" transform=\"translate(359 382) scale(.65)\"/>\n\u003cuse href=\"#rock\" transform=\"translate(366 312) rotate(-30)\"/>\n\u003cuse href=\"#rock\" transform=\"translate(368 278) scale(.6)\"/>\n\u003cuse href=\"#rock\" transform=\"translate(365 174) rotate(20) scale(.8)\"/>\n\u003cuse href=\"#rock\" transform=\"translate(354 116) rotate(30)\"/>\n\u003cuse href=\"#rock\" transform=\"translate(339 84) rotate(-25) scale(.75)\"/>\n\u003cuse href=\"#rock\" transform=\"translate(304 57)\"/>\n\u003cuse href=\"#rock\" transform=\"translate(250 46) scale(.8)\"/>\n\u003cuse href=\"#rock\" transform=\"translate(163 53) scale(.7)\"/>\n\u003cuse href=\"#rock\" transform=\"translate(12 350) rotate(25) scale(.65)\"/>\n\u003cuse href=\"#rock\" transform=\"translate(389 290) scale(.65)\"/>\n\u003cuse href=\"#rock\" transform=\"translate(326 489) scale(.7)\"/>\n\u003c/g>\n\u003cg>\n\u003cuse href=\"#tuft\" x=\"57\" y=\"173\"/>\u003cuse href=\"#tuft\" x=\"53\" y=\"216\"/>\n\u003cuse href=\"#tuft\" x=\"57\" y=\"294\"/>\u003cuse href=\"#tuft\" x=\"58\" y=\"374\"/>\n\u003cuse href=\"#tuft\" x=\"81\" y=\"434\"/>\u003cuse href=\"#tuft\" x=\"122\" y=\"461\"/>\n\u003cuse href=\"#tuft\" x=\"147\" y=\"469\"/>\u003cuse href=\"#tuft\" x=\"242\" y=\"468\"/>\n\u003cuse href=\"#tuft\" x=\"317\" y=\"441\"/>\u003cuse href=\"#tuft\" x=\"351\" y=\"359\"/>\n\u003cuse href=\"#tuft\" x=\"355\" y=\"202\"/>\u003cuse href=\"#tuft\" x=\"346\" y=\"124\"/>\n\u003cuse href=\"#tuft\" x=\"292\" y=\"65\"/>\u003cuse href=\"#tuft\" x=\"194\" y=\"59\"/>\n\u003cuse href=\"#tuft\" x=\"141\" y=\"64\"/>\u003cuse href=\"#tuft\" x=\"103\" y=\"83\"/>\n\u003c/g>\n\u003cg class=\"foam\">\u003cuse href=\"#surf\" transform=\"translate(-8 377) rotate(60) scale(.8)\"/>\u003c/g>\n\u003cg class=\"foam foam2\">\u003cuse href=\"#surf\" transform=\"translate(354 61) rotate(45) scale(.85)\"/>\u003c/g>\n\u003cg class=\"foam\">\u003cuse href=\"#surf\" transform=\"translate(368 440) rotate(130) scale(.8)\"/>\u003c/g>\n\u003cg class=\"foam foam2\">\u003cuse href=\"#surf\" transform=\"translate(153 507) rotate(3) scale(.76)\"/>\u003c/g>\n\u003cg class=\"foam\">\u003cuse href=\"#surf\" transform=\"translate(-18 159) rotate(-55) scale(.8)\"/>\u003c/g>\n\u003cg class=\"foam foam2\">\u003cuse href=\"#surf\" transform=\"translate(383 185) rotate(80) scale(.8)\"/>\u003c/g>\n\u003c!-- Lighthouse -->\n\u003cg transform=\"translate(66 102)\">\n\u003cellipse cx=\"6\" cy=\"8\" rx=\"30\" ry=\"12\" fill=\"#365e50\" opacity=\".28\"/>\n\u003cpath d=\"M-25 4L-18-5 12-9 25 0 21 10-13 12Z\" fill=\"#6f8170\"/>\n\u003cpath d=\"M-25 2L-17-8 12-12 25-2 13 5-13 7Z\" fill=\"#bac0a4\"/>\n\u003cpath d=\"M-16 0L-10-56H10L17 0Q2 7-16 0Z\" fill=\"#fff5d8\" stroke=\"#824b3b\" stroke-width=\"1.3\"/>\n\u003cpath d=\"M-14-16L-12-32Q0-28 13-32L15-16Q0-11-14-16ZM-11-43L-10-56H10L11-43Q0-40-11-43Z\" fill=\"#e94432\"/>\n\u003cpath d=\"M5-54L10-55 17 0 9 2Z\" fill=\"#5c3443\" opacity=\".17\"/>\n\u003cpath d=\"M-4 2v-10q4-5 8 0V2\" fill=\"#294950\"/>\n\u003crect x=\"-3\" y=\"-38\" width=\"5\" height=\"7\" rx=\"2\" fill=\"#315665\"/>\n\u003cpath d=\"M-14-57H14L11-52H-11Z\" fill=\"#254a51\"/>\n\u003cpath d=\"M-9-58V-70H9V-58Z\" fill=\"#ffdd71\" stroke=\"#28494f\" stroke-width=\"2\"/>\n\u003cpath d=\"M0-69V-58M-15-58H15M-14-64V-57M14-64V-57M-14-64H14\" stroke=\"#305057\" stroke-width=\"1.5\"/>\n\u003cpath d=\"M-13-70L0-80 13-70Z\" fill=\"#e94836\" stroke=\"#923e32\" stroke-width=\"1\"/>\n\u003cpath d=\"M0-80V-85\" stroke=\"#23464f\" stroke-width=\"2\"/>\n\u003ccircle cy=\"-85\" r=\"2\" fill=\"#ffce64\"/>\n\u003cpath d=\"M-6-67v5\" stroke=\"#fff9cc\" stroke-width=\"2\"/>\n\u003c/g>\n\u003c!-- Gull -->\n\u003cg transform=\"translate(303 25)\">\n\u003cg id=\"gull\">\n\u003cpath d=\"M-22-3Q-12-8 0 3Q8-8 23-5Q11-1 3 9L-2 9Q-11-1-22-3Z\" fill=\"#fffbe7\" stroke=\"#387681\" stroke-width=\"1\"/>\n\u003cpath d=\"M-22-3Q-16-7-10-5L-13-2ZM23-5L15-1 11-4Z\" fill=\"#244753\"/>\n\u003cpath d=\"M-2 7L-7 12 1 10 6 12 3 7Z\" fill=\"#f8f3d9\"/>\n\u003ccircle cx=\"0\" cy=\"3\" r=\"3.5\" fill=\"#fffdf1\"/>\n\u003cpath d=\"M-1 1L0-3 2 1\" fill=\"#f3ad45\"/>\n\u003c/g>\n\u003c/g>\n\u003c!-- Target green -->\n\u003cellipse cx=\"231\" cy=\"119\" rx=\"48\" ry=\"34\" fill=\"#a9df78\" opacity=\".65\"/>\n\u003cellipse cx=\"231\" cy=\"119\" rx=\"38\" ry=\"27\" fill=\"none\" stroke=\"#e6f6ae\" stroke-width=\"1.5\" stroke-dasharray=\"3 5\" opacity=\".72\"/>\n\u003cellipse cx=\"231\" cy=\"120\" rx=\"12\" ry=\"8.5\" fill=\"#d4ec8b\"/>\n\u003cellipse cx=\"231\" cy=\"119\" rx=\"10\" ry=\"7.6\" fill=\"#28483d\"/>\n\u003cellipse cx=\"231\" cy=\"117\" rx=\"8\" ry=\"5.3\" fill=\"#142f31\"/>\n\u003cpath d=\"M232 119l22 7\" stroke=\"#477843\" stroke-width=\"3.5\" stroke-linecap=\"round\" opacity=\".45\"/>\n\u003cpath d=\"M231 118V63\" stroke=\"#37574d\" stroke-width=\"3.6\" stroke-linecap=\"round\"/>\n\u003cpath d=\"M230.4 116V63\" stroke=\"#fff7d2\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n\u003cg id=\"flagcloth\">\n\u003cpath d=\"M232 65Q245 61 251 66T270 67L263 75 269 82Q259 85 250 81T232 81Z\" fill=\"#e84432\" stroke=\"#b9382d\" stroke-width=\"1\"/>\n\u003cpath d=\"M233 66Q245 63 251 67T267 68\" stroke=\"#ff9b73\" fill=\"none\" stroke-width=\"1.5\"/>\n\u003cpath d=\"M240 69v8m-2-6 2-2\" stroke=\"#fff8db\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n\u003c/g>\n\u003ccircle cx=\"231\" cy=\"62\" r=\"2.8\" fill=\"#ffdf79\"/>\n\u003c!-- Pier -->\n\u003cpath d=\"M48 242H249V287H48Z\" fill=\"#365c40\" opacity=\".3\"/>\n\u003cpath d=\"M35 240H245V283H35Z\" fill=\"#804b35\" stroke=\"#68452f\" stroke-width=\"2\" stroke-linejoin=\"round\"/>\n\u003cpath d=\"M35 236H245V276H35Z\" fill=\"url(#planks)\" stroke=\"#865335\" stroke-width=\"2\" stroke-linejoin=\"round\"/>\n\u003cpath d=\"M35 238H245M35 273H245\" stroke=\"#ffdda0\" stroke-width=\"2\" opacity=\".85\"/>\n\u003cpath d=\"M242 236V276\" stroke=\"#fbe0a5\" stroke-width=\"3\"/>\n\u003cg>\n\u003cuse href=\"#post\" x=\"40\" y=\"237\"/>\u003cuse href=\"#post\" x=\"40\" y=\"273\"/>\n\u003cuse href=\"#post\" x=\"88\" y=\"237\"/>\u003cuse href=\"#post\" x=\"88\" y=\"273\"/>\n\u003cuse href=\"#post\" x=\"136\" y=\"237\"/>\u003cuse href=\"#post\" x=\"136\" y=\"273\"/>\n\u003cuse href=\"#post\" x=\"184\" y=\"237\"/>\u003cuse href=\"#post\" x=\"184\" y=\"273\"/>\n\u003cuse href=\"#post\" x=\"235\" y=\"237\"/>\u003cuse href=\"#post\" x=\"235\" y=\"273\"/>\n\u003c/g>\n\u003cpath d=\"M40 235Q64 243 88 235Q112 243 136 235Q160 243 184 235Q210 243 235 235\" fill=\"none\" stroke=\"#8b623c\" stroke-width=\"2\"/>\n\u003cpath d=\"M40 233Q64 241 88 233Q112 241 136 233Q160 241 184 233Q210 241 235 233\" fill=\"none\" stroke=\"#f6e0a7\" stroke-width=\"2\"/>\n\u003cg transform=\"translate(60 254)\">\n\u003ccircle r=\"11\" fill=\"none\" stroke=\"#a04b36\" stroke-width=\"6\"/>\n\u003ccircle cy=\"-1\" r=\"11\" fill=\"none\" stroke=\"#fff2d1\" stroke-width=\"6\"/>\n\u003ccircle cy=\"-1\" r=\"11\" fill=\"none\" stroke=\"#ec5038\" stroke-width=\"6\" stroke-dasharray=\"9 8.28\"/>\n\u003c/g>\n\u003c!-- Tee -->\n\u003cellipse cx=\"155\" cy=\"411\" rx=\"37\" ry=\"23\" fill=\"#77b85a\" opacity=\".6\"/>\n\u003cpath d=\"M130 414H180\" stroke=\"#e1f0a4\" stroke-width=\"1.5\" stroke-dasharray=\"3 4\"/>\n\u003cg fill=\"#f8f1c9\" stroke=\"#467d50\" stroke-width=\"1\">\n\u003cellipse cx=\"131\" cy=\"411\" rx=\"4\" ry=\"3\"/>\u003cellipse cx=\"179\" cy=\"411\" rx=\"4\" ry=\"3\"/>\n\u003c/g>\n\u003ctext x=\"155\" y=\"439\" font-size=\"9\" font-family=\"system-ui,sans-serif\" font-weight=\"800\" letter-spacing=\"2.5\" fill=\"#397e4c\" text-anchor=\"middle\">TEE\u003c/text>\n\u003c/g>\n\u003cg id=\"preview\" pointer-events=\"none\">\n\u003cpath id=\"guideShadow\" fill=\"none\" stroke=\"#215b4c\" stroke-width=\"3.5\" stroke-linecap=\"round\" opacity=\".26\"/>\n\u003cpath id=\"dash\" fill=\"none\" stroke=\"#fffde4\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-dasharray=\"3 7\"/>\n\u003cpath id=\"outGuide\" fill=\"none\" stroke=\"#fffde4\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-dasharray=\"2 6\" opacity=\".9\"/>\n\u003cg id=\"bounce\">\n\u003ccircle id=\"ripple\" r=\"12\" fill=\"none\" stroke=\"#fffde4\" stroke-width=\"1.8\"/>\n\u003ccircle r=\"8\" fill=\"#ffdb68\" stroke=\"#fff9df\" stroke-width=\"2\"/>\n\u003ccircle r=\"2.8\" fill=\"#315d4c\"/>\n\u003c/g>\n\u003cg id=\"direction\">\n\u003cpath d=\"M-6 7L0-5 6 7 0 4Z\" fill=\"#fffce0\" stroke=\"#3b8353\" stroke-width=\"1.1\" stroke-linejoin=\"round\"/>\n\u003c/g>\n\u003c/g>\n\u003cg id=\"trail\" fill=\"none\" stroke=\"#fffde5\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\".5\">\u003c/g>\n\u003cg id=\"ball\" transform=\"translate(155 411)\" pointer-events=\"none\">\n\u003cellipse cx=\"2\" cy=\"4\" rx=\"8\" ry=\"5.5\" fill=\"#29543d\" opacity=\".4\"/>\n\u003ccircle r=\"7.5\" fill=\"url(#ballPaint)\" stroke=\"#456c57\" stroke-width=\".9\"/>\n\u003cg fill=\"#b6d0c4\" opacity=\".7\">\n\u003ccircle cx=\"2\" cy=\"2\" r=\".7\"/>\u003ccircle cx=\"4\" cy=\"0\" r=\".7\"/>\u003ccircle cx=\"-1\" cy=\"4\" r=\".7\"/>\u003ccircle cx=\"4\" cy=\"3.5\" r=\".7\"/>\u003ccircle cx=\"0\" cy=\"0\" r=\".5\"/>\n\u003c/g>\n\u003ccircle cx=\"-2.5\" cy=\"-3\" r=\"2\" fill=\"white\"/>\n\u003c/g>\n\u003cg id=\"impact\" opacity=\"0\" pointer-events=\"none\" fill=\"none\" stroke=\"#fffbd2\" stroke-width=\"2\" stroke-linecap=\"round\">\n\u003cpath d=\"M-8 0H-18M-6-6L-12-12M-6 6L-12 12M0-9V-16M0 9V16\"/>\n\u003c/g>\n\u003c/svg>\n\u003cheader>\n\u003cdiv class=\"brand\">\n\u003csvg viewBox=\"0 0 38 42\" aria-hidden=\"true\">\n\u003cpath d=\"M5 32Q4 27 17 25T34 31Q36 37 22 39T5 32Z\" fill=\"#a3d86b\" stroke=\"#fff8de\" stroke-width=\"2\"/>\n\u003cellipse cx=\"17\" cy=\"31\" rx=\"5\" ry=\"2.7\" fill=\"#176c6e\"/>\n\u003cpath d=\"M17 31V4\" stroke=\"#fff8de\" stroke-width=\"2.7\" stroke-linecap=\"round\"/>\n\u003cpath d=\"M18 5L34 10 18 17Z\" fill=\"#ff6948\" stroke=\"#fff8de\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/>\n\u003ccircle cx=\"27\" cy=\"34\" r=\"3.3\" fill=\"#fffdf0\"/>\n\u003c/svg>\n\u003cdiv>\u003ch1>Tiny Golf\u003c/h1>\u003cdiv class=\"eyebrow\">Gull Point\u003c/div>\u003c/div>\n\u003c/div>\n\u003cbutton id=\"reset\" aria-label=\"Reset practice and clear scores\" title=\"Reset practice (R)\">\n\u003csvg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath d=\"M4 11a8 8 0 1 1 2 7M4 5v6h6\"/>\u003c/svg>\n\u003c/button>\n\u003c/header>\n\u003csection class=\"panel\" aria-label=\"Practice scores\">\n\u003cdiv class=\"eyebrow\">01 / Bank practice\u003c/div>\n\u003ch2>Gull\u003cbr>Point\u003c/h2>\n\u003cp class=\"rule\">One bounce off the right cushion. Sneak past the pier and sink it.\u003c/p>\n\u003cdiv class=\"stats\">\n\u003cdiv class=\"stat\">\u003cstrong id=\"tries\">0\u003c/strong>\u003cspan>Shots\u003c/span>\u003c/div>\n\u003cdiv class=\"stat\">\u003cstrong id=\"wins\">0\u003c/strong>\u003cspan>Sunk\u003c/span>\u003c/div>\n\u003c/div>\n\u003c/section>\n\u003csection class=\"controls\" aria-label=\"Shot controls\">\n\u003cdiv id=\"status\" role=\"status\" aria-live=\"polite\">Bank once off the right edge.\u003c/div>\n\u003cdiv class=\"aim\">\n\u003cbutton id=\"left\" aria-label=\"Aim farther left\" title=\"Aim left\">\n\u003csvg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.7\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\u003cpath d=\"M15 5l-7 7 7 7\"/>\u003c/svg>\n\u003c/button>\n\u003cdiv class=\"angle\">\u003cspan id=\"angle\">41.0°\u003c/span>\u003csmall>Aim\u003c/small>\u003c/div>\n\u003cbutton id=\"right\" aria-label=\"Aim farther right\" title=\"Aim right\">\n\u003csvg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.7\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\u003cpath d=\"M9 5l7 7-7 7\"/>\u003c/svg>\n\u003c/button>\n\u003c/div>\n\u003cbutton id=\"shoot\">\n\u003csvg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\u003cpath d=\"M3 12h17m-7-7 7 7-7 7\"/>\u003c/svg>\n\u003cspan id=\"shootText\">Putt\u003c/span>\n\u003c/button>\n\u003cdiv class=\"hint\" id=\"hint\">Drag to aim · ← → adjust · Space to putt\u003c/div>\n\u003c/section>\n\u003cdiv id=\"toast\" aria-hidden=\"true\">\u003c/div>\n\u003cdiv id=\"celebrate\" aria-hidden=\"true\">\u003c/div>\n\u003c/main>\n\u003cscript>\n(function(){\n\"use strict\";\nconst $=id=>document.getElementById(id);\nconst scene=$(\"scene\"),ball=$(\"ball\"),preview=$(\"preview\"),status=$(\"status\"),shoot=$(\"shoot\");\nconst tee={x:155,y:411},cup={x:231,y:119};\nconst bounds={left:82.5,right:331.5,top:81.5,bottom:447.5};\nconst pier={left:27.5,right:252.5,top:228.5,bottom:283.5};\nconst initialAngle=41;\nlet angle=initialAngle,shots=0,wins=0,state=\"aim\",position={...tee};\nlet velocity={x:0,y:0},speed=0,banks=0,bankSide=\"\",flight=0;\nlet frame=0,last=0,impactTime=0,toastTimer=0,holdTimer=0,repeatTimer=0;\nlet pointer=null,trail=[],missReason=\"\",nearest=Infinity;\nconst reduce=window.matchMedia(\"(prefers-reduced-motion: reduce)\");\nconst clamp=(v,min,max)=>Math.max(min,Math.min(max,v));\nfunction direction(){\nconst a=angle*Math.PI/180;\nreturn {x:Math.sin(a),y:-Math.cos(a)};\n}\nfunction placeBall(scale=1){\nball.setAttribute(\"transform\",\"translate(\"+position.x+\" \"+position.y+\") scale(\"+scale+\")\");\n}\nfunction updateCounts(){\n$(\"tries\").textContent=shots;\n$(\"wins\").textContent=wins;\n}\nfunction message(text){\nclearTimeout(toastTimer);\n$(\"toast\").textContent=text;\n$(\"toast\").classList.add(\"show\");\ntoastTimer=setTimeout(()=>$(\"toast\").classList.remove(\"show\"),1500);\n}\nfunction setControls(){\nconst moving=state===\"rolling\";\n$(\"left\").disabled=moving;\n$(\"right\").disabled=moving;\nshoot.disabled=moving;\n$(\"shootText\").textContent=moving?\"Rolling…\":state===\"won\"?\"Play again\":state===\"miss\"?\"Retry\":\"Putt\";\npreview.style.display=state===\"aim\"?\"\":\"none\";\n}\nfunction hitTest(p,d){\nlet best={t:Infinity,kind:\"\",nx:0,ny:0};\nfunction candidate(t,kind,nx,ny,valid=true){\nif(valid&&t>0.00001&&t\u003cbest.t)best={t,kind,nx,ny};\n}\nif(d.x>0)candidate((bounds.right-p.x)/d.x,\"right\",-1,0);\nif(d.x\u003c0)candidate((bounds.left-p.x)/d.x,\"left\",1,0);\nif(d.y\u003c0)candidate((bounds.top-p.y)/d.y,\"top\",0,1);\nif(d.y>0)candidate((bounds.bottom-p.y)/d.y,\"bottom\",0,-1);\nif(d.y\u003c0){\nlet t=(pier.bottom-p.y)/d.y;\nlet x=p.x+t*d.x;\ncandidate(t,\"pier\",0,1,x>=pier.left&&x\u003c=pier.right);\n}\nif(d.y>0){\nlet t=(pier.top-p.y)/d.y;\nlet x=p.x+t*d.x;\ncandidate(t,\"pier\",0,-1,x>=pier.left&&x\u003c=pier.right);\n}\nif(d.x\u003c0){\nlet t=(pier.right-p.x)/d.x;\nlet y=p.y+t*d.y;\ncandidate(t,\"pier\",1,0,y>=pier.top&&y\u003c=pier.bottom);\n}\nconst corners=[\n[143,140,-1,-1,60.5],[273,140,1,-1,58.5],\n[141,388,-1,1,59.5],[272,388,1,1,59.5]\n];\nfor(const [cx,cy,sx,sy,r] of corners){\nconst ax=p.x-cx,ay=p.y-cy;\nconst b=ax*d.x+ay*d.y,disc=b*b-(ax*ax+ay*ay-r*r);\nif(disc\u003c0)continue;\nconst t=-b+Math.sqrt(disc),x=ax+d.x*t,y=ay+d.y*t;\nif(x*sx>0&&y*sy>0)candidate(t,\"curve\",-x/r,-y/r);\n}\nbest.x=p.x+d.x*best.t;best.y=p.y+d.y*best.t;\nreturn best;\n}\nfunction reflect(d,hit){\nconst dot=d.x*hit.nx+d.y*hit.ny;\nreturn {x:d.x-2*dot*hit.nx,y:d.y-2*dot*hit.ny};\n}\nfunction path(a,b){return \"M\"+a.x+\" \"+a.y+\"L\"+b.x+\" \"+b.y}\nfunction drawAim(){\nif(state!==\"aim\")return;\nconst d=direction(),hit=hitTest(tee,d);\nconst valid=hit.kind===\"right\";\n$(\"angle\").textContent=angle.toFixed(1)+\"°\";\n$(\"dash\").setAttribute(\"d\",path(tee,hit));\n$(\"guideShadow\").setAttribute(\"d\",path(tee,hit));\n$(\"dash\").setAttribute(\"stroke\",valid?\"#fffde4\":\"#ffe6be\");\n$(\"bounce\").setAttribute(\"transform\",\"translate(\"+hit.x+\" \"+hit.y+\")\");\n$(\"bounce\").querySelectorAll(\"circle\")[1].setAttribute(\"fill\",valid?\"#ffdb68\":\"#ff7958\");\nlet out=reflect(d,hit),next=hitTest(hit,out);\nconst len=Math.min(76,next.t);\nconst end={x:hit.x+out.x*len,y:hit.y+out.y*len};\n$(\"outGuide\").setAttribute(\"d\",valid?path(hit,end):\"\");\n$(\"direction\").setAttribute(\"transform\",\"translate(\"+(tee.x+d.x*30)+\" \"+(tee.y+d.y*30)+\") rotate(\"+angle+\")\");\nstatus.textContent=hit.kind===\"pier\"?\"Pier ahead. Aim farther right.\":valid?\"Bank once off the right edge.\":\"Aim for the striped right edge.\";\n}\nfunction ready(keepAngle=true){\ncancelAnimationFrame(frame);\nframe=0;\nstate=\"aim\";\nif(!keepAngle)angle=initialAngle;\nposition={...tee};speed=0;banks=0;bankSide=\"\";flight=0;nearest=Infinity;\ntrail=[];$(\"trail\").replaceChildren();\n$(\"impact\").setAttribute(\"opacity\",\"0\");\nplaceBall();\nsetControls();\ndrawAim();\n}\nfunction adjust(delta){\nif(state===\"rolling\")return;\nif(state!==\"aim\")ready();\nangle=Math.round(clamp(angle+delta,12,73)*10)/10;\ndrawAim();\n}\nfunction reset(){\nstopRepeat();\npointer=null;\nshots=0;wins=0;updateCounts();\n$(\"celebrate\").replaceChildren();\nclearTimeout(toastTimer);$(\"toast\").classList.remove(\"show\");\nready(false);\nmessage(\"Fresh start\");\n}\nfunction launch(){\nif(state===\"rolling\")return;\nif(state!==\"aim\"){ready();return;}\nstopRepeat();pointer=null;\nshots++;updateCounts();\nstate=\"rolling\";velocity=direction();speed=345;banks=0;bankSide=\"\";\nflight=0;nearest=Infinity;missReason=\"\";\ntrail=[];last=0;impactTime=0;\n$(\"toast\").classList.remove(\"show\");\nsetControls();status.textContent=\"On its way…\";\nframe=requestAnimationFrame(tick);\n}\nfunction impact(x,y){\n$(\"impact\").setAttribute(\"transform\",\"translate(\"+x+\" \"+y+\")\");\n$(\"impact\").setAttribute(\"opacity\",\"1\");\nimpactTime=0.19;\n}\nfunction finish(won,reason){\nstate=won?\"won\":\"miss\";speed=0;\n$(\"trail\").replaceChildren();$(\"impact\").setAttribute(\"opacity\",\"0\");\nif(won){\nwins++;updateCounts();position={...cup};placeBall(.43);\nstatus.textContent=\"Perfect bank! One bounce, one cup.\";\nmessage(\"In the cup!\");\ncelebrate();\n}else{\nplaceBall();\nstatus.textContent=reason||\"Try a new angle.\";\n}\nsetControls();\n}\nfunction step(dt){\nflight+=dt;\nif(impactTime>0){\nimpactTime=Math.max(0,impactTime-dt);\n$(\"impact\").setAttribute(\"opacity\",String(impactTime/.19));\n}\nspeed=Math.max(0,speed-88*dt);\nlet remaining=speed*dt;\nlet iterations=0;\nwhile(remaining>0.0001&&iterations++\u003c4){\nconst hit=hitTest(position,velocity);\nconst travel=Math.min(remaining,hit.t);\nconst vx=cup.x-position.x,vy=cup.y-position.y;\nconst projection=clamp(vx*velocity.x+vy*velocity.y,0,travel);\nconst dist=Math.hypot(vx-velocity.x*projection,vy-velocity.y*projection);\nif(banks===1&&bankSide===\"right\"){\nnearest=Math.min(nearest,dist);\nif(dist\u003c=9.5){finish(true);return;}\n}\nposition.x+=velocity.x*travel;position.y+=velocity.y*travel;\nremaining-=travel;\nif(hit.t\u003c=travel+.00001){\nimpact(position.x,position.y);\nif(hit.kind===\"pier\"){\nfinish(false,\"Hit the pier. Aim farther right.\");return;\n}\nbanks++;\nif(banks>1){finish(false,missReason||\"Two bounces. Try a new angle.\");return;}\nbankSide=hit.kind;\nif(bankSide!==\"right\"){\nfinish(false,\"Use the striped right cushion.\");return;\n}\nvelocity=reflect(velocity,hit);\nspeed*=.9;\nposition.x+=velocity.x*.01;position.y+=velocity.y*.01;\nstatus.textContent=\"One bounce!\";\nconst yAtCup=position.y+(cup.x-position.x)*velocity.y/velocity.x;\nmissReason=yAtCup\u003ccup.y?\"Too high. Aim a bit farther right.\":\"Too low. Aim a bit farther left.\";\n}\n}\nif(banks===1&&position.y\u003ccup.y-13&&position.x\u003ccup.x-13){\nfinish(false,nearest\u003c18?\"So close! \"+(missReason.includes(\"high\")?\"Nudge right.\":\"Nudge left.\"):missReason);return;\n}\nif(speed\u003c5||flight>5){finish(false,missReason||\"Try again.\");return;}\nplaceBall();\n}\nfunction tick(time){\nif(state!==\"rolling\")return;\nif(!last)last=time-16;\nlet dt=Math.min(.05,(time-last)/1000);last=time;\nwhile(dt>0&&state===\"rolling\"){\nconst sub=Math.min(dt,1/120);step(sub);dt-=sub;\n}\nif(state!==\"rolling\")return;\nif(!reduce.matches){\ntrail.push({...position});if(trail.length>6)trail.shift();\nconst line=document.createElementNS(\"http://www.w3.org/2000/svg\",\"path\");\nline.setAttribute(\"d\",trail.map((p,i)=>(i?\"L\":\"M\")+p.x+\" \"+p.y).join(\"\"));\n$(\"trail\").replaceChildren(line);\n}\nframe=requestAnimationFrame(tick);\n}\nfunction celebrate(){\nif(reduce.matches)return;\nconst matrix=scene.getScreenCTM();if(!matrix)return;\nconst point=new DOMPoint(cup.x,cup.y).matrixTransform(matrix);\nconst colors=[\"#ffdc70\",\"#fff8d9\",\"#ee6549\",\"#7fce78\",\"#ffad66\"];\nfor(let i=0;i\u003c24;i++){\nconst el=document.createElement(\"i\");\nel.className=\"confetti\";el.style.left=point.x+\"px\";el.style.top=point.y+\"px\";\nel.style.background=colors[i%colors.length];\nel.style.setProperty(\"--dx\",((Math.random()-.5)*220)+\"px\");\nel.style.setProperty(\"--dy\",(-85+Math.random()*190)+\"px\");\nel.style.animationDuration=(.75+Math.random()*.7)+\"s\";\n$(\"celebrate\").append(el);\nsetTimeout(()=>el.remove(),1600);\n}\n}\nfunction localPoint(e){\nconst matrix=scene.getScreenCTM();\nreturn matrix?new DOMPoint(e.clientX,e.clientY).matrixTransform(matrix.inverse()):null;\n}\nfunction dragAim(e){\nif(!pointer||e.pointerId!==pointer.id||state!==\"aim\")return;\nconst p=localPoint(e);if(!p)return;\nconst dx=p.x-tee.x,dy=tee.y-p.y;\nif(Math.hypot(dx,dy)\u003c12)return;\nlet next;\nif(pointer.relative){\nnext=pointer.startAngle+(p.x-pointer.startX)*.22;\n}else if(dy>0){\nnext=Math.atan2(dx,dy)*180/Math.PI;\n}else{\nnext=pointer.startAngle+(p.x-pointer.startX)*.22;\n}\nangle=Math.round(clamp(next,12,73)*10)/10;\ndrawAim();\n}\nscene.addEventListener(\"pointerdown\",e=>{\nif(state===\"rolling\"||pointer||e.button!==0)return;\ne.preventDefault();\nconst p=localPoint(e);if(!p)return;\nif(state!==\"aim\")ready();\npointer={id:e.pointerId,startX:p.x,startAngle:angle,relative:p.y>tee.y+15};\nscene.setPointerCapture(e.pointerId);\ndragAim(e);\n});\nscene.addEventListener(\"pointermove\",dragAim);\nfunction endDrag(e){\nif(pointer&&e.pointerId===pointer.id)pointer=null;\n}\nscene.addEventListener(\"pointerup\",endDrag);\nscene.addEventListener(\"pointercancel\",endDrag);\nscene.addEventListener(\"lostpointercapture\",endDrag);\nfunction stopRepeat(){\nclearTimeout(holdTimer);clearInterval(repeatTimer);\n}\nfunction bindArrow(el,sign){\nel.addEventListener(\"pointerdown\",e=>{\nif(state===\"rolling\"||e.button!==0)return;\ne.preventDefault();stopRepeat();\nel.setPointerCapture(e.pointerId);\nadjust(sign*.5);\nholdTimer=setTimeout(()=>{repeatTimer=setInterval(()=>adjust(sign*.5),65)},320);\n});\n[\"pointerup\",\"pointercancel\",\"lostpointercapture\"].forEach(type=>el.addEventListener(type,stopRepeat));\nel.addEventListener(\"click\",e=>{if(e.detail===0)adjust(sign*.5)});\n}\nbindArrow($(\"left\"),-1);bindArrow($(\"right\"),1);\nshoot.addEventListener(\"click\",launch);\n$(\"reset\").addEventListener(\"click\",reset);\nwindow.addEventListener(\"keydown\",e=>{\nif(e.altKey||e.ctrlKey||e.metaKey)return;\nif(e.key===\"ArrowLeft\"||e.key===\"ArrowDown\"||e.key===\"ArrowRight\"||e.key===\"ArrowUp\"){\ne.preventDefault();\nconst s=e.key===\"ArrowLeft\"||e.key===\"ArrowDown\"?-1:1;\nadjust(s*(e.shiftKey?.1:.5));\n}else if(e.code===\"Space\"){\ne.preventDefault();if(!e.repeat)launch();\n}else if(e.key.toLowerCase()===\"r\"){\ne.preventDefault();if(!e.repeat)reset();\n}else if(e.key===\"Escape\"){\ne.preventDefault();ready();\n}\n});\nwindow.addEventListener(\"blur\",()=>{stopRepeat();pointer=null;last=0});\ndocument.addEventListener(\"visibilitychange\",()=>{last=0});\nif(matchMedia(\"(pointer:coarse)\").matches){\n$(\"hint\").textContent=\"Drag toward the cushion · Tap Putt\";\n}\nupdateCounts();ready(false);\n})();\n\u003c/script>\n\u003c/body>\n\u003c/html>","total":21650},{"html":"\u003c!doctype html>\n\u003chtml lang=\"en\">\n\u003chead>\n\u003cmeta charset=\"utf-8\">\n\u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1,maximum-scale=1\">\n\u003ctitle>Tiny Golf · Breakwater Bay\u003c/title>\n\u003cstyle>\n*{box-sizing:border-box}\nbody{margin:0;height:100dvh;overflow:hidden;background:radial-gradient(ellipse,#50d7ce,#17b6c4 66%,#109eb6);color:#073f50;font-family:system-ui,sans-serif;user-select:none}\nmain{position:absolute;inset:0;touch-action:none;cursor:crosshair}\nsvg{display:block;width:100%;height:100%}\n#sea{position:absolute;inset:0}\n#scene{position:absolute;top:62px;height:calc(100% - 158px);overflow:visible}\nheader,footer{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center}\nheader{top:16px;width:min(92%,1100px);color:white;gap:16px;pointer-events:none}\nh1{font-size:clamp(25px,4vw,39px);font-weight:1000;font-style:italic;letter-spacing:-.065em;text-shadow:0 3px #097f99;margin:0;line-height:1}\nsmall{font-weight:800;font-size:11px;letter-spacing:.13em;text-transform:uppercase}\n#bay{border-left:1px solid #ffffff70;padding-left:16px}\n#attempt{margin-left:auto}\nbutton{pointer-events:auto;cursor:pointer;border:none;background:#e5eee4;color:inherit;font:inherit;font-weight:800;border-radius:13px;height:40px;min-width:38px;touch-action:manipulation}\nbutton:active{transform:translateY(2px)}\nbutton:hover{filter:brightness(1.05)}\nbutton:focus-visible,input:focus-visible{outline:3px solid #ffd651}\n#reset{background:#00607866;color:white;width:41px;padding:9px;border:1px solid #ffffff55;border-radius:50%}\nfooter{bottom:17px;gap:14px;background:#fffbed;border-radius:23px;padding:11px;box-shadow:0 5px #08788877,0 12px 30px #04678155;white-space:nowrap}\n.aim{display:flex;align-items:center;gap:5px}\n.read{display:grid;text-align:center;width:60px;line-height:1.18}\nfooter small{font-size:10px;color:#51736f}\nb{font-size:17px;font-variant-numeric:tabular-nums}\n.aim button{font-size:23px;line-height:1}\nlabel{display:flex;align-items:center;gap:5px}\ninput{appearance:none;width:135px;height:10px;background:linear-gradient(to right,#16ac87 var(--p),#d5e6db var(--p));border-radius:9px;cursor:pointer;margin:0 7px}\ninput::-webkit-slider-thumb{appearance:none;width:19px;height:19px;border:3px solid white;background:#065362;border-radius:50%;box-shadow:0 1px 4px #073f5066}\n#go{background:#ff5942;box-shadow:0 3px #c83728;color:white;font-weight:900;font-size:17px;height:47px;width:130px;letter-spacing:.02em;margin-bottom:3px}\n#hint{position:absolute;bottom:98px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:13px;font-weight:700;color:white;text-shadow:0 1px 3px #00677e}\n#toast{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);background:#073f50ed;color:white;text-align:center;border-radius:20px;padding:14px 24px;font-weight:800;white-space:nowrap;pointer-events:none;font-size:19px}\n#toast span{display:block;font-size:13px;color:#a3ecdb;margin-top:4px}\n.wave{animation:surf 3s ease-in-out infinite alternate}\n@keyframes surf{to{transform:translate(4px,-6px);opacity:.35}}\n@media(max-width:600px){\n#bay{display:none}header{gap:10px;top:12px}\nfooter{width:94%;gap:7px;padding:9px;justify-content:space-between}\n.aim{gap:0}.aim button{min-width:30px;padding:0}.read{width:44px}b{font-size:14px}footer small{font-size:9px}\nlabel{display:grid;min-width:0;grid-template-columns:minmax(0,1fr);gap:6px;justify-items:center;flex:1}label .read{display:flex;align-items:center;justify-content:center;gap:4px;width:auto}\ninput{width:90%;min-width:62px;margin:0}#go{width:26%;font-size:14px}\n#hint{font-size:11px;bottom:96px}\n}\n@media(max-height:500px){header{top:6px}footer{bottom:5px;padding:6px}#scene{top:36px;height:calc(100% - 102px)}#hint{display:none}}\n@media(prefers-reduced-motion:reduce){.wave{animation:none}}\n\u003c/style>\n\u003c/head>\n\u003cbody>\n\u003cmain id=\"water\" aria-label=\"Drag anywhere on the course toward the cushion to aim\">\n\u003csvg id=\"sea\" aria-hidden=\"true\">\u003cdefs>\u003cpattern id=\"ripples\" width=\"242\" height=\"137\" patternUnits=\"userSpaceOnUse\">\n\u003cpath d=\"M7 28q13 -4 26 0t22 0M122 88q21 4 44 -1M192 19h11M66 116h8M87 59h4\" fill=\"none\" stroke=\"#d3ffef\" stroke-width=\"3\" opacity=\".32\" stroke-linecap=\"round\"/>\n\u003cpath d=\"M18 83h26m128 -38h15M90 14h11m99 107h32\" stroke=\"#007999\" stroke-width=\"5\" opacity=\".14\" stroke-linecap=\"round\"/>\u003c/pattern>\u003c/defs>\u003crect width=\"100%\" height=\"100%\" fill=\"url(#ripples)\"/>\u003c/svg>\n\u003csvg id=\"scene\" viewBox=\"0 0 900 480\" xmlns=\"http://www.w3.org/2000/svg\">\n\u003cdefs>\n\u003cpattern id=\"grass\" width=\"92\" height=\"92\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(32)\">\n\u003crect width=\"92\" height=\"92\" fill=\"#86db74\"/>\u003crect width=\"46\" height=\"92\" fill=\"#94e37b\"/>\n\u003cpath d=\"M11 18l2 3 2 -4M58 65l3 3 2 -4\" stroke=\"#4bbc62\" opacity=\".28\" fill=\"none\" stroke-width=\"2\"/>\u003c/pattern>\n\u003clinearGradient id=\"tower\">\u003cstop stop-color=\"#fffef1\"/>\u003cstop offset=\".6\" stop-color=\"#fff7d9\"/>\u003cstop offset=\".61\" stop-color=\"#d0dcd1\"/>\u003cstop offset=\"1\" stop-color=\"#9cb9b9\"/>\u003c/linearGradient>\n\u003cg id=\"breaker\" stroke-linecap=\"round\" fill=\"none\">\u003cpath d=\"M0 0q15 -10 32 -4t29 -2m9 -2h4\" stroke=\"#baffef\" stroke-width=\"5\"/>\u003cpath d=\"M9 7q8 -4 18 -2\" stroke=\"white\" stroke-width=\"3\"/>\u003c/g>\n\u003cg id=\"bird\">\u003cpath d=\"M-26 -8Q-11 -13 0 0Q9 -14 26 -9Q10 -8 0 7Q-13 -8 -26 -8\" fill=\"#fffef3\" stroke=\"#126078\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/>\u003c/g>\n\u003c/defs>\n\u003cg id=\"world\">\n\u003cg id=\"shore\">\u003c/g>\n\u003crect x=\"105\" y=\"90\" width=\"690\" height=\"330\" rx=\"91\" fill=\"#195051\" stroke=\"#193e4b\" stroke-width=\"7\"/>\n\u003crect x=\"105\" y=\"80\" width=\"690\" height=\"330\" rx=\"91\" fill=\"#4eac59\" stroke=\"#21614b\" stroke-width=\"5\"/>\n\u003crect x=\"113\" y=\"88\" width=\"674\" height=\"314\" rx=\"83\" fill=\"#bef180\"/>\n\u003crect x=\"123\" y=\"98\" width=\"654\" height=\"294\" rx=\"73\" fill=\"#216747\" stroke=\"#fff2bc\" stroke-width=\"5\"/>\n\u003crect x=\"130\" y=\"105\" width=\"640\" height=\"280\" rx=\"66\" fill=\"url(#grass)\"/>\n\u003cpath d=\"M208 105H692\" stroke=\"#238e52\" opacity=\".4\" stroke-width=\"9\"/>\n\u003cpath d=\"M405 397V245Q405 228 422 228H486Q503 228 503 245V397\" fill=\"#265e45\" opacity=\".36\"/>\n\u003cpath d=\"M410 410V230H490V410\" stroke=\"#573d33\" stroke-width=\"8\" fill=\"#97603f\"/>\n\u003cg id=\"pier\">\u003c/g>\n\u003ccircle cx=\"235\" cy=\"310\" r=\"27\" stroke=\"white\" stroke-opacity=\".6\" stroke-width=\"2\" fill=\"none\" stroke-dasharray=\"5 6\"/>\n\u003cg id=\"pin\">\u003cellipse rx=\"23\" ry=\"12\" fill=\"#469951\"/>\u003cellipse rx=\"16\" ry=\"10\" fill=\"#173c39\" stroke=\"#efffbe\" stroke-width=\"3\"/>\n\u003cpath d=\"M0 0L34 9\" stroke=\"#236c43\" opacity=\".35\" stroke-width=\"5\"/>\n\u003cpath d=\"M0 0V-96\" stroke=\"#244856\" stroke-width=\"6\"/>\u003cpath d=\"M0 -7V-95\" stroke=\"#fffadf\" stroke-width=\"3\"/>\n\u003cpath d=\"M2 -94Q25 -101 51 -77L2 -61Z\" fill=\"#ff4837\" stroke=\"#c6312f\" stroke-width=\"2\"/>\u003ccircle cy=\"-98\" r=\"5\" fill=\"#ffce49\"/>\u003c/g>\n\u003cg id=\"light\">\n\u003cellipse rx=\"55\" ry=\"15\" fill=\"#193f4a\" opacity=\".4\"/>\n\u003cpath d=\"M-41 0L-34 -14H34L41 0Q0 15 -41 0\" fill=\"#284756\"/>\n\u003cpath d=\"M-32 -10L-21 -104H21L32 -10Q0 0 -32 -10\" fill=\"url(#tower)\" stroke=\"#274652\" stroke-width=\"3\"/>\n\u003cpath d=\"M-28 -42L-25 -68Q0 -61 25 -68L28 -42Q0 -34 -28 -42\" fill=\"#ff5038\"/>\n\u003cpath d=\"M6 -38L6 -64L25 -68L28 -42Z\" fill=\"#c72c30\"/>\n\u003cpath d=\"M-10 -6V-24a10 10 0 0 1 20 0V-6\" fill=\"#183949\"/>\n\u003crect x=\"-5\" y=\"-88\" width=\"10\" height=\"16\" rx=\"5\" fill=\"#1b4653\"/>\n\u003cpath d=\"M-22 -99V-130H22V-99\" fill=\"#ffc447\" stroke=\"#1c4050\" stroke-width=\"5\"/>\n\u003cpath d=\"M-9 -128V-104M9 -128V-104\" stroke=\"#fff5ae\" stroke-width=\"6\"/>\n\u003cpath d=\"M-34 -107H34L26 -95H-26Z\" fill=\"#193849\"/>\n\u003cpath d=\"M-32 -107V-119H32V-107M0 -146V-156\" fill=\"none\" stroke=\"#183e50\" stroke-width=\"3\"/>\n\u003cpath d=\"M-30 -130Q0 -168 30 -130Z\" fill=\"#ff4935\" stroke=\"#193948\" stroke-width=\"3\"/>\n\u003ccircle cy=\"-155\" r=\"4\" fill=\"#ffce40\"/>\n\u003c/g>\n\u003cg id=\"gulls\">\u003cuse href=\"#bird\" transform=\"rotate(-11)\"/>\u003cuse href=\"#bird\" transform=\"translate(44 21) scale(.57) rotate(14)\"/>\u003c/g>\n\u003cg id=\"guide\" stroke-linecap=\"round\" fill=\"none\">\n\u003cpath id=\"under\" stroke=\"#165744\" opacity=\".38\" stroke-width=\"7\"/>\n\u003cpath id=\"line\" stroke=\"white\" stroke-width=\"4\" stroke-dasharray=\"2 11\"/>\n\u003ccircle id=\"hit\" r=\"11\" stroke=\"#fff\" stroke-width=\"3\" fill=\"#ffb632\"/>\n\u003ccircle id=\"end\" r=\"6\" fill=\"white\"/>\u003c/g>\n\u003cg id=\"ball\">\u003cellipse cy=\"6\" rx=\"13\" ry=\"10\" fill=\"#225f45\" opacity=\".46\"/>\u003ccircle r=\"11\" fill=\"#cee0dc\" stroke=\"#28564b\" stroke-width=\"1.5\"/>\u003ccircle cy=\"-2\" r=\"9\" fill=\"white\"/>\u003cpath d=\"M3 4h1M6 1h1\" stroke=\"#c8dcd9\" stroke-width=\"2\"/>\u003c/g>\n\u003c/g>\u003c/svg>\n\u003c/main>\n\u003cheader>\u003ch1>Tiny Golf\u003c/h1>\u003csmall id=\"bay\">Breakwater Bay\u003c/small>\u003csmall id=\"attempt\">Shots · 0\u003c/small>\u003cbutton id=\"reset\" aria-label=\"Reset hole\" title=\"Reset hole\">\u003csvg viewBox=\"0 0 24 24\">\u003cpath d=\"M4 10a8.5 8.5 0 1 1 1.8 8M4 4v6h6\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/>\u003c/svg>\u003c/button>\u003c/header>\n\u003cdiv id=\"toast\" role=\"status\" hidden>\u003c/div>\n\u003cdiv id=\"hint\">\u003c/div>\n\u003cfooter>\n\u003cdiv class=\"aim\">\u003cbutton id=\"left\" aria-label=\"Aim counterclockwise\">‹\u003c/button>\u003cdiv class=\"read\">\u003csmall>Aim\u003c/small>\u003cb id=\"angle\">\u003c/b>\u003c/div>\u003cbutton id=\"right\" aria-label=\"Aim clockwise\">›\u003c/button>\u003c/div>\n\u003clabel>\u003cspan class=\"read\">\u003csmall>Power\u003c/small>\u003cb id=\"power\">\u003c/b>\u003c/span>\u003cinput id=\"range\" aria-label=\"Shot power\" type=\"range\" min=\"20\" max=\"100\" value=\"72\">\u003c/label>\n\u003cbutton id=\"go\">Putt ↗\u003c/button>\n\u003c/footer>\n\u003cscript>\nconst $=id=>document.getElementById(id);\nlet seed=45;\nfunction rand(){return (seed=seed*16807%2147483647)/2147483647}\nlet rocks='',foam='',boards='';\nfor(let i=0;i\u003c94;i++){\n let t=i*Math.PI/47,c=Math.cos(t),s=Math.sin(t),x=450+347*Math.sign(c)*Math.pow(Math.abs(c),.56),y=247+171*Math.sign(s)*Math.pow(Math.abs(s),.56),r=16+rand()*19;\n x+=rand()*20-10;y+=rand()*17-8;\n foam+='\u003ccircle cx=\"'+x+'\" cy=\"'+y+'\" r=\"'+(r+10)+'\"/>';\n rocks+='\u003cg transform=\"translate('+x+' '+y+') scale('+r/25+')\">\u003cpath d=\"M-27 3L-16 -17L16 -19L28 -4L23 16L4 27L-22 18Z\" fill=\"#244e5d\"/>\u003cpath d=\"M-27 -4L-15 -20L14 -23L28 -8L16 9L-9 13L-26 7Z\" fill=\"'+['#65828a','#486877','#799397'][i%3]+'\"/>\u003cpath d=\"M-26 -4L-15 -20L14 -23L4 -14Z\" fill=\"#aec2b5\"/>\u003c/g>';\n}\n$('shore').innerHTML='\u003cg fill=\"#9bf0d8\" stroke=\"#d2fff1\" stroke-width=\"4\">'+foam+'\u003c/g>'+rocks+'\u003crect x=\"95\" y=\"73\" width=\"710\" height=\"350\" rx=\"105\" fill=\"#ffda8d\" stroke=\"#dd9e63\" stroke-width=\"5\"/>'+[[2,167,-24],[10,339,14],[801,104,18],[808,377,-18],[563,462,0],[310,31,0]].map(([x,y,a],i)=>'\u003cg transform=\"translate('+x+' '+y+') rotate('+a+')\">\u003cuse class=\"wave\" href=\"#breaker\" style=\"animation-delay:-'+i*.74+'s\"/>\u003c/g>').join('');\nfor(let i=0;i\u003c12;i++)boards+='\u003cg transform=\"translate(408 '+(228+i*16)+')\">\u003crect width=\"84\" height=\"15\" rx=\"2\" fill=\"'+['#edaa62','#f9be79','#e9a061'][i%3]+'\" stroke=\"#945336\"/>\u003cpath d=\"M16 6h29m5 4h16\" stroke=\"#b87344\" opacity=\".5\"/>\u003cpath d=\"M7 7h2m66 0h2\" stroke=\"#734830\" stroke-width=\"3\"/>\u003c/g>';\nfor(let x of [411,489])for(let y of [231,321,413])boards+='\u003ccircle cx=\"'+x+'\" cy=\"'+y+'\" r=\"11\" fill=\"#623f34\"/>\u003ccircle cx=\"'+x+'\" cy=\"'+(y-4)+'\" r=\"9\" fill=\"#ffcd88\" stroke=\"#8b533a\" stroke-width=\"2\"/>';\n$('pier').innerHTML=boards;\nlet vertical=false,angle=46,shots=0,state='ready',frame,drag=null;\nconst ball=$('ball'),guide=$('guide'),range=$('range'),go=$('go');\nfunction layout(){\n vertical=$('scene').clientHeight>$('scene').clientWidth*1.12;\n $('scene').setAttribute('viewBox',vertical?'0 0 490 900':'0 0 900 480');\n $('world').setAttribute('transform',vertical?'translate(0 900) rotate(-90)':'translate(0 0)');\n for(let [id,x,y] of [['pin',665,310],['light',vertical?150:139,vertical?94:163],['gulls',vertical?760:765,vertical?409:38]]){\n $(id).setAttribute('transform','translate('+x+' '+y+') rotate('+(vertical?90:0)+')')}\n $('hint').textContent=matchMedia('(pointer:coarse)').matches?'Drag to aim · Bank once past the pier':'Bank once past the pier  ·  Drag or ↑ ↓ ← →  ·  Space to putt';\n go.textContent=state==='won'?'Replay':state==='miss'?'Retry':state==='moving'?'Rolling…':vertical?'Putt ↖':'Putt ↗';\n}\nfunction clamp(n,a,b){return Math.min(b,Math.max(a,n))}\nfunction trace(){\n let x=235,y=310,vx=Math.cos(angle*Math.PI/180),vy=-Math.sin(angle*Math.PI/180),total=+range.value*10,bank=null,path=[[x,y]],reason='Stopped short',won=false;\n for(let i=1;i\u003c=total;i++){\n let nx=x+vx,ny=y+vy;\n let dx=nx-clamp(nx,196,704),dy=ny-clamp(ny,171,319),d=Math.hypot(dx,dy);\n if(d>55){\n if(bank){reason='Second bounce';break}\n bank=[x,y];dx/=d;dy/=d;\n let dot=vx*dx+vy*dy;\n vx-=2*dot*dx;vy-=2*dot*dy;nx=x+vx;ny=y+vy;\n }\n if(nx>=390&&nx\u003c=510&&ny>=211){reason='Hit the pier';break}\n x=nx;y=ny;path.push([x,y]);\n if(Math.hypot(x-665,y-310)\u003c15&&bank){\n if(total-i>220){reason='Too fast';break}\n won=true;path.push([665,310]);break;\n }\n }\n if(!won&&reason==='Stopped short'&&total>590)reason='Off target';\n return {path,bank,won,reason,total}\n}\nfunction place([x,y],scale=1){ball.setAttribute('transform','translate('+x+' '+y+') scale('+scale+')')}\nfunction dot(id,p){$(id).setAttribute('cx',p[0]);$(id).setAttribute('cy',p[1])}\nfunction ready(){\n cancelAnimationFrame(frame);state='ready';$('toast').hidden=true;range.disabled=false;\n guide.style.display='';place([235,310]);layout();\n $('attempt').textContent='Shots · '+shots;\n $('angle').textContent=angle+'°';$('power').textContent=range.value+'%';range.style.setProperty('--p',(range.value-20)*1.25+'%');\n let {path,bank}=trace(),end=path[path.length-1],p='M235 310'+(bank?'L'+bank:'')+'L'+end;\n $('line').setAttribute('d',p);$('under').setAttribute('d',p);\n $('hit').style.display=bank?'':'none';if(bank)dot('hit',bank);\n dot('end',end);\n}\nfunction putt(){\n if(state==='moving')return;\n if(state!=='ready'){if(state==='won'){shots=0;angle=46;range.value=72}ready();return}\n let {path,won,reason,total}=trace(),start=performance.now();\n state='moving';drag=null;shots++;range.disabled=true;guide.style.display='none';layout();$('attempt').textContent='Shots · '+shots;\n function tick(now){\n let t=clamp((now-start)/(Math.sqrt(total)*54),0,1),i=Math.floor(total*t*(2-t));\n place(path[Math.min(path.length-1,i)]);\n if(i\u003cpath.length-1&&t\u003c1){frame=requestAnimationFrame(tick);return}\n state=won?'won':'miss';range.disabled=won;\n if(won)place([665,310],.42);\n $('toast').innerHTML=won?'In the cup!\u003cspan>One bank · '+shots+(shots===1?' shot':' shots')+'\u003c/span>':reason+'\u003cspan>'+(reason==='Too fast'?'Use less power':reason==='Stopped short'?'Add a little power':angle>43?'Try a smaller angle':'Try a larger angle')+'\u003c/span>';\n $('toast').hidden=false;layout();\n }\n frame=requestAnimationFrame(tick);\n}\nfunction adjust(a,p=0){\n if(state==='moving'||state==='won')return;\n angle=clamp(Math.round(a),-12,90);range.value=+range.value+p;ready()\n}\n$('water').onpointerdown=e=>{\n if(state==='moving'||state==='won'||!e.isPrimary)return;\n drag=e.pointerId;$('water').setPointerCapture(drag);aim(e)\n};\nfunction aim(e){\n if(e.pointerId!==drag)return;\n let pt=new DOMPoint(e.clientX,e.clientY).matrixTransform($('world').getScreenCTM().inverse());\n if(Math.hypot(pt.x-235,pt.y-310)>18)adjust(Math.atan2(310-pt.y,pt.x-235)*180/Math.PI)\n}\n$('water').onpointermove=aim;\n$('water').onlostpointercapture=()=>drag=null;\n$('left').onclick=()=>adjust(angle+1);\n$('right').onclick=()=>adjust(angle-1);\nrange.oninput=()=>adjust(angle);\ngo.onclick=putt;\n$('reset').onclick=()=>{drag=null;shots=0;angle=46;range.value=72;ready()};\nwindow.addEventListener('keydown',e=>{\n if(e.altKey||e.metaKey||e.ctrlKey)return;\n if(e.code==='Space'){e.preventDefault();if(!e.repeat)putt();return}\n let v={ArrowLeft:[1,0],ArrowRight:[-1,0],ArrowUp:[0,2],ArrowDown:[0,-2]}[e.key];\n if(v){e.preventDefault();adjust(angle+v[0],v[1])}\n});\nwindow.addEventListener('resize',layout);\nready();\n\u003c/script>\n\u003c/body>\n\u003c/html>","total":98155}]}</script>
+  <script type="module">// This module is also inlined in the offline builder. Never attach a selected
+// document to the DOM. Only the recipient's viewer may run trusted HTML.
+const pairHtmlLimit = 512 * 1024
+const pairPngPrefix = 'data:image/png;base64,'
+class PairFileError extends Error {}
+function pairCheck(ok, message = 'Use a readable PNG, JPEG or WebP screenshot.') {
+  if (!ok) throw new PairFileError(message)
+}
+
+function pairDocument(html) {
+  pairCheck(
+    typeof html === 'string' &&
+      html.length <= pairHtmlLimit &&
+      new TextEncoder().encode(html).length <= pairHtmlLimit,
+    'Use an HTML file up to 512 KiB.',
+  )
+  pairCheck(
+    /^\s*<!doctype html\s*>/i.test(html) && /<\/html\s*>\s*$/i.test(html) && !html.includes('\0'),
+    'Use a complete document from <!doctype html> through </html>.',
+  )
+  return html
+}
+
+function pairSize(w, h) {
+  pairCheck(
+    w > 0 && h > 0 && w <= 8192 && h <= 8192 && w * h <= 9000000,
+    'Use a screenshot up to 9 megapixels and 8,192 pixels per side.',
+  )
+  return [w, h]
+}
+
+// Check the actual encoded dimensions before asking the browser to allocate
+// decoded pixels. File names and the type reported by the OS are insufficient.
+function pairShape(view, format) {
+  const end = view.byteLength
+  const byte = (p) => view.getUint8(p)
+  const tag = (p) => String.fromCharCode(byte(p), byte(p + 1), byte(p + 2), byte(p + 3))
+  const still = 'Use a still screenshot without animation.'
+  if (format === 'png') {
+    pairCheck(view.getUint32(0) === 0x89504e47 && view.getUint32(4) === 0x0d0a1a0a)
+    pairCheck(view.getUint32(8) === 13 && tag(12) === 'IHDR')
+    const size = pairSize(view.getUint32(16), view.getUint32(20))
+    let pixels = false
+    for (let p = 33; p + 12 <= end;) {
+      const n = view.getUint32(p)
+      const kind = tag(p + 4)
+      pairCheck(!['acTL', 'fcTL', 'fdAT'].includes(kind), still)
+      pairCheck(kind !== 'IHDR')
+      p += 12 + n
+      if (kind === 'IDAT' && n) pixels = true
+      if (kind === 'IEND' && !n && p === end && pixels) return size
+    }
+  } else if (format === 'jpeg') {
+    pairCheck(view.getUint16(0) === 0xffd8 && view.getUint16(end - 2) === 0xffd9)
+    let size
+    // Baseline, extended sequential and progressive JPEG frame headers.
+    for (let p = 2; p + 4 < end;) {
+      pairCheck(byte(p) === 0xff)
+      while (byte(p) === 0xff) p++
+      const marker = byte(p++)
+      const n = view.getUint16(p)
+      pairCheck(n >= 2 && p + n <= end - 2)
+      if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) {
+        pairCheck(!size && marker <= 0xc2 && n >= 8)
+        size = pairSize(view.getUint16(p + 5), view.getUint16(p + 3))
+      }
+      if (marker === 0xda && size) return size
+      p += n
+    }
+  } else if (format === 'webp') {
+    pairCheck(tag(0) === 'RIFF' && tag(8) === 'WEBP' && view.getUint32(4, true) + 8 === end)
+    const u24 = (p) => view.getUint16(p, true) + 65536 * byte(p + 2)
+    let canvas, pixels
+    for (let p = 12; p < end;) {
+      const kind = tag(p),
+        n = view.getUint32(p + 4, true)
+      p += 8
+      pairCheck(p + n + (n % 2) <= end)
+      pairCheck(kind !== 'ANIM' && kind !== 'ANMF', still)
+      if (kind === 'VP8X') {
+        pairCheck(p === 20 && n === 10)
+        pairCheck(!(byte(p) & 2), still)
+        canvas = pairSize(u24(p + 4) + 1, u24(p + 7) + 1)
+      } else if (kind === 'VP8L') {
+        pairCheck(!pixels && n >= 5 && byte(p) === 0x2f)
+        const bits = view.getUint32(p + 1, true)
+        pixels = pairSize((bits & 16383) + 1, ((bits >>> 14) & 16383) + 1)
+      } else if (kind === 'VP8 ') {
+        pairCheck(!pixels && n >= 10 && !(byte(p) & 1) && u24(p + 3) === 0x2a019d)
+        pixels = pairSize(view.getUint16(p + 6, true) & 16383, view.getUint16(p + 8, true) & 16383)
+      }
+      p += n + (n % 2)
+    }
+    // Never accept a small advertised canvas with a larger inner frame.
+    if (pixels && (!canvas || (pixels[0] === canvas[0] && pixels[1] === canvas[1]))) return pixels
+  }
+  pairCheck(false)
+}
+
+async function pairScreenshot(buffer, format) {
+  const [w, h] = pairShape(new DataView(buffer), format)
+  const bitmap = await createImageBitmap(new Blob([buffer], { type: 'image/' + format }))
+  const canvas = document.createElement('canvas')
+  try {
+    const [width, height] = pairSize(bitmap.width, bitmap.height)
+    // EXIF orientation can turn a portrait image on its side.
+    pairCheck((width === w && height === h) || (width === h && height === w))
+    canvas.width = width
+    canvas.height = height
+    canvas.getContext('2d').drawImage(bitmap, 0, 0)
+    const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'))
+    pairCheck(blob?.type === 'image/png')
+    const image = await new Promise((resolve, reject) => {
+      const reader = new FileReader()
+      reader.onload = () => resolve(reader.result)
+      reader.onerror = reader.onabort = () => reject()
+      reader.readAsDataURL(blob)
+    })
+    return { image, width, height }
+  } finally {
+    bitmap.close()
+    canvas.width = canvas.height = 0
+  }
+}
+
+export async function readPairFile(file) {
+  const ext = /\.(html?|png|jpe?g|webp)$/i.exec(file?.name)?.[1].toLowerCase()
+  pairCheck(ext, 'Choose HTML, PNG, JPEG or WebP.')
+  const html = ext.startsWith('htm')
+  pairCheck(file.size > 0, 'That file is empty.')
+  pairCheck(
+    file.size <= (html ? pairHtmlLimit : 6 * 1024 * 1024),
+    html ? 'Use an HTML file up to 512 KiB.' : 'Use a screenshot up to 6 MiB.',
+  )
+  let buffer
+  try {
+    buffer = await file.arrayBuffer()
+    pairCheck(buffer.byteLength === file.size)
+  } catch {
+    throw new PairFileError('Could not read that file. Choose it again.')
+  }
+  try {
+    if (html) return { html: pairDocument(new TextDecoder('utf-8', { fatal: true }).decode(buffer)) }
+    return await pairScreenshot(buffer, ext === 'jpg' ? 'jpeg' : ext)
+  } catch (e) {
+    if (e instanceof PairFileError) throw e
+    throw new PairFileError(html ? 'Use a UTF-8 HTML file.' : 'Could not read that screenshot.')
+  }
+}
+
+function pairImage(file) {
+  const image = file.image
+  // Re-encoded PNGs can exceed the compressed input limit. Bound this path
+  // too for callers constructing their own records instead of using the picker.
+  pairCheck(
+    typeof image === 'string' && image.startsWith(pairPngPrefix) && image.length <= 50 * 1024 * 1024,
+  )
+  try {
+    const binary = atob(image.slice(pairPngPrefix.length))
+    const bytes = new Uint8Array(binary.length)
+    for (let i = 0; i < bytes.length; i++) bytes[i] = binary.charCodeAt(i)
+    const [w, h] = pairShape(new DataView(bytes.buffer), 'png')
+    pairCheck(file.width === w && file.height === h)
+  } catch {
+    throw new PairFileError('Choose the screenshot again.')
+  }
+  return image
+}
+
+export function packPair(template, options) {
+  const { shell, script, style } = template || {}
+  pairCheck(
+    [shell, script, style].every((x) => typeof x === 'string') &&
+      ['STYLE', 'SCRIPT', 'DATA'].every((k) => shell.includes('@@' + k + '@@')),
+    'The comparison template is incomplete.',
+  )
+  const { task, labels, totals, files } = options || {}
+  pairCheck(
+    typeof task === 'string' && task.trim() && task.length <= 140,
+    'Enter a task up to 140 characters.',
+  )
+  const pair = (a) => Array.isArray(a) && a.length === 2
+  const both = (a, test) => pair(a) && test(a[0]) && test(a[1])
+  pairCheck(
+    both(labels, (x) => typeof x === 'string' && x.trim() && x.length <= 40),
+    'Enter two labels up to 40 characters each.',
+  )
+  const key = (x) => x.trim().normalize().replace(/\s+/g, ' ').toLowerCase()
+  pairCheck(key(labels[0]) !== key(labels[1]), 'Give each version a different label.')
+  pairCheck(
+    both(totals, (x) => x === null) ||
+      both(totals, (x) => Number.isInteger(x) && x >= 1 && x <= 1_000_000_000),
+    'Enter two whole token counts from 1 to 1,000,000,000 or leave both blank.',
+  )
+  pairCheck(
+    both(files, (f) => f && typeof f === 'object' && 'html' in f !== 'image' in f),
+    'Choose two files.',
+  )
+  const type = 'html' in files[0] ? 'html' : 'image'
+  pairCheck(type in files[1], 'Choose two HTML files or two screenshots.')
+  pairCheck(files[0][type] !== files[1][type], 'Choose two different files.')
+  const versions = files.map((f, i) => ({
+    label: labels[i].trim(),
+    total: totals[i],
+    [type]: type === 'html' ? pairDocument(f.html) : pairImage(f),
+  }))
+  // One substitution pass. Template markers, replacement patterns and closing
+  // tags inside a document or label must stay inert in the JSON payload.
+  const data = [{ name: 'Your comparison', task: task.trim(), versions }]
+  const parts = { STYLE: style, SCRIPT: script, DATA: JSON.stringify(data).replaceAll('<', '\\u003c') }
+  return shell.replace(/@@(STYLE|SCRIPT|DATA)@@/g, (_, k) => parts[k])
+}
+
+// The template and the two original examples are part of this file.
+// Neither the maker nor the exported test needs a server to run.
+const pairResources = JSON.parse(document.getElementById('resources').textContent)
+const byId = (id) => document.getElementById(id)
+const slots = [null, null]
+const reading = [false, false]
+const versions = [0, 0]
+const fileErrors = ['', '']
+const picker = byId('picker')
+const inputFor = (index) => byId('file' + index)
+const taskInput = byId('task')
+const previewer = byId('previewer')
+const issue = (value = '') => {
+  byId('problem').textContent = value
+}
+const message = (value = '') => {
+  byId('message').textContent = value
+}
+const names = ['Original', 'Update']
+const labels = ['First version', 'Second version']
+const urlForPair = 'OpenToken comparison.html'
+const pairType = 'text/html;charset=utf-8'
+let usingDemo = false
+
+function syncMaker() {
+  message()
+  const started = reading.some(Boolean) || slots.some(Boolean) || fileErrors.some(Boolean)
+  byId('demo').hidden = started
+  byId('clear').hidden = !started
+  const ready = slots.every(Boolean) && !reading.some(Boolean)
+  const mixed = ready && Boolean(slots[0].image) !== Boolean(slots[1].image)
+  const html = slots.some((s) => s?.html)
+  byId('safety').hidden = !slots.some(Boolean)
+  byId('safety').className = html ? '' : 'image'
+  byId('safety').textContent = html
+    ? 'Only use prototypes you trust. The test includes both files’ complete source. Check for secrets and personal data before sharing.'
+    : 'Both images go into the test. We remove file metadata. Check for private details visible in the screenshots.'
+  issue(fileErrors.find(Boolean) || (mixed ? 'Choose two HTML files or two screenshots.' : ''))
+  for (const id of ['download', 'preview', 'share']) byId(id).disabled = !ready || mixed
+  if (reading.some(Boolean)) message('Reading on this device…')
+}
+function putFile(index, item = null, filename = '', size = 0) {
+  slots[index] = item
+  const region = inputFor(index).closest('.item')
+  const visual = region.querySelector('.visual')
+  region.querySelector('.empty').hidden = !!item
+  region.querySelector('.loaded').hidden = !item
+  visual.replaceChildren()
+  region.querySelector('.filename').textContent = filename
+  region.querySelector('.size').textContent = ''
+  if (!item) return
+  if (item.image) {
+    const img = new Image()
+    img.alt = ''
+    img.src = item.image
+    visual.append(img)
+    region.querySelector('.size').textContent = item.width + ' × ' + item.height
+  } else {
+    visual.textContent = '</>'
+    region.querySelector('.size').textContent = 'HTML · ' + Math.ceil(size / 1024) + ' KiB'
+  }
+}
+function resetMaker() {
+  usingDemo = false
+  for (const i of [0, 1]) {
+    ++versions[i]
+    reading[i] = false
+    fileErrors[i] = ''
+    byId('label' + i).value = names[i]
+    byId('tokens' + i).value = ''
+    inputFor(i).value = ''
+    putFile(i)
+  }
+  taskInput.value = taskInput.defaultValue
+  byId('usage').open = false
+  syncMaker()
+}
+function demoPair() {
+  resetMaker()
+  usingDemo = true
+  taskInput.value = 'Bounce off one wall to sink a putt.'
+  for (const i of [0, 1]) {
+    const { html, total } = pairResources.versions[i]
+    putFile(i, { html }, i ? 'bay.html' : 'gull.html', new Blob([html]).size)
+    byId('label' + i).value = i ? 'With edits' : 'One answer'
+    byId('tokens' + i).value = String(total)
+  }
+  byId('usage').open = true
+  syncMaker()
+  message('Two real Tiny Golf builds loaded. Preview the test or download it.')
+}
+async function loadOne(index, file) {
+  const version = ++versions[index]
+  reading[index] = true
+  fileErrors[index] = ''
+  putFile(index)
+  syncMaker()
+  try {
+    const data = await readPairFile(file)
+    if (versions[index] === version) putFile(index, data, file.name, file.size)
+  } catch (e) {
+    if (versions[index] === version)
+      fileErrors[index] =
+        labels[index] + ' — ' + (e instanceof PairFileError ? e.message : 'Couldn’t open that file.')
+  } finally {
+    if (versions[index] === version) {
+      reading[index] = false
+      syncMaker()
+    }
+  }
+}
+function acceptFiles(index, files) {
+  if (!files.length) return
+  if (files.length > 2) {
+    issue('Drop one or two files.')
+    return
+  }
+  // Replacing one demo lets you test an edit against its original.
+  if (usingDemo) {
+    usingDemo = false
+    taskInput.value = taskInput.defaultValue
+    byId('tokens0').value = byId('tokens1').value = ''
+    for (const i of [0, 1]) if (i === index || files.length === 2) byId('label' + i).value = names[i]
+  }
+  if (files.length === 2) {
+    byId('tokens0').value = ''
+    byId('tokens1').value = ''
+    for (const i of [0, 1]) loadOne(i, files[i])
+  } else {
+    if (slots[index]) byId('tokens' + index).value = ''
+    loadOne(index, files[0])
+  }
+}
+function createTest() {
+  issue()
+  message()
+  try {
+    const totals = [0, 1].map((i) => {
+      const n = byId('tokens' + i).value.trim()
+      if (!n) return null
+      return /^[1-9][0-9]{0,9}$/.test(n) ? Number(n) : NaN
+    })
+    return packPair(pairResources.template, {
+      task: taskInput.value,
+      files: slots,
+      labels: [0, 1].map((i) => byId('label' + i).value),
+      totals,
+    })
+  } catch (e) {
+    issue(e instanceof PairFileError ? e.message : 'Couldn’t make this file. Check both versions.')
+    return null
+  }
+}
+function closeView() {
+  byId('viewer').removeAttribute('srcdoc')
+}
+function previewPair() {
+  const html = createTest()
+  if (!html) return
+  byId('viewer').srcdoc = html
+  previewer.showModal()
+}
+function savePair() {
+  const html = createTest()
+  if (!html) return
+  const a = document.createElement('a')
+  const address = URL.createObjectURL(new Blob([html], { type: pairType }))
+  a.href = address
+  a.download = urlForPair
+  document.body.append(a)
+  try {
+    a.click()
+    message('Download started. Open the file in a browser to review it before sending.')
+  } finally {
+    a.remove()
+    setTimeout(() => URL.revokeObjectURL(address), 60000)
+  }
+}
+async function sharePair() {
+  const html = createTest()
+  if (!html) return
+  const data = { files: [new File([html], urlForPair, { type: 'text/html' })] }
+  try {
+    if (!navigator.canShare(data)) throw Error()
+    await navigator.share(data)
+  } catch (e) {
+    if (e.name !== 'AbortError') issue('This device can’t share an HTML file directly. Download it first.')
+  }
+}
+for (const i of [0, 1]) {
+  const item = picker.content.firstElementChild.cloneNode(true)
+  const f = item.querySelector('input[type=file]')
+  const label = item.querySelector('input[type=text]')
+  f.id = 'file' + i
+  f.setAttribute('aria-label', labels[i] + ' file')
+  label.id = 'label' + i
+  label.setAttribute('aria-label', labels[i] + ' label after reveal')
+  label.value = names[i]
+  item.querySelector('.empty b').textContent = labels[i]
+  f.addEventListener('change', () => {
+    const files = Array.from(f.files)
+    f.value = ''
+    acceptFiles(i, files)
+  })
+  const drop = item.querySelector('.drop')
+  drop.addEventListener('dragover', (e) => {
+    e.preventDefault()
+    drop.classList.add('over')
+  })
+  drop.addEventListener('dragleave', () => drop.classList.remove('over'))
+  drop.addEventListener('drop', (e) => {
+    e.preventDefault()
+    drop.classList.remove('over')
+    acceptFiles(i, Array.from(e.dataTransfer?.files || []))
+  })
+  byId('files').appendChild(item)
+}
+picker.remove()
+document.addEventListener('dragover', (e) => e.preventDefault())
+document.addEventListener('drop', (e) => e.preventDefault())
+byId('demo').addEventListener('click', demoPair)
+byId('preview').addEventListener('click', previewPair)
+byId('close').addEventListener('click', () => previewer.close())
+previewer.addEventListener('close', closeView)
+byId('download').addEventListener('click', savePair)
+byId('clear').addEventListener('click', resetMaker)
+byId('share').addEventListener('click', sharePair)
+try {
+  const file = new File(['<!doctype html>'], urlForPair, { type: 'text/html' })
+  if (navigator.canShare?.({ files: [file] }) && navigator.share) byId('share').hidden = false
+} catch {}
+if (location.protocol === 'file:') byId('offline').hidden = true
+resetMaker()
+</script>
+</body>
+</html>
