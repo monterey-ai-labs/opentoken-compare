@@ -1,0 +1,15 @@
+# Save as .github/workflows/code.yml in a public repository.
+# Put two GitHub permalinks pinned to full commits in the PR body.
+# The voting link appears in the job summary.
+# Try a review at https://opentoken2.vercel.app/code#sort
+name: Compare code
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+permissions: {}
+jobs:
+  review:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    steps:
+      - uses: monterey-ai-labs/opentoken-compare/action/code@c6ac84bbecd712a3b41079142385e8009c9542a0
