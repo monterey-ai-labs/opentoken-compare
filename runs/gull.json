@@ -1,0 +1,23 @@
+{
+  "once": true,
+  "idea": "tiny-golf",
+  "kind": "build",
+  "budget": 20000,
+  "model": "gpt-6.3-astra",
+  "provider": "Codex",
+  "brief": "Make a one-hole bank-shot trainer. A golf ball must bounce off one cushion to get around a pier to the flag. Show the first bounce while aiming. Drag on a phone or use arrows and Space. Give it a beautiful little seaside course on a rocky island with a red lighthouse, a few breaking waves and a gull. Start playable at 320px wide. Include reset and unlimited retries. Silent, no external assets.",
+  "input": {
+    "idea": "Tiny Golf",
+    "description": "One playable practice hole for a browser mini golf game.",
+    "direction": "Make a one-hole bank-shot trainer. A golf ball must bounce off one cushion to get around a pier to the flag. Show the first bounce while aiming. Drag on a phone or use arrows and Space. Give it a beautiful little seaside course on a rocky island with a red lighthouse, a few breaking waves and a gull. Start playable at 320px wide. Include reset and unlimited retries. Silent, no external assets."
+  },
+  "receipt": {
+    "input": 2737,
+    "read": 6784,
+    "output": 12129,
+    "write": 0,
+    "total": 21650,
+    "final": true
+  },
+  "duration": 246517
+}

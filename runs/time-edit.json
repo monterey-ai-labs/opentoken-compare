@@ -1,0 +1,23 @@
+{
+  "once": false,
+  "idea": "time",
+  "kind": "build",
+  "budget": 20000,
+  "model": "gpt-6.3-astra",
+  "provider": "Codex",
+  "brief": "Make a beautiful, compact meeting planner for San Francisco, London and Tokyo. Pick a UTC date and slide through the hours. Show each local day and 24-hour time, with a day or night picture. Respect daylight saving via Intl. Start at 12:00 UTC on 2026-12-28. Make 17:00 UTC easy to test. Include reset. Fit a 320px phone and desktop. Offline, no external assets or text sharing.",
+  "input": {
+    "idea": "One World Clock",
+    "description": "A tiny offline meeting planner for a remote team.",
+    "direction": "Make a beautiful, compact meeting planner for San Francisco, London and Tokyo. Pick a UTC date and slide through the hours. Show each local day and 24-hour time, with a day or night picture. Respect daylight saving via Intl. Start at 12:00 UTC on 2026-12-28. Make 17:00 UTC easy to test. Include reset. Fit a 320px phone and desktop. Offline, no external assets or text sharing."
+  },
+  "receipt": {
+    "input": 9335,
+    "read": 90663,
+    "output": 5745,
+    "write": 0,
+    "total": 105743,
+    "final": true
+  },
+  "duration": 153286
+}

@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sorting Race</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#211f29;--paper:#fffef9;--sun:#ffda47}
+body{margin:0;color:var(--ink);background-color:#f7f5ed;background-image:radial-gradient(#dcd9cf .85px,transparent 1px);background-size:16px 16px;font:16px Arial,Helvetica,sans-serif;min-height:100svh;display:grid;align-items:center}
+main{width:min(1100px,94%);margin:auto;padding:26px 0}
+header,.pair,.head,.controls,.actions,.setup,.title,.state,.note,button{display:flex;align-items:center}
+header,.head,.controls{justify-content:space-between}
+header{margin-bottom:26px;gap:14px}
+.title{gap:14px}
+.flag{width:67px;transform:rotate(-9deg)}
+h1,h2,p{margin:0}
+h1{font-size:clamp(36px,4.6vw,60px);letter-spacing:-.065em;line-height:1;font-weight:1000}
+p{margin-top:7px;font-size:15px;font-weight:500;color:#55515a}
+button{font:inherit;font-weight:750;color:inherit;background:var(--paper);border:2px solid;border-radius:12px;box-shadow:0 3px 0 var(--ink);height:44px;padding:0 17px;gap:9px;cursor:pointer;justify-content:center;transition:transform .12s,box-shadow .12s;touch-action:manipulation}
+button svg{width:20px;height:20px;flex:none}
+button:focus-visible{outline:3px solid #5044f4;outline-offset:5px}
+@media(hover:hover){button:hover{transform:translateY(-2px);box-shadow:0 5px var(--ink)}}
+button:active{transform:translateY(3px);box-shadow:none}
+.setup,.actions{gap:12px}
+.setup button{font-size:14px}
+.setup [aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.pair{gap:22px;align-items:stretch}
+article,.controls{background:var(--paper);border:2.5px solid;border-radius:22px;box-shadow:4px 5px 0 var(--ink)}
+article{flex:1;min-width:0;overflow:hidden;--lane:#baa3ff;--wash:#f1ebff}
+article+article{--lane:#55dbb1;--wash:#e0faf0}
+.head{padding:15px 5%;gap:10px}
+.mascot{width:18%;max-width:86px;flex:none;overflow:visible}
+h2{font-size:clamp(19px,2.45vw,30px);letter-spacing:-.05em;line-height:1.05;font-weight:900}
+.score{margin-left:auto;text-align:center;font-size:10px;text-transform:uppercase;letter-spacing:.075em;font-weight:bold}
+.score b{font-size:36px;letter-spacing:-.06em;display:block;line-height:1;margin-bottom:4px;font-variant-numeric:tabular-nums}
+.track{position:relative;margin:0 5%;height:clamp(165px,34vh,320px);border-bottom:2px solid;background:repeating-linear-gradient(to top,transparent 0 calc(25% - 1px),#e5e3db calc(25% - 1px) 25%)}
+.bar{position:absolute;bottom:-2px;left:0;width:11%;border:2px solid var(--ink);border-radius:9px 9px 0 0;background:var(--lane);box-shadow:inset 0 4px #ffffff63;display:flex;justify-content:center;align-items:flex-end;padding-bottom:5px;font-size:18px;font-weight:900;transition:transform var(--move,145ms) cubic-bezier(.33,.03,.29,1),background .08s}
+.bar.active{background:var(--sun);z-index:2}
+.bar.fixed:before{content:"";position:absolute;top:6px;width:8px;height:4px;border:solid;border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.note{margin-top:20px;background:var(--wash);padding:0 5%;height:54px;border-top:2px solid;gap:10px;font-size:14px;font-weight:600}
+.note:before,.state:before{content:"";width:10px;height:10px;border:2px solid;border-radius:50%;background:var(--lane);flex:none}
+article.busy .note:before{background:var(--sun)}
+.controls{margin-top:24px;padding:16px 24px;border-radius:18px;display:grid;grid-template-columns:1fr auto 1fr}
+.controls button{height:48px}
+#run{background:var(--sun);min-width:130px;font-size:18px}
+.state{gap:9px;font-weight:bold;--lane:#c3c0ca;font-size:15px}
+.running{--lane:#58dfac}
+.finished{--lane:var(--sun)}
+#speed{justify-self:end;height:38px;padding:0 12px;font-size:14px;border-radius:10px;min-width:80px}
+#finish{display:none}
+.done #finish{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:22px;font-size:18px;font-weight:800;text-align:center}
+#finish svg{width:34px;flex:none}
+.done .note{background:var(--lane)}
+@media(max-height:640px) and (min-width:761px){
+main{padding:15px 0}header{margin-bottom:18px}.head{padding-block:10px}.mascot{max-width:72px}.track{height:30vh}.note{height:44px;margin-top:14px}.controls{padding:12px 20px;margin-top:18px}.done #finish{margin-top:14px;font-size:16px}}
+@media(max-width:850px){.head{gap:6px}.score{font-size:8px}.score b{font-size:29px}.note{font-size:12px}.controls{padding:12px}.actions{gap:9px}.controls button{padding:0 12px}}
+@media(max-width:760px){
+main{width:min(94%,530px);padding:14px 0 20px}
+header{flex-direction:column;margin-bottom:14px;gap:12px}.flag{width:48px}.title{gap:9px}h1{font-size:36px}p{font-size:12px;margin-top:4px}
+.setup{width:100%;gap:8px}.setup button{flex:1;height:37px;padding:0 6px;font-size:13px}
+.pair{flex-direction:column;gap:13px}
+article,.controls{border-radius:15px;border-width:2px;box-shadow:3px 3px var(--ink)}
+.head{padding:5px 4%;gap:8px}.mascot{width:52px}h2{font-size:20px}.score b{font-size:24px;margin-bottom:2px}.score{font-size:8px;letter-spacing:.03em}
+.track{height:clamp(96px,17svh,180px);margin:0 4%}
+.bar{font-size:14px;padding-bottom:1px;border-radius:6px 6px 0 0;box-shadow:inset 0 2px #ffffff63}
+.bar.fixed:before{top:3px;width:6px;height:3px}
+.note{height:32px;margin-top:9px;font-size:12px;padding:0 4%;gap:6px}
+.controls{margin-top:14px;grid-template-columns:1fr auto;gap:10px;padding:9px 10px 12px}
+.actions{grid-column:1/-1;grid-row:2;gap:7px}.actions button,#run{height:41px;font-size:14px;flex:1;min-width:0;padding:0 3px;gap:4px}.actions svg{width:16px}
+.state{font-size:13px}#speed{height:30px;min-width:68px;font-size:13px;box-shadow:0 2px}
+.done #finish{font-size:14px;margin-top:14px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="title">
+<svg class="flag" viewBox="0 0 72 72" aria-hidden="true">
+<defs><pattern id="checks" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="white"/><path d="M0 0h11v11H0zM11 11h11v11H11z" fill="#211f29"/></pattern></defs>
+<g stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"><path d="M10 8v57h5V8" fill="#ffda47"/><path d="M15 11C35 -2 45 24 67 10L62 46C41 58 32 33 15 46Z" fill="url(#checks)"/><circle cx="12.5" cy="7" r="4.5" fill="#ffda47"/></g></svg>
+<div><h1>Sorting Race</h1><p>Same eight bars. Fewest comparisons wins.</p></div></div>
+<div class="setup">
+<button id="reverse" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M3 5h11M3 12h7M3 19h3M18 5v14m-4-4 4 4 4-4"/></svg>Reverse order</button>
+<button id="shuffle" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h3c6 0 8 12 14 12h3m-3-3 3 3-3 3M2 18h3q2 0 4-3m6-7q2-2 4-2h3m-3-3 3 3-3 3"/></svg>Shuffle</button>
+</div>
+</header>
+<div class="pair"><article aria-label="Insertion sort"></article><article aria-label="Selection sort"></article></div>
+<div class="controls">
+<div class="state">Paused</div>
+<div class="actions">
+<button id="run"></button>
+<button id="step" title="One comparison per unfinished sort"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 4v16l12-8zM17 4h3v16h-3z"/></svg>Step</button>
+<button id="reset" title="Restore the starting order"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg>Reset</button>
+</div>
+<button id="speed" title="Change race speed" aria-label="Change race speed"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"><path d="M4 19a10 10 0 1 1 16 0H4zM12 14l5-6"/><circle cx="12" cy="14" r="1"/></svg><span>1×</span></button>
+</div>
+<div id="finish" role="status"></div>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const reverseOrder=[8,7,6,5,4,3,2,1];
+function trace(start,selection){
+ const a=start.slice(), frames=[];
+ function record(x,y,action,fixed=0){
+   frames.push({order:a.slice(),pair:[x,y],action,fixed});
+ }
+ if(selection){
+   for(let i=0;i<7;i++){
+     let min=i;
+     for(let j=i+1;j<8;j++){
+       const x=a[j],y=a[min];
+       if(x<y)min=j;
+       let action='Smallest so far is '+a[min];
+       if(j===7){
+         action=min===i?a[i]+' stays in place':'Swap '+a[min]+' and '+a[i];
+         [a[i],a[min]]=[a[min],a[i]];
+       }
+       record(x,y,action,j===7?i+1:i);
+     }
+   }
+ }else{
+   for(let i=1;i<8;i++){
+     for(let j=i;j>0;j--){
+       const x=a[j],y=a[j-1];
+       if(x<y)[a[j-1],a[j]]=[x,y];
+       record(x,y,x<y?'Move '+x+' left':x+' stays here');
+       if(x>y)break;
+     }
+   }
+ }
+ return frames;
+}
+const lanes=[...document.querySelectorAll('article')].map((el,i)=>{
+ el.innerHTML=`<div class="head">
+ <svg class="mascot" viewBox="0 0 100 72" aria-hidden="true">
+ <g stroke="#211f29" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M4 26h10M1 36h8M6 46h8M61 15l-4-9m20 8 5-10" fill="none"/>
+ <circle cx="57" cy="6" r="3"/><circle cx="83" cy="5" r="3"/>
+ <path d="M12 58Q50 59 55 34C58 10 94 12 95 35Q96 50 80 51L76 58Q90 60 87 65H19Q8 65 12 58Z" fill="#ffda47"/>
+ <path d="M55 35C52 5 92 4 95 28L99 32Z" fill="var(--lane)"/>
+ <path d="M66 30q0-11 10-16l8 3q-10 4-10 14" fill="white" stroke-width="2"/>
+ <path d="M88 38v2m-12 0q2 5 6 3" fill="none"/>
+ <path d="M25 57C6 47 16 14 40 15C64 15 71 45 54 57Z" fill="var(--lane)"/>
+ <path d="M49 55C28 62 19 39 31 30C46 18 60 39 46 45C40 48 34 41 40 37" fill="none"/>
+ </g></svg>
+ <h2>${i?'Selection':'Insertion'} sort</h2><div class="score"><b>0</b>Comparisons</div></div>
+ <div class="track" role="img"></div><div class="note"></div>`;
+ const track=el.querySelector('.track');
+ const bars=reverseOrder.map(value=>{
+   const bar=document.createElement('div');
+   bar.className='bar';bar.textContent=value;
+   bar.style.height='calc(20px + (100% - 20px) * '+value/8+')';
+   track.append(bar);return bar;
+ });
+ return {el,track,bars,score:el.querySelector('b'),note:el.querySelector('.note'),i};
+});
+let start=reverseOrder, tick=0, running=false, timer, speed=1, preview=false;
+const finished=()=>lanes.every(l=>tick>=l.frames.length);
+function render(){
+ for(const l of lanes){
+   const count=Math.min(tick,l.frames.length),done=count===l.frames.length;
+   const frame=l.frames[count-1],next=l.frames[count];
+   const order=frame?.order||start;
+   const focus=done?null:preview?next:frame;
+   l.score.textContent=count;
+   l.track.setAttribute('aria-label','Bar order '+order.join(', '));
+   l.el.classList.toggle('busy',!!focus);
+   order.forEach((value,index)=>{
+     const bar=l.bars[8-value];
+     bar.style.transform='translateX('+((.75+index*12.5)/11*100)+'%)';
+     bar.className='bar'+(focus?.pair.includes(value)?' active':'')+(done||index<(frame?.fixed||0)?' fixed':'');
+   });
+   if(done){
+     const [x,y]=frame.pair;
+     l.note.textContent=x+(x<y?' < ':' > ')+y+'  ·  '+frame.action+'  ·  Sorted!';
+   }
+   else if(!focus)l.note.textContent=l.i?'Find the smallest remaining bar.':'Slide each bar left until it fits.';
+   else{
+     const [x,y]=focus.pair;
+     l.note.textContent=preview?'Compare '+x+' and '+y:x+(x<y?' < ':' > ')+y+'  ·  '+focus.action;
+   }
+ }
+}
+function controls(){
+ const done=finished();
+ $('main').classList.toggle('done',done);
+ $('.state').className='state'+(running?' running':done?' finished':'');
+ $('.state').textContent=running?'Running':done?(lanes[0].frames.length===28?'Tie · 28 each':'Insertion wins!'):'Paused';
+ $('#run').innerHTML='<svg viewBox="0 0 24 24" fill="currentColor"><path d="'+(running?'M5 4h5v16H5zM14 4h5v16h-5z':'M5 3v18l16-9z')+'"/></svg>'+(running?'Pause':done?'Replay':'Run');
+ $('#step').disabled=done;
+ $('#step').style.opacity=done ? 0.45 : 1;
+ const diff=lanes[1].frames.length-lanes[0].frames.length;
+ $('#finish').textContent=!done?'':diff?'Insertion wins by '+diff+' comparison'+(diff===1?'!':'s!'):'Tie! Both used 28 comparisons. Shuffle to race again.';
+}
+function stop(){
+ clearTimeout(timer);running=false;
+}
+function reset(){
+ stop();tick=0;preview=false;
+ for(const l of lanes)l.frames=trace(start,l.i);
+ $('#reverse').setAttribute('aria-pressed',start===reverseOrder);
+ $('#shuffle').setAttribute('aria-pressed',start!==reverseOrder);
+ render();controls();
+}
+function advance(){
+ preview=false;tick++;render();
+ if(finished()){stop();controls();}
+ else if(running)timer=setTimeout(compare,165/speed);
+}
+function compare(){
+ preview=true;render();timer=setTimeout(advance,115/speed);
+}
+$('#run').onclick=()=>{
+ if(running)stop();
+ else{
+   if(finished())reset();
+   running=true;
+   if(preview)timer=setTimeout(advance,115/speed);
+   else compare();
+ }
+ controls();
+};
+$('#step').onclick=()=>{
+ if(finished())return;
+ stop();advance();controls();
+};
+$('#reset').onclick=reset;
+$('#reverse').onclick=()=>{start=reverseOrder;reset()};
+$('#shuffle').onclick=()=>{
+ let a;
+ do{
+   a=reverseOrder.slice();
+   for(let i=7;i>0;i--){
+     const j=Math.floor(Math.random()*(i+1));
+     [a[i],a[j]]=[a[j],a[i]];
+   }
+ }while(a.join()===start.join()||a.join()===reverseOrder.join());
+ start=a;reset();
+};
+$('#speed').onclick=()=>{
+ speed=speed===1?1.5:speed===1.5?2:1;
+ $('#speed span').textContent=speed+'×';
+ document.documentElement.style.setProperty('--move',145/speed+'ms');
+};
+reset();
+</script>
+</body>
+</html>

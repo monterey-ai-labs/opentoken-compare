@@ -1,0 +1,23 @@
+{
+  "once": false,
+  "idea": "sort",
+  "kind": "build",
+  "budget": 20000,
+  "model": "gpt-6.3-astra",
+  "provider": "Codex",
+  "brief": "Let me race insertion sort and selection sort on the same eight bars. Animate the real operations and count element comparisons. Offer reverse order, shuffle, run, pause, single step and reset. Start in reverse order, paused. Make the finish clear in under 10 seconds. Beautiful and tactile, easy at 320px and on desktop. Silent. No external assets.",
+  "input": {
+    "idea": "Sorting Race",
+    "description": "A tiny offline playground for learning how sorting works.",
+    "direction": "Let me race insertion sort and selection sort on the same eight bars. Animate the real operations and count element comparisons. Offer reverse order, shuffle, run, pause, single step and reset. Start in reverse order, paused. Make the finish clear in under 10 seconds. Beautiful and tactile, easy at 320px and on desktop. Silent. No external assets."
+  },
+  "receipt": {
+    "input": 9039,
+    "read": 94820,
+    "output": 5777,
+    "write": 0,
+    "total": 109636,
+    "final": true
+  },
+  "duration": 141757
+}

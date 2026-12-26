@@ -1,0 +1,4 @@
+*.html -text
+runs/* -text
+demo.html linguist-generated=true
+runs/*.html linguist-generated=true

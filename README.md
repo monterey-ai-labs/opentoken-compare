@@ -1,0 +1,54 @@
+# OpenToken Compare
+
+Put two HTML prototypes in a single file, swap their order at random, and let someone try both before seeing the labels. It works offline. No packages, accounts or model calls.
+
+[Play the public comparisons](https://opentoken2.vercel.app/compare) · [Download the offline demo](https://github.com/monterey-ai-labs/opentoken-compare/archive/refs/heads/main.zip) · [Inspect the six runs](runs)
+
+[![Two playable bank shots in the offline viewer, one on a rocky island and one at a breakwater](golf.png)](https://opentoken2.vercel.app/compare)
+
+## Try a pair
+
+Unzip the download and open **demo.html**. Take a shot, convert 17:00 UTC to Tokyo time, or compare two sorting algorithms. You can reveal the answers without choosing. A reload starts over. The offline viewer keeps choices in the tab. The public version lets you vote and [change a game](https://opentoken2.vercel.app/room/tiny-golf/build/starter-bank-gull?edit=1).
+
+## Make your own
+
+Use Node 20 or later with two trusted, self-contained HTML files, each up to 512 KiB.
+
+```sh
+node compare.mjs before.html after.html --task "Try undo and reset" --names "Original" "Update"
+```
+
+Open **comparison.html** and pass that file to a reviewer. Use `--out another.html` to choose a different destination. Add `--tokens 12000 16000` only if you know the counts for the first and second files. The viewer labels those numbers as supplied by you.
+
+The output includes **all the code in both files**. Check both for personal information before sharing. Use inline styles, scripts and graphics. The viewer runs the pages in separate browser sandboxes, but you should still only open files you trust. A curious reader can inspect the source to see the labels.
+
+## Where did the extra tokens go?
+
+Each task used the same request, Codex model and 20,000-token target twice. One run returned a single answer at low effort. The second could read, check and edit a temporary file. The tool settings and output instructions differed. There is just one run per setup for each task.
+
+| Task | One answer | With edits | Extra tokens | Extra cached input | Share of gap |
+|---|---:|---:|---:|---:|---:|
+| [Tiny Golf](https://opentoken2.vercel.app/compare#golf) | 21,650 | 98,155 | 76,505 | 75,340 | 98.5% |
+| [World clock](https://opentoken2.vercel.app/compare#time) | 18,554 | 105,743 | 87,189 | 83,879 | 96.2% |
+| [Sorting race](https://opentoken2.vercel.app/compare#sort) | 15,212 | 109,636 | 94,424 | 88,036 | 93.2% |
+
+For golf, excluding cached input brings the two totals to **14,866 and 16,031**. The gap in total tokens alone tells you little about price. This small sample also cannot tell you which approach usually wins.
+
+Each [run](runs) has the saved HTML, a JSON record with the workspace-reported usage, and a text file showing the request assembled by the runner. The text is reconstructed from the same input and prompt template. The records contain no provider logs or account credentials.
+
+- `receipt.total` adds new input, cached input (`read`) and output. The table divides the difference in cached input by the difference in total tokens.
+- The runner asks to stop at a usage update. A final count can arrive after the target has been exceeded.
+- The golf runs used an earlier runner. Its `once` field meant a single job in both cases. The `bay` file used edits and `gull` used a single answer. See [both requests](runs).
+- The code below reproduces the table calculations and view from the saved files. It does not spend anyone’s tokens or generate new model outputs.
+
+```sh
+node compare.mjs --stats
+node --test test.mjs
+node compare.mjs --demo --out my-demo.html
+```
+
+## Contribute
+
+Pick a concrete behavior you can check in both versions, like a missed shot that survives a retry or a clock that handles a daylight-saving change. Include the steps and what you saw in a bug report. For viewer fixes, run the tests and try both a narrow and wide screen. Keep the original files in `runs/` unchanged. Regenerate `demo.html` from reviewed source when editing the viewer.
+
+[Use your coding plan to work on a project](https://opentoken2.vercel.app/start) · [MIT license](LICENSE)
