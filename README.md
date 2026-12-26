@@ -43,6 +43,8 @@ Unzip the download and open **demo.html**. Take a shot, convert 17:00 UTC to Tok
 
 ## Compare two code snippets
 
+[Compare all six picks](https://opentoken2.vercel.app/code#picks). Try three apps, then choose between two versions of the code behind each one. Your browser shows how often you picked the same version both ways. Choose **Show public votes** to download weekly vote totals and token counts as a CSV. Each poll can have different voters.
+
 [Try the sorting race](https://opentoken2.vercel.app/compare/sort) and [review the selection sort code](https://opentoken2.vercel.app/code#sort). The pages shuffle the choices independently. If you pick a winner in both, this browser tells you whether your choices match. [Golf](https://opentoken2.vercel.app/code#golf) and [world clock](https://opentoken2.vercel.app/code#time) use the same six public files and receipts as the playable demos. Counts cover each complete run, including cache reads.
 
 [Compare a pull request](https://opentoken2.vercel.app/code#pr) or [try the Tiny Golf change](https://opentoken2.vercel.app/code#pr=monterey-ai-labs/tiny-golf/3). Select **Find changes**, then **Choose a change** to pick a section of code with both additions and removals. **Make voting link** pins the original and proposed versions so later edits won’t change the review. You decide where to share the link. The picker shows up to 30 replacements from the first 30 files, with up to 80 lines per side including context.
