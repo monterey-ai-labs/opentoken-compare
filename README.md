@@ -6,6 +6,10 @@ Put two screenshots or two HTML prototypes in one file. Each reviewer sees the v
 
 [![Two playable bank shots in the offline viewer, one on a rocky island and one at a breakwater](golf.png)](https://opentoken2.vercel.app/compare)
 
+Across these six runs, cached input accounted for **95.8% of the extra tokens** in the runs with edits. The ratio fell from 5.66× to 1.31× when we excluded cache reads. Both sets of builds passed the same 20 checks, written after the runs. This small sample used different tools and settings and tells us little about prices or other projects.
+
+[See each check and the token receipts](https://opentoken2.vercel.app/compare#checks) · [Run the checks locally](bench)
+
 ## Try a pair
 
 Unzip the download and open **demo.html**. Take a shot, convert 17:00 UTC to Tokyo time, or compare two sorting algorithms. You can reveal the answers without choosing. A reload starts over. The offline viewer keeps choices in the tab. The public version lets you vote and [change a game](https://opentoken2.vercel.app/room/tiny-golf/build/starter-bank-gull?edit=1).

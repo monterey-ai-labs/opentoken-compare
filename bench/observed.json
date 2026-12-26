@@ -1,0 +1,304 @@
+{
+  "version": 1,
+  "day": "2026-12-26",
+  "browser": "Chrome 159.0.8154.113",
+  "projects": {
+    "golf": {
+      "hashes": {
+        "one": "047d58fd3bc7218530e9d8961a316ec621097962f2677a32af21304911e53103",
+        "edit": "43cf2eda7b076d1624f234b9e6bf4f1ce76c58ef8229c6858b5758e1f2a910b0"
+      },
+      "rows": [
+        {
+          "id": "drag",
+          "title": "Touch aiming",
+          "method": "At 320 × 568, drag from the ball to the cup. Read the angle and shot counter.",
+          "one": {
+            "pass": true,
+            "observed": "The angle changed. The ball stayed on the tee at zero shots."
+          },
+          "edit": {
+            "pass": true,
+            "observed": "The angle changed. The ball stayed on the tee at zero shots."
+          }
+        },
+        {
+          "id": "pier",
+          "title": "A direct putt hits the pier",
+          "method": "Tap Putt on that same screen. Check the ball leaves the tee, the count reaches one and the game reports a collision with the pier.",
+          "one": {
+            "pass": true,
+            "observed": "The ball moved. Shot one ended with “Hit the pier”."
+          },
+          "edit": {
+            "pass": true,
+            "observed": "The ball moved. Shot one ended with “Hit the pier”."
+          }
+        },
+        {
+          "id": "retry",
+          "title": "Retry after a miss",
+          "method": "Tap Retry. Check the ball returns to the tee, then tap Putt again without reloading.",
+          "one": {
+            "pass": true,
+            "observed": "The ball returned to the tee and a second shot finished."
+          },
+          "edit": {
+            "pass": true,
+            "observed": "The ball returned to the tee and a second shot finished."
+          }
+        },
+        {
+          "id": "reset",
+          "title": "Reset the hole",
+          "method": "Tap Reset after the second shot. Check the original angle, ball position and zero shots.",
+          "one": {
+            "pass": true,
+            "observed": "The starting angle, tee and zero shots were restored."
+          },
+          "edit": {
+            "pass": true,
+            "observed": "The starting angle, tee and zero shots were restored."
+          }
+        },
+        {
+          "id": "keys",
+          "title": "Keyboard play",
+          "method": "At 1280 × 800, Tab to Putt. Press Right five times at Gull Point or four at Breakwater Bay, then Space once.",
+          "one": {
+            "pass": true,
+            "observed": "Aim changed from 41° to 43.5°. Space took one shot."
+          },
+          "edit": {
+            "pass": true,
+            "observed": "Aim changed from 46° to 42°. Space took one shot."
+          }
+        },
+        {
+          "id": "guide",
+          "title": "First bounce preview",
+          "method": "Check the bounce marker moves with the arrow keys. Watch for the ball to come within one ball width of the marker during the putt.",
+          "one": {
+            "pass": true,
+            "observed": "The marker moved with aim and the ball reached it."
+          },
+          "edit": {
+            "pass": true,
+            "observed": "The marker moved with aim and the ball reached it."
+          }
+        },
+        {
+          "id": "bank",
+          "title": "Finish in one bank",
+          "method": "Use the same keyboard shot at default power. Check for a one-bank win message and the ball centered in the painted cup.",
+          "one": {
+            "pass": true,
+            "observed": "The game reported one bank. The ball finished in the cup."
+          },
+          "edit": {
+            "pass": true,
+            "observed": "The game reported one bank. The ball finished in the cup."
+          }
+        }
+      ]
+    },
+    "time": {
+      "hashes": {
+        "one": "556305bcc3ca6c31152ce77733d6937a2d5d24b98db48eb7813ebd5eb26edebf",
+        "edit": "b918314ff9891025e1183cdeeb3fd772443f3ab01bb8938943ee47c5dfb81763"
+      },
+      "rows": [
+        {
+          "id": "start",
+          "title": "Opening time",
+          "method": "Open at 1280 px. Check for 28 Dec 2026 at 12:00 UTC, correct local dates and times, and no horizontal overflow.",
+          "one": {
+            "pass": true,
+            "observed": "2026-12-28 at 12:00 UTC. San Francisco 04:00, London 12:00, Tokyo 21:00."
+          },
+          "edit": {
+            "pass": true,
+            "observed": "2026-12-28 at 12:00 UTC. San Francisco 04:00, London 12:00, Tokyo 21:00."
+          }
+        },
+        {
+          "id": "tokyo",
+          "title": "Tomorrow in Tokyo",
+          "method": "Click 17:00 once on 28 Dec. Check all three clocks and the next day in Tokyo.",
+          "one": {
+            "pass": true,
+            "observed": "Tokyo showed 02:00 on Tue 29 Dec. San Francisco 09:00, London 17:00."
+          },
+          "edit": {
+            "pass": true,
+            "observed": "Tokyo showed 02:00 on Tue 29 Dec. San Francisco 09:00, London 17:00."
+          }
+        },
+        {
+          "id": "summer",
+          "title": "All 24 hours",
+          "method": "Pick 15 Jul 2026. Press Home on the slider and Right 23 times. Compare each city’s weekday, date and time to Intl.",
+          "one": {
+            "pass": true,
+            "observed": "24 of 24 hours matched in all three cities."
+          },
+          "edit": {
+            "pass": true,
+            "observed": "24 of 24 hours matched in all three cities."
+          }
+        },
+        {
+          "id": "dst",
+          "title": "Daylight saving",
+          "method": "Check both sides of four 2026 UTC changes against Intl and compare zone labels. San Francisco, 8 Mar 10:00 and 1 Nov 09:00. London, 29 Mar 01:00 and 25 Oct 01:00.",
+          "one": {
+            "pass": true,
+            "observed": "4 of 4 changes matched Intl and switched zone labels."
+          },
+          "edit": {
+            "pass": true,
+            "observed": "4 of 4 changes matched Intl and switched zone labels."
+          }
+        },
+        {
+          "id": "pictures",
+          "title": "Day and night",
+          "method": "At each city’s local noon and midnight during the July test, check the day or night label and compare the sky gradient’s first color.",
+          "one": {
+            "pass": true,
+            "observed": "3 of 3 cities changed both the label and sky color."
+          },
+          "edit": {
+            "pass": true,
+            "observed": "3 of 3 cities changed both the label and sky color."
+          }
+        },
+        {
+          "id": "reset",
+          "title": "Reset",
+          "method": "After changing both the date and hour, click Reset. Check the initial UTC date and time and all three local readings.",
+          "one": {
+            "pass": true,
+            "observed": "2026-12-28 at 12:00 UTC. San Francisco 04:00, London 12:00, Tokyo 21:00."
+          },
+          "edit": {
+            "pass": true,
+            "observed": "2026-12-28 at 12:00 UTC. San Francisco 04:00, London 12:00, Tokyo 21:00."
+          }
+        },
+        {
+          "id": "phone",
+          "title": "320 px phone",
+          "method": "At 320 × 640, tap 17:00 and Reset. Check local readings and horizontal fit. Vertical scrolling is allowed.",
+          "one": {
+            "pass": true,
+            "observed": "No horizontal overflow. 17:00, then 12:00 UTC."
+          },
+          "edit": {
+            "pass": true,
+            "observed": "No horizontal overflow. 17:00, then 12:00 UTC."
+          }
+        },
+        {
+          "id": "midnight",
+          "title": "Past 23:00",
+          "method": "Try the next-hour button at 23:00 UTC on 15 Jul. The request left this behavior open.",
+          "one": {
+            "pass": null,
+            "observed": "Next was disabled. 2026-07-15 at 23:00 UTC."
+          },
+          "edit": {
+            "pass": null,
+            "observed": "Pressed Next. 2026-07-16 at 00:00 UTC."
+          }
+        }
+      ]
+    },
+    "sort": {
+      "hashes": {
+        "one": "2c9efc4c63855aabd78204ef49ad7a956d4c6bf8e51458d4fcee33cf3128bd2c",
+        "edit": "4a0c7af5e3c8f07bc23cce918895e093e31f1dca6f592ed632f244e97c7e5592"
+      },
+      "rows": [
+        {
+          "id": "start",
+          "title": "Paused on opening",
+          "method": "Read both rows and counters at launch and again after half a second.",
+          "one": {
+            "pass": true,
+            "observed": "Both rows stayed at 8 through 1 with zero comparisons."
+          },
+          "edit": {
+            "pass": true,
+            "observed": "Both rows stayed at 8 through 1 with zero comparisons."
+          }
+        },
+        {
+          "id": "steps",
+          "title": "One comparison per step",
+          "method": "Press Step 28 times. Check each row, counter and highlighted pair against the two algorithms. The last step shows the result.",
+          "one": {
+            "pass": true,
+            "observed": "All 28 steps matched in both rows. Each showed the right pair on the first 27 steps."
+          },
+          "edit": {
+            "pass": true,
+            "observed": "All 28 steps matched in both rows. Each showed the right pair on the first 27 steps."
+          }
+        },
+        {
+          "id": "reverse",
+          "title": "Reverse order race",
+          "method": "Run from 8 down to 1. Each sort needs 1 + 2 + … + 7 comparisons. Check the bars and the announced result.",
+          "one": {
+            "pass": true,
+            "observed": "Both rows finished at 1 through 8. The result was a tie at 28 comparisons each."
+          },
+          "edit": {
+            "pass": true,
+            "observed": "Both rows finished at 1 through 8. The result was a tie at 28 comparisons each."
+          }
+        },
+        {
+          "id": "pause",
+          "title": "Pause, step and reset",
+          "method": "Pause a running race for 0.7 seconds. Check both rows and counts, advance once and reset.",
+          "one": {
+            "pass": true,
+            "observed": "Pause held both rows. Step added one comparison each. Reset restored the start."
+          },
+          "edit": {
+            "pass": true,
+            "observed": "Pause held both rows. Step added one comparison each. Reset restored the start."
+          }
+        },
+        {
+          "id": "shuffle",
+          "title": "A different starting order",
+          "method": "Shuffle once. Compute both counts from those eight values, run the race and reset to the same shuffle.",
+          "one": {
+            "pass": true,
+            "observed": "Both sorts shared the shuffle, finished with the expected counts and reset to the same order."
+          },
+          "edit": {
+            "pass": true,
+            "observed": "Both sorts shared the shuffle, finished with the expected counts and reset to the same order."
+          }
+        },
+        {
+          "id": "touch",
+          "title": "Controls at 320 pixels",
+          "method": "Tap Shuffle, Reverse, Run, Pause, Step and Reset at 320 × 568. Allow vertical scrolling.",
+          "one": {
+            "pass": true,
+            "observed": "All six controls worked by touch without horizontal scrolling."
+          },
+          "edit": {
+            "pass": true,
+            "observed": "All six controls worked by touch without horizontal scrolling."
+          }
+        }
+      ]
+    }
+  }
+}
