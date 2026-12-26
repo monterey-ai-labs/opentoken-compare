@@ -28,6 +28,8 @@ Unzip the download and open **demo.html**. Take a shot, convert 17:00 UTC to Tok
 
 ## Share a blind screenshot review
 
+[Use the OpenToken skill](https://github.com/monterey-ai-labs/opentoken-skill#ask-for-feedback-from-your-editor) to make a review in Codex or Claude Code. Give it two public GitHub image URLs and ask “Which design is clearer? Give me an OpenToken review link.” Reuse that link to keep the votes together.
+
 [Use the GitHub Action](action/) to add a voting link to your workflow summary when a public pull request includes two screenshots. Reruns keep the same poll. The Action never posts a comment or checks out code.
 
 Use Node 20 or later. With two public GitHub image URLs, the command works offline. This example prints one Markdown link for the two clock designs in this repository.
